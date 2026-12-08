@@ -31,11 +31,11 @@ jobs:
             echo "# ORB backtest (Algovibes / Zarattini-Aziz rule) - run $(date -u +%F' '%H:%M) UTC"
             echo
             echo "Research only. Short samples; not evidence of profitability."
-            for f in data/*.csv; do
+            mkdir -p trades; for f in data/*.csv; do
               n=$(basename "$f" .csv)
               for s in plain atr; do
                 echo; echo "## $n - stop=$s"; echo; echo '```'
-                python orb_pionex_backtest.py "$f" --tz UTC --stop "$s" --out "data/trades_${n}_${s}.csv" 2>&1 || true
+                python orb_pionex_backtest.py "$f" --tz UTC --stop "$s" --out "trades/${n}_${s}.csv" 2>&1 || true
                 echo '```'
               done
             done
@@ -45,6 +45,6 @@ jobs:
         run: |
           git config user.name "orb-backtest-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add research/orb_algovibes/RESULTS.md research/orb_algovibes/data
+          git add research/orb_algovibes/RESULTS.md research/orb_algovibes/data research/orb_algovibes/trades
           git commit -m "ORB backtest results [skip ci]" || exit 0
           git push

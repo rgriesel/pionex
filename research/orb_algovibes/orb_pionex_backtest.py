@@ -48,6 +48,7 @@ def load(path, tz):
     df["timestamp"] = ts.dt.tz_convert("America/New_York")
     df = df.set_index("timestamp").sort_index()
     df = df.between_time("09:30", "15:55")  # bar-start times of the regular session
+    df = df[df.index.dayofweek < 5]  # tokenized stocks trade 24/7; keep US weekdays only
     return df[["open", "high", "low", "close"]].astype(float)
 
 

@@ -1,0 +1,50 @@
+name: orb-algovibes-backtest
+
+# Research only: downloads public 5-minute bars (Pionex QQQX, Yahoo QQQ), runs the Algovibes
+# opening-range-breakout backtest under the video's costs and Pionex fees, and commits the report
+# to this branch. No keys, no orders. A backtest is not evidence of profitability.
+on:
+  push:
+    branches: [orb-algovibes-backtest]
+    paths: ["research/orb_algovibes/*.py", ".github/workflows/orb-backtest.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pandas numpy
+      - name: Fetch data
+        run: python research/orb_algovibes/fetch_data.py
+      - name: Backtest every dataset, both stop variants
+        run: |
+          cd research/orb_algovibes
+          {
+            echo "# ORB backtest (Algovibes / Zarattini-Aziz rule) - run $(date -u +%F' '%H:%M) UTC"
+            echo
+            echo "Research only. Short samples; not evidence of profitability."
+            for f in data/*.csv; do
+              n=$(basename "$f" .csv)
+              for s in plain atr; do
+                echo; echo "## $n - stop=$s"; echo; echo '```'
+                python orb_pionex_backtest.py "$f" --tz UTC --stop "$s" --out "data/trades_${n}_${s}.csv" 2>&1 || true
+                echo '```'
+              done
+            done
+          } > RESULTS.md
+          cat RESULTS.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit results
+        run: |
+          git config user.name "orb-backtest-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add research/orb_algovibes/RESULTS.md research/orb_algovibes/data
+          git commit -m "ORB backtest results [skip ci]" || exit 0
+          git push

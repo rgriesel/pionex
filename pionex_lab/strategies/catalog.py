@@ -700,6 +700,45 @@ class DeepPullback1h(Strategy):
                             "deep 1h dip below EMA20 in a 4h uptrend", {"depth_atr": (d["ema20"][i] - b.c[i]) / a})
 
 
+class LiquiditySweep1h(Strategy):
+    """Pre-registered 2026-12-19, before any test on any data. Source: the public method of a
+    YouTube trader ("Dylan", Daily Entry / Chart Hackers), written up in
+    research/ideas/2026-12-19-liquidity-sweep-1h.md. Price trades below the lowest low of the
+    prior `lookback` hours (a swing / weekly low where stops sit) and the 1h bar closes back
+    above it: a sweep and reclaim. Optional confirmation: RSI(14) bullish divergence, a higher
+    RSI at this lower low than at the bar that set the swept low. Stop 0.3% under the sweep low;
+    target the nearer of the prior range's midpoint and entry + rr x risk. Long-or-cash spot only
+    (his short side is out of mandate); holding capped at the mandate's 4 hours, although he
+    often holds for days, so this tests only the first hours of the reclaim."""
+    name = "liquidity_sweep_1h"
+    base_interval, context_interval = "60M", "4H"
+    max_hold_bars = 4
+    grid = _grid(lookback=[48, 168], div=[0, 1], rr=[1.5, 2.5])
+
+    def _prepare_symbol(self, d):
+        b, n = d["b5"], self.params["lookback"]
+        d["level"], d["range_high"], d["rsi"] = prior_min(b.l, n), prior_max(b.h, n), rsi(b.c, 14)
+        idx = [-1] * len(b.l)
+        for i in range(n, len(b.l)):
+            window = range(i - n, i)
+            idx[i] = min(window, key=b.l.__getitem__)
+        d["level_idx"] = idx
+
+    def check(self, prep, symbol, i):
+        d, p = prep[symbol], self.params
+        b, level, high = d["b5"], d["level"][i], d["range_high"][i]
+        if not finite(level, high) or not (b.l[i] < level < b.c[i]):
+            return None
+        r, k = d["rsi"][i], d["level_idx"][i]
+        if p["div"] and (k < 0 or not finite(r, d["rsi"][k]) or r <= d["rsi"][k]):
+            return None
+        stop = b.l[i] * (1 - 0.003)
+        risk = b.c[i] - stop
+        target = min((high + level) / 2, b.c[i] + p["rr"] * risk)
+        return self._signal(d, symbol, i, stop, target, f"swept the {p['lookback']}h low and closed back above",
+                            {"sweep_depth": (level - b.l[i]) / level, "rsi": r if finite(r) else None})
+
+
 STRATEGIES = {cls.name: cls for cls in (VolatilityBreakout, TrendPullback, RangeReversion, RelativeStrength,
                                         CapitulationReversal, BandSnapbackScalp, UsOpenBreakoutScalp,
                                         FundingSettlementBounce, ElliottAbcContinuation,
@@ -718,7 +757,7 @@ def _hourly(cls):
 HOURLY = {c.name: c for c in (FundingExtreme1h, _hourly(OiFlushReversal), _hourly(OiConfirmedBreakout),
                               _hourly(CrowdedShortSqueeze), ElliottAbcContinuation1h, SessionDrift1h, DeepPullback1h,
                               _hourly(VolatilityBreakout), _hourly(TrendPullback), _hourly(RangeReversion),
-                              _hourly(RelativeStrength))}
+                              _hourly(RelativeStrength), LiquiditySweep1h)}
 ALL = {**STRATEGIES, **HOURLY}
 TIMEFRAMES = {"5m": ("5M", "60M", STRATEGIES), "1h": ("60M", "4H", HOURLY)}
 

@@ -362,3 +362,32 @@ class Retirement(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LiquiditySweep(unittest.TestCase):
+    """Pre-registered 2026-12-19 (synthetic data only)."""
+
+    def bars(self, sweep_close):
+        closes = [100 + 0.5 * math.sin(k / 5) for k in range(300)]
+        closes[280] = sweep_close
+        b = make_bars("BTC_USDT", "60M", closes)
+        b.l[280] = 98.0                                                   # wick below the 168h low
+        return {"BTC_USDT": (b, resample(b, "4H"))}
+
+    def test_sweep_and_reclaim_goes_long_with_stop_under_the_wick(self):
+        cls = catalog.ALL["liquidity_sweep_1h"]
+        sig = signals(cls({"lookback": 168, "div": 0, "rr": 1.5}), self.bars(99.8))
+        self.assertEqual([s.bar_time for s in sig], [T0 + 280 * HOUR])
+        s = sig[0]
+        self.assertAlmostEqual(s.stop, 98.0 * 0.997)
+        self.assertGreater(s.target, s.reference_price)
+        self.assertLessEqual(s.max_hold_bars, 4)
+
+    def test_no_trade_when_price_closes_below_the_swept_low(self):
+        cls = catalog.ALL["liquidity_sweep_1h"]
+        self.assertEqual(signals(cls({"lookback": 168, "div": 0, "rr": 1.5}), self.bars(98.5)), [])
+
+    def test_grid_is_bounded_and_registered_hourly(self):
+        cls = catalog.ALL["liquidity_sweep_1h"]
+        self.assertIn(cls.name, catalog.TIMEFRAMES["1h"][2])
+        self.assertLessEqual(len(cls.grid), 20)

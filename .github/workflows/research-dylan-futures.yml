@@ -1,0 +1,25 @@
+name: research-dylan-futures
+
+# One frozen research run (research/dylan_futures_prereg.md). Downloads public Binance futures
+# archives, simulates trades only, uploads the report. No credentials, no orders.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run the frozen test once
+        run: python research/dylan_futures.py "$RUNNER_TEMP/dylan" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dylan-futures
+          path: ${{ runner.temp }}/dylan/

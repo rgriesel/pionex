@@ -341,7 +341,7 @@ class Mandate(unittest.TestCase):
                      "capitulation_reversal", "band_snapback_scalp", "us_open_breakout_scalp", "funding_settlement_bounce",
                      "elliott_abc_continuation",
                      "funding_extreme_1h", "elliott_abc_continuation_1h", "session_drift_1h",
-                     "deep_pullback_1h"):
+                     "deep_pullback_1h", "liquidity_sweep_1h", "liquidity_sweep_wl_1h"):
             cls = catalog.ALL[name]
             self.assertLessEqual(len(cls.grid), int(q["max_parameter_trials_per_hypothesis"]))
             bar_min = catalog.INTERVAL_MS[cls.base_interval] // 60_000
@@ -391,3 +391,33 @@ class LiquiditySweep(unittest.TestCase):
         cls = catalog.ALL["liquidity_sweep_1h"]
         self.assertIn(cls.name, catalog.TIMEFRAMES["1h"][2])
         self.assertLessEqual(len(cls.grid), 20)
+
+
+class LiquiditySweepWl(unittest.TestCase):
+    """WL Oscillator-triggered variant, pre-registered 2026-12-19 (synthetic data only)."""
+
+    def fire(self, fire_at, sweep_close=99.8):
+        cls = catalog.ALL["liquidity_sweep_wl_1h"]
+        st = cls({"lookback": 168, "trigger": "rev", "rr": 1.5})
+        uni = LiquiditySweep.bars(self, sweep_close)
+        prep = st.prepare(uni)
+        n = len(uni["BTC_USDT"][0])
+        prep["BTC_USDT"]["wl"] = {"rev": [1 if i == fire_at else 0 for i in range(n)]}
+        return [s for s in (st.check(prep, "BTC_USDT", i) for i in range(st.warmup, n)) if s]
+
+    def test_oscillator_trigger_shortly_after_a_sweep(self):
+        sig = self.fire(281)
+        self.assertEqual([s.bar_time for s in sig], [T0 + 281 * HOUR])
+        self.assertAlmostEqual(sig[0].stop, 98.0 * 0.997)
+
+    def test_no_trade_without_a_recent_sweep_or_after_a_failed_reclaim(self):
+        self.assertEqual(self.fire(295), [])                               # trigger too long after the sweep
+        self.assertEqual(self.fire(281, sweep_close=98.5), [])             # never reclaimed the level
+
+    def test_no_trade_once_price_already_reached_the_range_midpoint(self):
+        self.assertEqual(self.fire(283), [])                              # close above the target: nothing left
+
+    def test_real_oscillator_runs_on_hourly_bars(self):
+        cls = catalog.ALL["liquidity_sweep_wl_1h"]
+        for p in cls.grid:
+            signals(cls(p), universe_1h(random_walk(24 * 30, 100.0, 0.006, seed=3)))

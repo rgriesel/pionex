@@ -739,6 +739,44 @@ class LiquiditySweep1h(Strategy):
                             {"sweep_depth": (level - b.l[i]) / level, "rsi": r if finite(r) else None})
 
 
+class LiquiditySweepWl1h(LiquiditySweep1h):
+    """Pre-registered 2026-12-19, before any test on any data. Same sweep-and-reclaim as
+    liquidity_sweep_1h, but the trigger is our own WL Oscillator (pionex_lab/waves/oscillator.py),
+    the lab's open-formula build of the ChartPrime oscillator family that the trader's indicator
+    pack (Chart Hackers x Chart Prime) is based on, in place of RSI. Enter on the 1h bar where the
+    oscillator prints a bullish reversal (`rev`) or a confirmed bullish divergence (`div`), if a
+    sweep and reclaim of the prior `lookback`-hour low happened within the last 6 bars and price is
+    still above the swept level. Stop 0.3% under the lowest low since the sweep; target as v1."""
+    name = "liquidity_sweep_wl_1h"
+    grid = _grid(lookback=[48, 168], trigger=["rev", "div"], rr=[1.5, 2.5])
+    window = 6
+
+    def _prepare_symbol(self, d):
+        from ..waves import oscillator
+        b, n = d["b5"], self.params["lookback"]
+        d["level"], d["range_high"] = prior_min(b.l, n), prior_max(b.h, n)
+        d["swept"] = [finite(lv) and b.l[i] < lv < b.c[i] for i, lv in enumerate(d["level"])]
+        d["wl"] = oscillator.calc(b.o, b.h, b.l, b.c, b.v)
+
+    def check(self, prep, symbol, i):
+        d, p = prep[symbol], self.params
+        b = d["b5"]
+        if d["wl"][p["trigger"]][i] != 1:
+            return None
+        sweeps = [s for s in range(max(0, i - self.window), i + 1) if d["swept"][s]]
+        if not sweeps:
+            return None
+        s = sweeps[-1]
+        level, high = d["level"][s], d["range_high"][s]
+        if not finite(level, high) or b.c[i] <= level:
+            return None
+        stop = min(b.l[s:i + 1]) * (1 - 0.003)
+        target = min((high + level) / 2, b.c[i] + p["rr"] * (b.c[i] - stop))
+        return self._signal(d, symbol, i, stop, target,
+                            f"WL oscillator {p['trigger']} after a sweep of the {p['lookback']}h low",
+                            {"bars_since_sweep": i - s, "sweep_depth": (level - b.l[s]) / level})
+
+
 STRATEGIES = {cls.name: cls for cls in (VolatilityBreakout, TrendPullback, RangeReversion, RelativeStrength,
                                         CapitulationReversal, BandSnapbackScalp, UsOpenBreakoutScalp,
                                         FundingSettlementBounce, ElliottAbcContinuation,
@@ -757,7 +795,7 @@ def _hourly(cls):
 HOURLY = {c.name: c for c in (FundingExtreme1h, _hourly(OiFlushReversal), _hourly(OiConfirmedBreakout),
                               _hourly(CrowdedShortSqueeze), ElliottAbcContinuation1h, SessionDrift1h, DeepPullback1h,
                               _hourly(VolatilityBreakout), _hourly(TrendPullback), _hourly(RangeReversion),
-                              _hourly(RelativeStrength), LiquiditySweep1h)}
+                              _hourly(RelativeStrength), LiquiditySweep1h, LiquiditySweepWl1h)}
 ALL = {**STRATEGIES, **HOURLY}
 TIMEFRAMES = {"5m": ("5M", "60M", STRATEGIES), "1h": ("60M", "4H", HOURLY)}
 

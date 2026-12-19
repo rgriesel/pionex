@@ -44,3 +44,20 @@ Grid (8 trials): lookback {48, 168}, div {0, 1}, rr {1.5, 2.5}. Fixed before dat
 
 The existing walk-forward research cycle and gates (`pionex_lab/research/walkforward.py`)
 on the Monday 1h CI run. Pass/fail by those gates only; no re-tuning after results.
+
+## v1b: `liquidity_sweep_wl_1h` (frozen 2026-12-19, before data)
+
+Same sweep and reclaim, triggered by our own WL Oscillator instead of RSI: enter on the 1h bar
+where it prints a bullish reversal (`rev`) or confirmed bullish divergence (`div`) within 6 bars
+after a sweep, with price still above the swept level. Stop 0.3% under the lowest low since the
+sweep; target as v1. Grid (8 trials): lookback {48, 168}, trigger {rev, div}, rr {1.5, 2.5}.
+
+## His tools versus ours (own builds only, no paid or copied code)
+
+| His tool | Ours | Status |
+| --- | --- | --- |
+| Chart Hackers x Chart Prime oscillator (divergences, "printing reversals") | WL Oscillator, `pionex_lab/waves/oscillator.py` + `tradingview/wl_oscillator.pine`, open formulas from ChartPrime's public descriptions | In use as the v1b trigger |
+| Liquidation heat map | `pionex_lab/waves/heatmap.py`, a model from free Binance open interest (30 days of history) | Exists; too little history to backtest, forward use only |
+| Anchored VWAP, Fib, 50/200 MA confluence | `pionex_lab/research/confluence_grid.py` (CLO-129) | Exists; uses Fib .5/.618, he favours .786: a v2 question, not a silent change |
+| Weekly / weekend lows, unfilled weekly wicks | `prior_min` of 48h/168h lows in v1/v1b | Weekend-low and wick-fill levels not built yet |
+| His Discord entries, stops, targets | None (paid, private) | Not replicated; his public calls are tracked forward separately |

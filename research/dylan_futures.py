@@ -50,12 +50,25 @@ def _ms(x):
     return v // 1000 if v > 1e14 else v
 
 
+MISSING = []
+
+
+def _month(kind, sym, iv, m):
+    try:
+        return _rows(_get(URL.format(kind=kind, s=sym, iv=iv, m=m)))
+    except urllib.error.HTTPError as e:
+        if e.code != 404:
+            raise
+        MISSING.append(f"{sym} {kind} {m}")               # archive not published: recorded, not filled
+        return []
+
+
 def load(sym):
     bars, fund = {}, {}
     for m in MONTHS:
-        for r in _rows(_get(URL.format(kind="klines", s=sym, iv="1h-", m=m))):
+        for r in _month("klines", sym, "1h-", m):
             bars[_ms(r[0])] = (float(r[1]), float(r[2]), float(r[3]), float(r[4]))
-        for r in _rows(_get(URL.format(kind="fundingRate", s=sym, iv="fundingRate-", m=m))):
+        for r in _month("fundingRate", sym, "fundingRate-", m):
             fund[_ms(r[0]) // H * H] = float(r[2])
     t = sorted(bars)
     return t, [bars[x] for x in t], fund
@@ -192,7 +205,7 @@ def main(out):
                 raw[f"{arm}/{per}/{s}"] = r["trades"]
     ok = [arm for arm in ARMS if all(not v["ruined"] and v["max_dd"] < 0.5 for v in res[arm]["in_sample"].values())]
     chosen = max(ok, key=lambda arm: statistics.median(v["final"] for v in res[arm]["in_sample"].values()), default=None)
-    verdict = {"chosen_arm": chosen, "acceptable_in_sample": ok}
+    verdict = {"chosen_arm": chosen, "acceptable_in_sample": ok, "missing_archives": MISSING}
     if chosen:
         oos = res[chosen]["out_of_sample"]
         stress = {s: stats(simulate(*data[s], ARMS[chosen], *periods["out_of_sample"], liq=STRESS_LIQ)) for s in SYMBOLS}

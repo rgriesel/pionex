@@ -52,3 +52,9 @@ on out-of-sample. PASS needs, out-of-sample: final equity above USD 100 on at le
 symbols, median profit factor >= 1.2, no ruin, max drawdown below 50%, and still above USD 100
 on 2 of 3 under the lab's stricter liquidation stress. Otherwise FAIL. A PASS would still need
 the red team, the risk officer and forward paper results; it is not evidence of profitability.
+
+## Amendment 2026-12-19 (before any result existed)
+
+The first run stopped on a missing monthly archive (HTTP 404) before computing anything.
+Unpublished months are now skipped and listed in the report (`missing_archives`); no data
+is filled in and no rule changed. The workflow now fails on script errors.

@@ -23,7 +23,7 @@ FEE, SLIP, STOP = 0.0005, 0.0002, 0.02
 MARGIN = {1: 0.25, 2: 0.50}
 ARMS = {"risk_4x": 4, "5x": 5, "10x": 10, "20x": 20, "100x": 100}
 BASE_LIQ, STRESS_LIQ = (0.004, 0.001), (0.005, 0.005)
-URL = "https://data.binance.vision/data/futures/um/monthly/{kind}/{s}/{s}-{iv}{m}.zip"
+URL = "https://data.binance.vision/data/futures/um/monthly/{kind}/{s}/{sub}{s}-{iv}{m}.zip"
 
 
 def _rows(blob):
@@ -54,8 +54,9 @@ MISSING = []
 
 
 def _month(kind, sym, iv, m):
+    sub = "1h/" if kind == "klines" else ""
     try:
-        return _rows(_get(URL.format(kind=kind, s=sym, iv=iv, m=m)))
+        return _rows(_get(URL.format(kind=kind, s=sym, sub=sub, iv=iv, m=m)))
     except urllib.error.HTTPError as e:
         if e.code != 404:
             raise
@@ -71,6 +72,8 @@ def load(sym):
         for r in _month("fundingRate", sym, "fundingRate-", m):
             fund[_ms(r[0]) // H * H] = float(r[2])
     t = sorted(bars)
+    if len(t) < 24 * 365 * 4 or len(fund) < 3 * 365 * 4:
+        raise SystemExit(f"{sym}: only {len(t)} hourly bars and {len(fund)} funding rows; refusing to run")
     return t, [bars[x] for x in t], fund
 
 

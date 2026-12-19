@@ -58,3 +58,6 @@ the red team, the risk officer and forward paper results; it is not evidence of 
 The first run stopped on a missing monthly archive (HTTP 404) before computing anything.
 Unpublished months are now skipped and listed in the report (`missing_archives`); no data
 is filled in and no rule changed. The workflow now fails on script errors.
+Second run (no result produced): the kline archive path lacked its `1h/` folder, so no
+bars loaded. Path fixed; the script now refuses to run with under four years of bars or
+funding per symbol. No rule changed.

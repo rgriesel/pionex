@@ -1,0 +1,43 @@
+{
+  "all_full": {
+    "count_matches": true,
+    "mean_matches": true,
+    "no_overlap": true,
+    "in_window": true
+  },
+  "sweep_wick_full": {
+    "count_matches": true,
+    "mean_matches": true,
+    "no_overlap": true,
+    "in_window": true
+  },
+  "all_partial": {
+    "count_matches": true,
+    "mean_matches": true,
+    "no_overlap": true,
+    "in_window": true
+  },
+  "sweep_wick_partial": {
+    "count_matches": true,
+    "mean_matches": true,
+    "no_overlap": true,
+    "in_window": true
+  },
+  "frozen_code_hashes_match": true,
+  "single_cutoff_signal_invariance": {
+    "cut_bars": 10000,
+    "signal_count": 290,
+    "equal": true
+  },
+  "python_suite": {
+    "tests": 809,
+    "seconds": 184.282,
+    "result": "OK",
+    "initial_failure_corrected": "Literal Next variant: label in new strategy-log row"
+  },
+  "javascript_suite": {
+    "test_files": 8,
+    "result": "PASS"
+  },
+  "new_targeted_tests": 11
+}

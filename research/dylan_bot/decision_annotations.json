@@ -1,0 +1,187 @@
+{
+  "0GBb_iRSnyQ|short|76000|76500": {
+    "stated_reasons": "VWAP, underside resistance, wicks and 0.382 alignment",
+    "entry_trigger": "Push into the zone; exact confirmation unknown",
+    "last_call_action": "Reports already long BTC; entry price and size unknown",
+    "evidence_ref": "research/dylan/evidence/0GBb_iRSnyQ/transcript.txt 00:00-00:49"
+  },
+  "0GBb_iRSnyQ|short|78000|78000": {
+    "stated_reasons": "Next resistance if the first upside zone breaks",
+    "entry_trigger": "Further push to 78000; exact confirmation unknown",
+    "evidence_ref": "research/dylan/evidence/0GBb_iRSnyQ/transcript.txt 00:16-00:21"
+  },
+  "9phg521hLmw|short|81750|81750": {
+    "stated_reasons": "Bearish order block, 50-day MA and bearish VWAP; additional resistance near 82600",
+    "entry_trigger": "Existing add-on sell order at 81750",
+    "last_call_action": "Reports some profit taken on an existing BTC short, then another add-on order waiting; quantities unknown",
+    "evidence_ref": "research/dylan/evidence/9phg521hLmw/transcript.txt 06:06-07:00"
+  },
+  "9phg521hLmw|short|82000|82700": {
+    "stated_reasons": "Bearish confluence and upside liquidity",
+    "entry_trigger": "Pump into resistance; exact confirmation unknown",
+    "partial_profits": "Also describes this resistance as an exit area for existing longs; fraction unknown",
+    "evidence_ref": "research/dylan/evidence/9phg521hLmw/transcript.txt 07:00-07:37"
+  },
+  "X4p0RcOligY|short|81750|81750": {
+    "last_call_action": "Existing BTC short remains open; prior extra sell order did not fill and is left in place",
+    "entry_trigger": "Existing add-on sell order remains waiting; precise order price retained from prior record",
+    "evidence_ref": "research/dylan/evidence/X4p0RcOligY/transcript.txt 08:35-09:06"
+  },
+  "X4p0RcOligY|long|75000|76000": {
+    "stated_reasons": "Major support during a possible news-driven sell-off",
+    "conviction_words": "strong conviction",
+    "entry_trigger": "Hard sell-off into 75000-76000 over the next 24-48 hours; exact confirmation unknown",
+    "evidence_ref": "research/dylan/evidence/X4p0RcOligY/transcript.txt 09:14-09:59"
+  },
+  "X4p0RcOligY|long|78500|78500": {
+    "stated_reasons": "Sweep of the current lows and nearby downside liquidity",
+    "entry_trigger": "Flush lows into 78500, potentially a deeper wick; exact confirmation unknown",
+    "evidence_ref": "research/dylan/evidence/X4p0RcOligY/transcript.txt 10:16-10:38"
+  },
+  "X4p0RcOligY|short|81000|82000": {
+    "stated_reasons": "Updated bearish VWAP resistance and upside liquidity",
+    "entry_trigger": "Upside move into 81000-82000; exact confirmation unknown",
+    "evidence_ref": "research/dylan/evidence/X4p0RcOligY/transcript.txt 10:38-11:09"
+  },
+  "I17KCYfLtJA|long|78500|79000": {
+    "stated_reasons": "Sweep of lows with oscillator nearing reversal and liquidity below",
+    "entry_trigger": "Sweep 79000 toward 78500, then a 15-minute reaction; exact reaction condition unknown",
+    "last_call_action": "Reports prior extra short filled, some additional profit taken after the drop and the short retained; quantities unknown",
+    "evidence_ref": "research/dylan/evidence/I17KCYfLtJA/transcript.txt 05:10-05:58;06:29-07:35"
+  },
+  "GLBWlqo3vno|long|59000|60000": {
+    "stated_reasons": "Uncleared six-month liquidation band at the three-day support region",
+    "entry_trigger": "Possible limit order into 59000-60000; no mechanical reversal requirement stated in this passage",
+    "evidence_ref": "research/dylan/evidence/GLBWlqo3vno/transcript.txt 07:11-08:09"
+  },
+  "GLBWlqo3vno|long|61500|62000": {
+    "stated_reasons": "Preferred sweep of lows versus the shallower tentative bounce",
+    "conviction_words": "preferred; banger",
+    "entry_trigger": "Sweep 62000 into approximately 61800 or 61500; exact confirmation unknown",
+    "target": "Resistance discussed at 66050 and 68000; no fixed paired exit order stated",
+    "evidence_ref": "research/dylan/evidence/GLBWlqo3vno/transcript.txt 08:35-09:49"
+  },
+  "GLBWlqo3vno|long|63000|63500": {
+    "stated_reasons": "Possible shallower bounce if lows are not fully swept",
+    "conviction_words": "tentatively; 55/45",
+    "entry_trigger": "Shallower drop into 63000-63500; exact confirmation unknown",
+    "evidence_ref": "research/dylan/evidence/GLBWlqo3vno/transcript.txt 09:04-09:24"
+  },
+  "pbdwB6kw9JU|long|58000|60000": {
+    "stated_reasons": "A deeper drop would clear additional six-month downside liquidity",
+    "conviction_words": "high confidence",
+    "entry_trigger": "Second drop if current long zone fails; possible news catalyst, exact entry confirmation unknown",
+    "last_call_action": "Reports already positioned in BTC longs, backing current lows; no exact prior fill or size stated",
+    "evidence_ref": "research/dylan/evidence/pbdwB6kw9JU/transcript.txt 06:31-07:31"
+  },
+  "pbdwB6kw9JU|long|62800|63500": {
+    "stated_reasons": "Local 0.618/0.786 retracement bounce; spoken zone later narrows to 63000-63500",
+    "conviction_words": "degen",
+    "entry_trigger": "Drop into the local retracement; exact confirmation unknown",
+    "evidence_ref": "research/dylan/evidence/pbdwB6kw9JU/transcript.txt 07:33-08:00"
+  },
+  "sBm4hFZC1ZY|long|58000|60000": {
+    "stated_reasons": "Larger three-day backup long zone if the local support fails",
+    "entry_trigger": "Deeper drop to backup zone; exact confirmation unknown",
+    "last_call_action": "Reports positioned long BTC and references the previous day's low-sweep entry; exact fill unknown",
+    "evidence_ref": "research/dylan/evidence/sBm4hFZC1ZY/transcript.txt 06:16-07:05"
+  },
+  "sBm4hFZC1ZY|long|62800|62800": {
+    "stated_reasons": "Repeat sweep of local lows with liquidity building on both sides",
+    "entry_trigger": "Fresh longs on a sweep of 62800; exact confirmation unknown",
+    "target": "66050 then 67000 opposing resistance areas; not a fixed paired target order",
+    "partial_profits": "Take some profit into the opposing resistance areas; fraction and runner exit unknown",
+    "last_call_action": "Reports already long BTC; previous-day sweeps discussed as entries, not independently verified fills",
+    "evidence_ref": "research/dylan/evidence/sBm4hFZC1ZY/transcript.txt 06:53-07:27;08:25-08:51"
+  },
+  "sBm4hFZC1ZY|short|66050|67000": {
+    "stated_reasons": "Possible false upside move through bearish VWAP and Fibonacci resistance",
+    "entry_trigger": "Upside sweep and rollover conditional on bearish market view; exact confirmation unknown",
+    "evidence_ref": "research/dylan/evidence/sBm4hFZC1ZY/transcript.txt 07:56-08:46"
+  },
+  "IcAzxDLOwPY|long|62009|62009": {
+    "last_call_action": "Reports long BTC and prepared for another sweep; transcript does not establish a fill at the recorded 62009 screen point",
+    "target": "65100 is a local TP area; further opposing zones 66100-67000 and around 68000",
+    "partial_profits": "About 90% out of BTC longs if price reaches around 68000; amount to exit at 65100 and remaining 10% plan unknown",
+    "evidence_ref": "research/dylan/evidence/IcAzxDLOwPY/transcript.txt 05:19-07:15"
+  },
+  "IcAzxDLOwPY|long|58000|60000": {
+    "stated_reasons": "Lower three-day support after loss of 61500; local bounce does not establish a final bottom",
+    "entry_trigger": "Lose 61500 then deeper drop into 58000-60000; exact confirmation unknown",
+    "evidence_ref": "research/dylan/evidence/IcAzxDLOwPY/transcript.txt 07:17-07:51"
+  },
+  "IcAzxDLOwPY|short|66100|67000": {
+    "stated_reasons": "Squeeze into overhead resistance aligned with the liquidation band toward 68000",
+    "entry_trigger": "Squeeze higher into zone; exact confirmation unknown",
+    "evidence_ref": "research/dylan/evidence/IcAzxDLOwPY/transcript.txt 06:34-06:54"
+  },
+  "IcAzxDLOwPY|short|68500|68500": {
+    "stated_reasons": "Overextended underside resistance with 0.786 retracement",
+    "entry_trigger": "Further squeeze to 68500; exact confirmation unknown",
+    "evidence_ref": "research/dylan/evidence/IcAzxDLOwPY/transcript.txt 06:54-07:15"
+  },
+  "CW_b1o_G-L8|short|62500|63500": {
+    "stated_reasons": "Potential relief pullback after the rebound; oscillator hot on one-hour chart",
+    "entry_trigger": "Short-duration short at resistance; exact confirmation unknown",
+    "evidence_ref": "research/dylan/evidence/CW_b1o_G-L8/transcript.txt 08:32-09:20"
+  },
+  "CW_b1o_G-L8|short|64500|66000": {
+    "stated_reasons": "Overhead wicks and bearish order blocks form a danger zone",
+    "entry_trigger": "Push higher into resistance; exact confirmation unknown",
+    "evidence_ref": "research/dylan/evidence/CW_b1o_G-L8/transcript.txt 09:20-09:48"
+  },
+  "CW_b1o_G-L8|long|58500|59500": {
+    "stated_reasons": "Local bull zone; more conservative alternative waits for the deeper wick fill",
+    "conviction_words": "aggressive",
+    "entry_trigger": "Drop into 58500-59500; exact confirmation unknown",
+    "target": "62500-63500 and 64500-66000 described as opposing TP areas, not paired exit orders",
+    "partial_profits": "Opposing short zones also described as TP areas; fractions unknown",
+    "evidence_ref": "research/dylan/evidence/CW_b1o_G-L8/transcript.txt 09:14-10:35"
+  },
+  "CW_b1o_G-L8|long|55000|55000": {
+    "stated_reasons": "Conservative alternative waits for the remaining dump wick to fill",
+    "conviction_words": "conservative",
+    "entry_trigger": "Wick fill toward 55000, possibly a sweep of lows; exact confirmation unknown",
+    "evidence_ref": "research/dylan/evidence/CW_b1o_G-L8/transcript.txt 10:06-10:37"
+  },
+  "fGWbNyycjPE|long|58500|59900": {
+    "stated_reasons": "Tentative bounce support after the prior 64500 rejection; oscillators have not reset fully",
+    "conviction_words": "tentatively",
+    "entry_trigger": "Normally waits for one-hour/two-hour oscillator reversals on support before heavy long exposure; indicator definition unknown",
+    "last_call_action": "Reports prior 64500 rejection and rollover, not an explicit completed personal BTC trade",
+    "evidence_ref": "research/dylan/evidence/fGWbNyycjPE/transcript.txt 08:43-10:00"
+  },
+  "fGWbNyycjPE|long|54900|57000": {
+    "stated_reasons": "Dump-wick fill and remaining liquidity below 57000",
+    "conviction_words": "high-conviction",
+    "entry_trigger": "Drop into 54900-57000 wick-fill area; exact confirmation unknown",
+    "evidence_ref": "research/dylan/evidence/fGWbNyycjPE/transcript.txt 10:04-10:25"
+  },
+  "fGWbNyycjPE|short|64400|64400": {
+    "stated_reasons": "Upside liquidity and potential rejection on another pump",
+    "entry_trigger": "Pump to 64400 then potential rejection; exact confirmation unknown",
+    "evidence_ref": "research/dylan/evidence/fGWbNyycjPE/transcript.txt 10:25-10:42"
+  },
+  "1Dnz6sOE9rg|long|58727|58727": {
+    "stated_reasons": "Possible local bounce; greater conviction is at the deeper wick area",
+    "entry_trigger": "Bleed into PCE; exact confirmation unknown",
+    "evidence_ref": "research/dylan/evidence/1Dnz6sOE9rg/transcript.txt 07:26-07:56"
+  },
+  "1Dnz6sOE9rg|long|55000|57300": {
+    "stated_reasons": "Three-day wick fill and sweep of lows below 55000; conditional benign PCE outcome",
+    "conviction_words": "high conviction",
+    "entry_trigger": "Take out 57300 wick area toward a sweep below 55000, into PCE or with benign PCE data; exact confirmation unknown",
+    "evidence_ref": "research/dylan/evidence/1Dnz6sOE9rg/transcript.txt 06:09-06:44;07:34-08:02"
+  },
+  "WLziKr_pgPQ|long|62800|62800": {
+    "stated_reasons": "Sweep of local lows and nearby liquidity",
+    "entry_trigger": "Sweep of 62800; exact confirmation unknown",
+    "last_call_action": "Refers to earlier fresh BTC longs; no exact fill or size stated",
+    "evidence_ref": "research/dylan/evidence/WLziKr_pgPQ/transcript.txt 00:00-00:30"
+  },
+  "WLziKr_pgPQ|long|61500|61600": {
+    "stated_reasons": "Deeper sweep below 62000 toward 61500-61600",
+    "entry_trigger": "Sweep then 15-minute reaction and buying back; exact reaction condition unknown",
+    "evidence_ref": "research/dylan/evidence/WLziKr_pgPQ/transcript.txt 00:32-00:49"
+  }
+}

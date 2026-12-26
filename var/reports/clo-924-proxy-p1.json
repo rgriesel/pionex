@@ -1,0 +1,200 @@
+{
+  "registration": "CLO-924-P1",
+  "verdict": "FAIL",
+  "strategy_test_executed": true,
+  "proxy": true,
+  "asset": "BTC",
+  "venue": "Binance archive PROXY; not Pionex demo",
+  "requested_start_ms": 1688169600000,
+  "requested_end_exclusive_ms": 1790812800000,
+  "bars": 29312,
+  "funding_observations": 3564,
+  "funding_mark": "hourly-open proxy; exact settlement mark unavailable",
+  "arms": {
+    "all_full": {
+      "n": 407,
+      "expectancy_bps": -41.10021156952539,
+      "win_rate": 0.18181818181818182,
+      "profit_factor": 0.6684940072954295,
+      "profit_factor_note": null,
+      "total_bps": -16727.786108796834,
+      "total_minus_best_bps": -17972.650601726138,
+      "max_drawdown_bps": 17365.269107499917,
+      "span_days": 1177.7083333333333,
+      "adjusted_one_sided_lower_bps": -72.7733136770697,
+      "subperiods": {
+        "2023-07_to_2025-06": {
+          "n": 264,
+          "expectancy_bps": -46.863324358483226,
+          "win_rate": 0.17803030303030304,
+          "profit_factor": 0.6299225092296482,
+          "profit_factor_note": null,
+          "total_bps": -12371.917630639571,
+          "total_minus_best_bps": -13616.782123568873,
+          "max_drawdown_bps": 12536.750733049197,
+          "span_days": 731.8333333333334
+        },
+        "2025-07_to_2026-09": {
+          "n": 143,
+          "expectancy_bps": -30.460618728372467,
+          "win_rate": 0.1888111888111888,
+          "profit_factor": 0.7442143100330771,
+          "profit_factor_note": null,
+          "total_bps": -4355.868478157263,
+          "total_minus_best_bps": -5422.322621462439,
+          "max_drawdown_bps": 4828.51837445072,
+          "span_days": 445.4583333333333
+        }
+      },
+      "average_funding_bps": -1.029934181203387
+    },
+    "sweep_wick_full": {
+      "n": 375,
+      "expectancy_bps": -36.31574265845074,
+      "win_rate": 0.18666666666666668,
+      "profit_factor": 0.7043775914926479,
+      "profit_factor_note": null,
+      "total_bps": -13618.403496919027,
+      "total_minus_best_bps": -14863.26798984833,
+      "max_drawdown_bps": 14631.511110891732,
+      "span_days": 1175.9166666666667,
+      "adjusted_one_sided_lower_bps": -70.41093495349224,
+      "subperiods": {
+        "2023-07_to_2025-06": {
+          "n": 242,
+          "expectancy_bps": -46.60044523192068,
+          "win_rate": 0.17355371900826447,
+          "profit_factor": 0.6312463777309244,
+          "profit_factor_note": null,
+          "total_bps": -11277.307746124805,
+          "total_minus_best_bps": -12522.172239054107,
+          "max_drawdown_bps": 11593.718855464002,
+          "span_days": 730.0416666666666
+        },
+        "2025-07_to_2026-09": {
+          "n": 133,
+          "expectancy_bps": -17.602223690182115,
+          "win_rate": 0.21052631578947367,
+          "profit_factor": 0.8488118973537835,
+          "profit_factor_note": null,
+          "total_bps": -2341.095750794221,
+          "total_minus_best_bps": -3407.5498940993975,
+          "max_drawdown_bps": 3409.953051034756,
+          "span_days": 445.4583333333333
+        }
+      },
+      "average_funding_bps": -0.7772186915725511
+    },
+    "all_partial": {
+      "n": 367,
+      "expectancy_bps": -42.28372654823955,
+      "win_rate": 0.17438692098092642,
+      "profit_factor": 0.6610626714411509,
+      "profit_factor_note": null,
+      "total_bps": -15518.127643203914,
+      "total_minus_best_bps": -16762.992136133216,
+      "max_drawdown_bps": 16408.645475527504,
+      "span_days": 1177.7083333333333,
+      "adjusted_one_sided_lower_bps": -76.17087673068517,
+      "subperiods": {
+        "2023-07_to_2025-06": {
+          "n": 243,
+          "expectancy_bps": -53.39787841489698,
+          "win_rate": 0.1646090534979424,
+          "profit_factor": 0.5827056087041187,
+          "profit_factor_note": null,
+          "total_bps": -12975.684454819966,
+          "total_minus_best_bps": -14220.548947749268,
+          "max_drawdown_bps": 12975.684454819962,
+          "span_days": 731.8333333333334
+        },
+        "2025-07_to_2026-09": {
+          "n": 124,
+          "expectancy_bps": -20.503574099870548,
+          "win_rate": 0.1935483870967742,
+          "profit_factor": 0.8269252341861255,
+          "profit_factor_note": null,
+          "total_bps": -2542.443188383948,
+          "total_minus_best_bps": -3577.9477504642655,
+          "max_drawdown_bps": 3432.9610207075502,
+          "span_days": 445.4583333333333
+        }
+      },
+      "average_funding_bps": -1.1637038654902545
+    },
+    "sweep_wick_partial": {
+      "n": 344,
+      "expectancy_bps": -44.99949619674925,
+      "win_rate": 0.1744186046511628,
+      "profit_factor": 0.6401533496999567,
+      "profit_factor_note": null,
+      "total_bps": -15479.826691681741,
+      "total_minus_best_bps": -16724.691184611045,
+      "max_drawdown_bps": 16822.19380970603,
+      "span_days": 1175.9166666666667,
+      "adjusted_one_sided_lower_bps": -79.24074431539128,
+      "subperiods": {
+        "2023-07_to_2025-06": {
+          "n": 228,
+          "expectancy_bps": -64.26811776154726,
+          "win_rate": 0.15350877192982457,
+          "profit_factor": 0.5053372138663865,
+          "profit_factor_note": null,
+          "total_bps": -14653.130849632775,
+          "total_minus_best_bps": -15897.995342562077,
+          "max_drawdown_bps": 14653.130849632773,
+          "span_days": 730.0416666666666
+        },
+        "2025-07_to_2026-09": {
+          "n": 116,
+          "expectancy_bps": -7.126688293525587,
+          "win_rate": 0.21551724137931033,
+          "profit_factor": 0.938284995223916,
+          "profit_factor_note": null,
+          "total_bps": -826.6958420489681,
+          "total_minus_best_bps": -1862.2004041292853,
+          "max_drawdown_bps": 2169.062960073258,
+          "span_days": 445.4583333333333
+        }
+      },
+      "average_funding_bps": -0.5843701423243208
+    }
+  },
+  "gates": {
+    "sample": true,
+    "positive_adjusted_lower": false,
+    "positive_both_subperiods": false,
+    "beats_controls": false,
+    "beats_random": false
+  },
+  "daily_excess_adjusted_lower_bps": {
+    "all_full": -10.7442547486504,
+    "sweep_wick_full": -11.808409825559242
+  },
+  "alpha_per_gate": 0.0071428571428571435,
+  "bootstrap_resamples": 3000,
+  "random_runs": 1000,
+  "random_percent_beaten": 12.8,
+  "random_mean_bps": -24.474417010984087,
+  "random_count_min": 182,
+  "random_count_max": 236,
+  "why": "Failed gates: positive_adjusted_lower, positive_both_subperiods, beats_controls, beats_random",
+  "what_would_change_it": "New independent forward evidence that passes the frozen cost, control, uncertainty and random gates; no claim that a fitted retrospective change fixes this.",
+  "next": "P2 NOT RUN: replace the arbitrary 10% runner target with a source-explicit runner exit only after Scout records an executable BTC instruction before outcome; retain all other P1 rules and require a new registration before testing.",
+  "limitations": [
+    "Historical window reused; no untouched holdout",
+    "Not Dylan's actual selection or exits",
+    "No same-period copied-call benchmark",
+    "Variable-count conditional random null",
+    "Funding uses hourly-open proxy marks",
+    "No leverage, liquidation or account return estimate"
+  ],
+  "code_sha256": {
+    "scripts\\dylan_proxy_test.py": "9f4684307b4c32e55ba8d5fda259f508ed74a650aa2bef0e1fe86c671b2ccb33",
+    "research\\dylan_bot\\dylan_v1.py": "7c5ad6eaae30b29bb8664872d8d653933a47ecefa60778ac1ae2eeccfb17fcf2",
+    "research\\dylan_bot\\dylan_rules.py": "1cc67893c99903db53618e619931327208b42e328d69ecd5aa97c1e7ad618b4e",
+    "pionex_lab\\research\\metrics.py": "782509be8beeb161078512319644f784151ed63ce90221da01cc33091bcf5d5c"
+  },
+  "input_rows_sha256": "d1af8aa8724fc4f19f7f533ebf275736155adb5269816896541b779641078af0",
+  "created_utc": "2026-12-26T15:21:11.297439+00:00"
+}

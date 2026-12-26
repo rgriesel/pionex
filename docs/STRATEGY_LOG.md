@@ -137,3 +137,18 @@ Specs frozen in `pionex_lab/research/own_edge_clo247.py` at 23:31:28 SAST; gates
 | Date | Idea / data | Hold | Result | Verdict |
 |---|---|---|---|---|
 | 2026-11-11 | Free Uniswap V3 Ethereum WETH-USDC fee500 complete range book; no returns or trial | n/a | Identity verified; dRPC historical state and109 pool logs/100blocks available; reconstruction stopped at516 requests/45.812s,484/694 bitmap words successful, HTTP429. No complete snapshot or reconciliation. `var/reports/clo289_summary.json`; `docs/status/clo-289-uniswap-feasibility-2026-11-11.md` | **INSUFFICIENT (data feasibility only)**. WHY: rate-limited initial book; archive depth, ordered daily stream and exact pool reconciliation unproven. WHAT: complete bounded free reads with exact gross/net replay and deadline evidence. NEXT: separate unrun one-worker checkpointed100-word multicall feasibility pilot. No strategy registration permitted by this issue; CEO may assign follow-up. |
+
+
+
+## CLO-924 BTC decision evidence feasibility (2026-12-26; no strategy trial)
+
+| Date | Idea / data | Hold | Result | Verdict |
+|---|---|---|---|---|
+| 2026-12-26 | D1 explicit-conviction selection and opposing-resistance partial exits; saved Dylan BTC transcripts and registered calls; docstring registered 17:11:43 SAST | No simulated trades; requested Jul 2023-Sep 2026 | 80 recorded calls / 34 videos, 32 transcript-annotated rows; 0 in requested window; returns, random comparison and intervals unknown. var/reports/clo-924-evidence.json | **INSUFFICIENT (evidence feasibility only)**. WHY: absent in-window decisions, incomplete primary review and executable partial/runner definitions. WHAT: timestamped source decisions, precise execution definitions and verified proxy candles/funding. Next variant: pre-registered D2 NOT RUN, prospective first 40 closed explicit-high-conviction BTC plans with pre-outcome trigger/partial capture; unknowns retained, exact simulator separately frozen, then copy/random comparisons and Red Team. No track change. |
+
+
+## CLO-924-P1 BTC selection/partial-exit proxy (2026-12-26; one experiment)
+
+| Date | Idea / data | Hold | Result | Verdict |
+|---|---|---|---|---|
+| 2026-12-26 | P1 frozen four-arm sweep/wick selection x full/90%-partial exits; existing v1 candidates; Binance BTC perpetual PROXY hourly Jul2023-Sep2026; signed funding; 7bps fee+2bps slip/side; registered17:18:27 SAST | Max168h, one position/arm | All/full407 trades -41.10bps; selected/full375 -36.32bps; all/partial367 -42.28bps; selected/partial344 -45.00bps (adjusted one-sided lower -79.24bps), both subperiods negative; beats12.8% of1000 random paths, retained counts182-236; random mean -24.47bps. var/reports/clo-924-proxy-p1.json; all trades retained | **FAIL (mechanical proxy, not actual Dylan decisions)**. Why: negative net and adjusted net/excess bounds, negative both periods and failed99.286% random gate. What: independent forward evidence meeting frozen cost/control/uncertainty gates; historical reuse cannot prove a win. Next variant: P2 NOT RUN, replace only arbitrary10% runner target after Scout captures an executable source-explicit BTC runner exit before outcome; retain other P1 rules and register exact exit before testing. No arena change. |

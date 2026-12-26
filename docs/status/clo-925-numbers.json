@@ -1,0 +1,2200 @@
+{
+  "issue": "CLO-925",
+  "source": "https://www.youtube.com/watch?v=TPaaes94bUY",
+  "alignment": "Concurrent acquisition; unknown broadcast event delay",
+  "pairs": [
+    {
+      "capture": {
+        "i": 1,
+        "request_utc": "2026-12-26T16:01:18.208298+00:00",
+        "frame_ok": true,
+        "frame_finished": "2026-12-26T16:01:21.542632+00:00",
+        "state": {
+          "finished": "2026-12-26T16:01:19.322364+00:00",
+          "ok": true
+        },
+        "heat": {
+          "finished": "2026-12-26T16:01:19.308565+00:00",
+          "ok": true
+        }
+      },
+      "stream": {
+        "price": 49378.54,
+        "change_pct": -0.02,
+        "minute_btc": 1.753,
+        "buy_pct": 66,
+        "view": "heat",
+        "currencies": {
+          "USD": 1.23,
+          "EUR": 0.46,
+          "TRY": 0.02,
+          "KRW": 0.01,
+          "BRL": 0.01,
+          "GBP": 0.01
+        },
+        "day_range": [
+          48688,
+          50299
+        ],
+        "year_range": [
+          40833,
+          97924
+        ]
+      },
+      "desk": {
+        "asof": "2026-12-26T16:01:17+00:00",
+        "price": 49337.155,
+        "change_24h": -0.00194151169468737,
+        "range_24h": {
+          "low": 48619.65,
+          "high": 50239.86
+        },
+        "range_52w": {
+          "low": 40787.96,
+          "high": 97963.62
+        },
+        "minute_btc": 0.68628684,
+        "buy_share": 0.6481667199097101,
+        "display_flow": {
+          "minute_btc": 1.06105322,
+          "buy_share": 0.5910413617141654,
+          "observed_trades": 493,
+          "venues": [
+            "Binance",
+            "Bitfinex",
+            "Bitso",
+            "Bitstamp",
+            "Coinbase",
+            "Gemini",
+            "Kraken",
+            "Upbit"
+          ],
+          "window_start": 1798300818.310406,
+          "window_end": 1798300878.310406,
+          "coverage": "sampled REST; incomplete venue coverage; unknown broadcast delay",
+          "complete": null,
+          "weighting": "BTC quantity",
+          "excludes": [
+            "USDT",
+            "Luno",
+            "Indodax",
+            "BTC Markets"
+          ],
+          "scope": "listed-venue-fiat",
+          "label": "9-VENUE FIAT",
+          "configured_venues": [
+            "Binance",
+            "Bitfinex",
+            "Bitso",
+            "Bitstamp",
+            "Coinbase",
+            "Gemini",
+            "Kraken",
+            "Upbit",
+            "bitFlyer"
+          ],
+          "window_seconds": 60,
+          "estimate": true,
+          "stream_comparable": false,
+          "source_fields": [
+            "deduplicated listed-venue fiat trades"
+          ],
+          "buy_btc": 0.62712634,
+          "sell_btc": 0.43392688,
+          "by_venue_currency": [
+            {
+              "venue": "Binance",
+              "currency": "BRL",
+              "observed_trades": 3,
+              "btc": 0.00404,
+              "buy_btc": 0.00347,
+              "sell_btc": 0.00057
+            },
+            {
+              "venue": "Binance",
+              "currency": "EUR",
+              "observed_trades": 7,
+              "btc": 0.004850000000000001,
+              "buy_btc": 0.0028199999999999996,
+              "sell_btc": 0.00203
+            },
+            {
+              "venue": "Binance",
+              "currency": "JPY",
+              "observed_trades": 11,
+              "btc": 0.00101,
+              "buy_btc": 0.0009140000000000001,
+              "sell_btc": 9.6e-05
+            },
+            {
+              "venue": "Binance",
+              "currency": "TRY",
+              "observed_trades": 7,
+              "btc": 0.02094,
+              "buy_btc": 2e-05,
+              "sell_btc": 0.02092
+            },
+            {
+              "venue": "Bitfinex",
+              "currency": "USD",
+              "observed_trades": 7,
+              "btc": 0.01429888,
+              "buy_btc": 0.01332158,
+              "sell_btc": 0.0009773
+            },
+            {
+              "venue": "Bitso",
+              "currency": "MXN",
+              "observed_trades": 1,
+              "btc": 0.00410164,
+              "buy_btc": 0.0,
+              "sell_btc": 0.00410164
+            },
+            {
+              "venue": "Bitstamp",
+              "currency": "EUR",
+              "observed_trades": 4,
+              "btc": 0.0011831699999999999,
+              "buy_btc": 0.0011831699999999999,
+              "sell_btc": 0.0
+            },
+            {
+              "venue": "Bitstamp",
+              "currency": "USD",
+              "observed_trades": 19,
+              "btc": 0.14308344,
+              "buy_btc": 0.0024663399999999996,
+              "sell_btc": 0.1406171
+            },
+            {
+              "venue": "Coinbase",
+              "currency": "EUR",
+              "observed_trades": 8,
+              "btc": 0.010200370000000002,
+              "buy_btc": 0.010200370000000002,
+              "sell_btc": 0.0
+            },
+            {
+              "venue": "Coinbase",
+              "currency": "GBP",
+              "observed_trades": 5,
+              "btc": 0.00843192,
+              "buy_btc": 0.00843192,
+              "sell_btc": 0.0
+            },
+            {
+              "venue": "Coinbase",
+              "currency": "USD",
+              "observed_trades": 315,
+              "btc": 0.6862868400000003,
+              "buy_btc": 0.4448282900000001,
+              "sell_btc": 0.24145855000000022
+            },
+            {
+              "venue": "Gemini",
+              "currency": "USD",
+              "observed_trades": 4,
+              "btc": 0.00227822,
+              "buy_btc": 0.00030114,
+              "sell_btc": 0.00197708
+            },
+            {
+              "venue": "Kraken",
+              "currency": "CAD",
+              "observed_trades": 1,
+              "btc": 0.00159628,
+              "buy_btc": 0.00159628,
+              "sell_btc": 0.0
+            },
+            {
+              "venue": "Kraken",
+              "currency": "EUR",
+              "observed_trades": 8,
+              "btc": 0.009228009999999998,
+              "buy_btc": 0.0072352,
+              "sell_btc": 0.00199281
+            },
+            {
+              "venue": "Kraken",
+              "currency": "USD",
+              "observed_trades": 86,
+              "btc": 0.13848940000000007,
+              "buy_btc": 0.11930300000000002,
+              "sell_btc": 0.019186400000000006
+            },
+            {
+              "venue": "Upbit",
+              "currency": "KRW",
+              "observed_trades": 7,
+              "btc": 0.01103505,
+              "buy_btc": 0.01103505,
+              "sell_btc": 0.0
+            }
+          ],
+          "definition": "BTC-weighted aggressor buys / listed-venue fiat BTC; trailing 60s",
+          "diagnostic_export": {
+            "observed_trades": 1219,
+            "exported_trades": 1219,
+            "cap": 2000,
+            "truncated": false,
+            "aggregates_complete": true
+          }
+        },
+        "venues": {
+          "Coinbase USD": {
+            "ok": true,
+            "asof": 1798300876.0968335,
+            "pages": 1,
+            "backfill_error": false,
+            "overlap_reached": true
+          },
+          "Kraken EUR": {
+            "ok": true,
+            "asof": 1798300876.0988452
+          },
+          "Bitstamp EUR": {
+            "ok": true,
+            "asof": 1798300876.1024468
+          },
+          "Kraken JPY": {
+            "ok": true,
+            "asof": 1798300876.1024468
+          },
+          "Bitfinex USD": {
+            "ok": true,
+            "asof": 1798300876.1024468,
+            "response_count": 8,
+            "response_cap": 1000,
+            "cap_reached": false,
+            "window_start": 1798300816.1024468,
+            "accepted_event_end": 1798300878.1024468,
+            "retries": 0
+          },
+          "Binance BRL": {
+            "ok": true,
+            "asof": 1798300876.0988452,
+            "response_count": 1000,
+            "response_cap": 1000,
+            "cap_reached": true
+          },
+          "Luno ZAR": {
+            "ok": true,
+            "asof": 1798300876.585936
+          },
+          "Kraken GBP": {
+            "ok": true,
+            "asof": 1798300876.4233413
+          },
+          "Kraken CAD": {
+            "ok": true,
+            "asof": 1798300876.4437082
+          },
+          "Binance TRY": {
+            "ok": true,
+            "asof": 1798300876.0988452,
+            "response_count": 1000,
+            "response_cap": 1000,
+            "cap_reached": true
+          },
+          "Upbit KRW": {
+            "ok": true,
+            "asof": 1798300876.0988452
+          },
+          "Bitso MXN": {
+            "ok": true,
+            "asof": 1798300876.655147
+          },
+          "bitFlyer JPY": {
+            "ok": true,
+            "asof": 1798300876.4132733
+          },
+          "Indodax IDR": {
+            "ok": true,
+            "asof": 1798300876.8294654
+          },
+          "Bitstamp USD": {
+            "ok": true,
+            "asof": 1798300877.10961
+          },
+          "OKX USDT": {
+            "ok": true,
+            "asof": 1798300876.9034395
+          },
+          "BTC Markets AUD": {
+            "ok": true,
+            "asof": 1798300876.7298777
+          },
+          "Gemini USD": {
+            "ok": true,
+            "asof": 1798300876.179546
+          },
+          "Bybit USDT": {
+            "ok": true,
+            "asof": 1798300876.9989502
+          },
+          "Kraken CHF": {
+            "ok": true,
+            "asof": 1798300877.2364063
+          },
+          "Kraken USD": {
+            "ok": true,
+            "asof": 1798300877.0823238
+          },
+          "Coinbase GBP": {
+            "ok": true,
+            "asof": 1798300877.268241,
+            "pages": 1,
+            "backfill_error": false,
+            "overlap_reached": true
+          },
+          "Coinbase EUR": {
+            "ok": true,
+            "asof": 1798300877.2521093,
+            "pages": 1,
+            "backfill_error": false,
+            "overlap_reached": true
+          },
+          "Binance JPY": {
+            "ok": true,
+            "asof": 1798300877.3394685,
+            "response_count": 1000,
+            "response_cap": 1000,
+            "cap_reached": true
+          },
+          "Binance EUR": {
+            "ok": true,
+            "asof": 1798300877.2961292,
+            "response_count": 1000,
+            "response_cap": 1000,
+            "cap_reached": true
+          }
+        },
+        "freshness": {
+          "quote": {
+            "acquired_at": 1798300877.1361887,
+            "stale": false,
+            "max_age_seconds": 15
+          },
+          "ticker": {
+            "acquired_at": 1798300852.3043296,
+            "stale": false,
+            "max_age_seconds": 120,
+            "source": "Coinbase BTC-USD 24h stats",
+            "source_event_at": null
+          },
+          "range_24h": {
+            "acquired_at": 1798300853.2981756,
+            "stale": false,
+            "max_age_seconds": 120,
+            "source_event_at": 1798300800,
+            "source": "Coinbase BTC-USD trailing 24h, 5m boundary approximation"
+          },
+          "candles_1m": {
+            "acquired_at": 1798300877.573891,
+            "stale": false,
+            "max_age_seconds": 15
+          },
+          "candles_5m": {
+            "acquired_at": 1798300853.2981756,
+            "stale": false,
+            "max_age_seconds": 120,
+            "source_event_at": 1798300800
+          },
+          "candles_1H": {
+            "acquired_at": 1798300854.2256684,
+            "stale": false,
+            "max_age_seconds": 120,
+            "source_event_at": 1798300800
+          },
+          "candles_4H": {
+            "acquired_at": 1798300856.8567762,
+            "stale": false,
+            "max_age_seconds": 120,
+            "source_event_at": 1798300800
+          },
+          "candles_D": {
+            "acquired_at": 1798300857.8219295,
+            "stale": false,
+            "max_age_seconds": 120,
+            "source_event_at": 1798243200
+          },
+          "range_52w": {
+            "acquired_at": 1798300857.8219295,
+            "stale": false,
+            "max_age_seconds": 120,
+            "source_event_at": 1798243200,
+            "available": true
+          },
+          "depth": {
+            "acquired_at": 1798300858.765666,
+            "stale": false,
+            "max_age_seconds": 120
+          },
+          "heat": {
+            "acquired_at": 1798300861.3420045,
+            "stale": false,
+            "max_age_seconds": 120,
+            "source": "mixed layers; inspect layer asof/acquired_at",
+            "inputs": {
+              "depth": {
+                "acquired_at": 1798300858.765666,
+                "stale": false,
+                "max_age_seconds": 120
+              },
+              "candles_5m": {
+                "acquired_at": 1798300853.2981756,
+                "stale": false,
+                "max_age_seconds": 120,
+                "source_event_at": 1798300800
+              }
+            }
+          }
+        }
+      },
+      "desk_currency_btc": {
+        "BRL": 0.00404,
+        "EUR": 0.025461550000000003,
+        "JPY": 0.00101,
+        "TRY": 0.02094,
+        "USD": 0.9844367800000005,
+        "MXN": 0.00410164,
+        "GBP": 0.00843192,
+        "CAD": 0.00159628,
+        "KRW": 0.01103505
+      },
+      "differences": {
+        "price_pct": -0.08381171253747377,
+        "change_pp": -0.17415116946873702,
+        "minute_btc_pct": -39.47214945807187,
+        "buy_pp": -6.895863828583458
+      },
+      "heat": {
+        "range": "24h",
+        "asof": 1798300877.1681135,
+        "stale": false,
+        "layers": [
+          {
+            "source": "Coinbase",
+            "kind": "volume_profile",
+            "asof": 1798300877.1681135,
+            "acquired_at": 1798300876.2446523,
+            "stale": false,
+            "window_start": 1798214477.1681135,
+            "window_end": 1798300877.1681135,
+            "event_end": 1798300800,
+            "request_page_cap": 22,
+            "request_row_cap": 500,
+            "completeness_basis": "loaded candle coverage and gaps",
+            "note": "OBSERVED Coinbase spot candle volume; allocation within candle high/low is estimated",
+            "quantity_definition": {
+              "quantity": "traded_spot_volume_price_allocation",
+              "currency": "USD",
+              "window_start": 1798214477.1681135,
+              "window_end": 1798300877.1681135,
+              "bucket_count": 320,
+              "price_bucket_width": 5.063156249998428,
+              "exchanges_summed": false,
+              "allocation": "uniform_within_candle_high_low",
+              "liquidations": false
+            },
+            "interval": "5M",
+            "complete": true,
+            "gaps": 0,
+            "coverage_start": 1798214700
+          },
+          {
+            "source": "Coinbase depth",
+            "kind": "resting_depth",
+            "asof": 1798300858.765666,
+            "acquired_at": 1798300858.765666,
+            "stale": false
+          },
+          {
+            "source": "Binance",
+            "kind": "liquidation_estimate",
+            "asof": 1798300800.0,
+            "acquired_at": 1798300878.022566,
+            "window_start": 1798214477.1681135,
+            "window_end": 1798300877.1681135,
+            "event_end": 1798300800.0,
+            "request_page_cap": 9,
+            "request_row_cap": 500,
+            "quantity_definition": {
+              "quantity": "estimated_surviving_position_notional",
+              "currency": "USD_approx_USDT",
+              "price_bucket_width": 33.55558843750002,
+              "bucket_count": 320,
+              "snapshot_semantics": "inventory_at_column_end_not_time_sum",
+              "input_start": 1798214700.0,
+              "input_end": 1798300800.0,
+              "input_points": 288,
+              "input_step_seconds": 300.0,
+              "initial_inventory": "zero_unknown_preexisting_positions",
+              "leverage_weights": {
+                "10": 0.25,
+                "25": 0.25,
+                "50": 0.25,
+                "100": 0.25
+              },
+              "long_fraction": 0.5,
+              "short_fraction": 0.5,
+              "maintenance_margin_rate": 0.005,
+              "oi_decrease": "proportional_inventory_reduction",
+              "price_cross": "remove_crossed_levels",
+              "side_aggregation": "long_plus_short_within_same_venue_bucket",
+              "exchanges_summed": false,
+              "price_interval_seconds": 300,
+              "price_alignment": "latest closed Coinbase candle at each OI timestamp"
+            },
+            "magnet_band_width_pct": 0.3,
+            "magnet_quantity_note": "Latest modeled inventory in a 0.3% full-width band; overlapping alternatives, never sum bands or venues",
+            "stale": false,
+            "coverage_start": 1798214700.0,
+            "period": "5m",
+            "note": "MODEL / Binance OI, Coinbase price proxy; venue may limit history to 30 days even at 1d"
+          },
+          {
+            "source": "Bybit",
+            "kind": "liquidation_estimate",
+            "asof": 1798300800.0,
+            "acquired_at": 1798300860.1987915,
+            "quantity_definition": {
+              "quantity": "estimated_surviving_position_notional",
+              "currency": "USD_approx_USDT",
+              "price_bucket_width": 41.48464125000003,
+              "bucket_count": 240,
+              "snapshot_semantics": "inventory_at_column_end_not_time_sum",
+              "input_start": 1798257900.0,
+              "input_end": 1798300800.0,
+              "input_points": 144,
+              "input_step_seconds": 300.0,
+              "initial_inventory": "zero_unknown_preexisting_positions",
+              "leverage_weights": {
+                "10": 0.25,
+                "25": 0.25,
+                "50": 0.25,
+                "100": 0.25
+              },
+              "long_fraction": 0.5,
+              "short_fraction": 0.5,
+              "maintenance_margin_rate": 0.005,
+              "oi_decrease": "proportional_inventory_reduction",
+              "price_cross": "remove_crossed_levels",
+              "side_aggregation": "long_plus_short_within_same_venue_bucket",
+              "exchanges_summed": false
+            },
+            "oi_input_basis": "single-side BTC, converted at Coinbase close",
+            "price_proxy": "Coinbase BTC-USD 5m",
+            "stale": false,
+            "coverage_start": 1798257600.0,
+            "coverage_end": 1798300800.0,
+            "note": "MODEL / partial venue history; not a full-window reconstruction"
+          },
+          {
+            "source": "OKX",
+            "kind": "liquidation_estimate",
+            "asof": 1798300500.0,
+            "acquired_at": 1798300860.655741,
+            "quantity_definition": {
+              "quantity": "estimated_surviving_position_notional",
+              "currency": "USD_approx_USDT",
+              "price_bucket_width": 41.71375708333335,
+              "bucket_count": 240,
+              "snapshot_semantics": "inventory_at_column_end_not_time_sum",
+              "input_start": 1798257600.0,
+              "input_end": 1798300500.0,
+              "input_points": 144,
+              "input_step_seconds": 300.0,
+              "initial_inventory": "zero_unknown_preexisting_positions",
+              "leverage_weights": {
+                "10": 0.25,
+                "25": 0.25,
+                "50": 0.25,
+                "100": 0.25
+              },
+              "long_fraction": 0.5,
+              "short_fraction": 0.5,
+              "maintenance_margin_rate": 0.005,
+              "oi_decrease": "proportional_inventory_reduction",
+              "price_cross": "remove_crossed_levels",
+              "side_aggregation": "long_plus_short_within_same_venue_bucket",
+              "exchanges_summed": false
+            },
+            "oi_input_basis": "reported USD OI",
+            "price_proxy": "Coinbase BTC-USD 5m",
+            "stale": false,
+            "coverage_start": 1798257300.0,
+            "coverage_end": 1798300500.0,
+            "note": "MODEL / partial venue history; not a full-window reconstruction"
+          }
+        ]
+      },
+      "gates": {
+        "price": true,
+        "buy_share": true,
+        "range_24h": [
+          true,
+          true
+        ],
+        "range_52w": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "capture": {
+        "i": 2,
+        "request_utc": "2026-12-26T16:01:38.217915+00:00",
+        "frame_ok": true,
+        "frame_finished": "2026-12-26T16:01:39.994407+00:00",
+        "state": {
+          "finished": "2026-12-26T16:01:38.821246+00:00",
+          "ok": true
+        },
+        "heat": {
+          "finished": "2026-12-26T16:01:38.672375+00:00",
+          "ok": true
+        }
+      },
+      "stream": {
+        "price": 49374.97,
+        "change_pct": 0.01,
+        "minute_btc": 1.84,
+        "buy_pct": 58,
+        "view": "clean",
+        "currencies": {
+          "USD": 1.69,
+          "EUR": 0.06,
+          "JPY": 0.04,
+          "GBP": 0.02,
+          "KRW": 0.02,
+          "MXN": 0
+        },
+        "day_range": [
+          48688,
+          50299
+        ],
+        "year_range": [
+          40833,
+          97924
+        ]
+      },
+      "desk": {
+        "asof": "2026-12-26T16:01:36+00:00",
+        "price": 49331.425,
+        "change_24h": -0.002057425859944395,
+        "range_24h": {
+          "low": 48619.65,
+          "high": 50239.86
+        },
+        "range_52w": {
+          "low": 40787.96,
+          "high": 97963.62
+        },
+        "minute_btc": 0.87586497,
+        "buy_share": 0.3861121537946654,
+        "display_flow": {
+          "minute_btc": 2.01935698,
+          "buy_share": 0.48810566916207154,
+          "observed_trades": 530,
+          "venues": [
+            "Binance",
+            "Bitfinex",
+            "Bitso",
+            "Bitstamp",
+            "Coinbase",
+            "Gemini",
+            "Kraken",
+            "Upbit"
+          ],
+          "window_start": 1798300837.96404,
+          "window_end": 1798300897.96404,
+          "coverage": "sampled REST; incomplete venue coverage; unknown broadcast delay",
+          "complete": null,
+          "weighting": "BTC quantity",
+          "excludes": [
+            "USDT",
+            "Luno",
+            "Indodax",
+            "BTC Markets"
+          ],
+          "scope": "listed-venue-fiat",
+          "label": "9-VENUE FIAT",
+          "configured_venues": [
+            "Binance",
+            "Bitfinex",
+            "Bitso",
+            "Bitstamp",
+            "Coinbase",
+            "Gemini",
+            "Kraken",
+            "Upbit",
+            "bitFlyer"
+          ],
+          "window_seconds": 60,
+          "estimate": true,
+          "stream_comparable": false,
+          "source_fields": [
+            "deduplicated listed-venue fiat trades"
+          ],
+          "buy_btc": 0.9856595899999999,
+          "sell_btc": 1.03369739,
+          "by_venue_currency": [
+            {
+              "venue": "Binance",
+              "currency": "BRL",
+              "observed_trades": 3,
+              "btc": 0.00459,
+              "buy_btc": 0.00459,
+              "sell_btc": 0.0
+            },
+            {
+              "venue": "Binance",
+              "currency": "EUR",
+              "observed_trades": 9,
+              "btc": 0.026949999999999998,
+              "buy_btc": 0.02341,
+              "sell_btc": 0.00354
+            },
+            {
+              "venue": "Binance",
+              "currency": "JPY",
+              "observed_trades": 9,
+              "btc": 0.041916000000000016,
+              "buy_btc": 0.04186400000000001,
+              "sell_btc": 5.2000000000000004e-05
+            },
+            {
+              "venue": "Binance",
+              "currency": "TRY",
+              "observed_trades": 5,
+              "btc": 0.00369,
+              "buy_btc": 2e-05,
+              "sell_btc": 0.00367
+            },
+            {
+              "venue": "Bitfinex",
+              "currency": "USD",
+              "observed_trades": 4,
+              "btc": 0.00126365,
+              "buy_btc": 0.0009421900000000001,
+              "sell_btc": 0.00032146
+            },
+            {
+              "venue": "Bitso",
+              "currency": "MXN",
+              "observed_trades": 1,
+              "btc": 0.00410164,
+              "buy_btc": 0.0,
+              "sell_btc": 0.00410164
+            },
+            {
+              "venue": "Bitstamp",
+              "currency": "EUR",
+              "observed_trades": 4,
+              "btc": 0.0011831699999999999,
+              "buy_btc": 0.0011831699999999999,
+              "sell_btc": 0.0
+            },
+            {
+              "venue": "Bitstamp",
+              "currency": "USD",
+              "observed_trades": 17,
+              "btc": 0.46867145000000004,
+              "buy_btc": 0.13654989999999995,
+              "sell_btc": 0.33212155
+            },
+            {
+              "venue": "Coinbase",
+              "currency": "EUR",
+              "observed_trades": 10,
+              "btc": 0.029884029999999995,
+              "buy_btc": 0.00803288,
+              "sell_btc": 0.021851150000000003
+            },
+            {
+              "venue": "Coinbase",
+              "currency": "GBP",
+              "observed_trades": 6,
+              "btc": 0.011849520000000002,
+              "buy_btc": 0.00220168,
+              "sell_btc": 0.00964784
+            },
+            {
+              "venue": "Coinbase",
+              "currency": "USD",
+              "observed_trades": 339,
+              "btc": 0.8758649700000001,
+              "buy_btc": 0.33818211000000015,
+              "sell_btc": 0.5376828599999997
+            },
+            {
+              "venue": "Gemini",
+              "currency": "USD",
+              "observed_trades": 3,
+              "btc": 0.0003011,
+              "buy_btc": 0.0003011,
+              "sell_btc": 0.0
+            },
+            {
+              "venue": "Kraken",
+              "currency": "EUR",
+              "observed_trades": 4,
+              "btc": 0.0023848399999999996,
+              "buy_btc": 0.00039202999999999997,
+              "sell_btc": 0.00199281
+            },
+            {
+              "venue": "Kraken",
+              "currency": "USD",
+              "observed_trades": 108,
+              "btc": 0.5307580299999998,
+              "buy_btc": 0.41204195,
+              "sell_btc": 0.11871608000000002
+            },
+            {
+              "venue": "Upbit",
+              "currency": "KRW",
+              "observed_trades": 8,
+              "btc": 0.015948579999999997,
+              "buy_btc": 0.015948579999999997,
+              "sell_btc": 0.0
+            }
+          ],
+          "definition": "BTC-weighted aggressor buys / listed-venue fiat BTC; trailing 60s",
+          "diagnostic_export": {
+            "observed_trades": 1109,
+            "exported_trades": 1109,
+            "cap": 2000,
+            "truncated": false,
+            "aggregates_complete": true
+          }
+        },
+        "venues": {
+          "Coinbase USD": {
+            "ok": true,
+            "asof": 1798300893.994437,
+            "pages": 1,
+            "backfill_error": false,
+            "overlap_reached": true
+          },
+          "Kraken EUR": {
+            "ok": true,
+            "asof": 1798300894.026212
+          },
+          "Bitstamp EUR": {
+            "ok": true,
+            "asof": 1798300894.2953446
+          },
+          "Kraken JPY": {
+            "ok": true,
+            "asof": 1798300894.2636964
+          },
+          "Bitfinex USD": {
+            "ok": true,
+            "asof": 1798300894.311417,
+            "response_count": 7,
+            "response_cap": 1000,
+            "cap_reached": false,
+            "window_start": 1798300834.311417,
+            "accepted_event_end": 1798300896.311417,
+            "retries": 0
+          },
+          "Binance BRL": {
+            "ok": true,
+            "asof": 1798300894.121269,
+            "response_count": 1000,
+            "response_cap": 1000,
+            "cap_reached": true
+          },
+          "Luno ZAR": {
+            "ok": true,
+            "asof": 1798300895.0901453
+          },
+          "Kraken GBP": {
+            "ok": true,
+            "asof": 1798300895.0595155
+          },
+          "Kraken CAD": {
+            "ok": true,
+            "asof": 1798300895.0646744
+          },
+          "Binance TRY": {
+            "ok": true,
+            "asof": 1798300894.152974,
+            "response_count": 1000,
+            "response_cap": 1000,
+            "cap_reached": true
+          },
+          "Upbit KRW": {
+            "ok": true,
+            "asof": 1798300894.0358424
+          },
+          "Bitso MXN": {
+            "ok": true,
+            "asof": 1798300895.1178317
+          },
+          "bitFlyer JPY": {
+            "ok": true,
+            "asof": 1798300894.8321197
+          },
+          "Indodax IDR": {
+            "ok": true,
+            "asof": 1798300895.8273637
+          },
+          "Bitstamp USD": {
+            "ok": true,
+            "asof": 1798300896.2396612
+          },
+          "OKX USDT": {
+            "ok": true,
+            "asof": 1798300895.896879
+          },
+          "BTC Markets AUD": {
+            "ok": true,
+            "asof": 1798300895.764641
+          },
+          "Gemini USD": {
+            "ok": true,
+            "asof": 1798300894.8005006
+          },
+          "Bybit USDT": {
+            "ok": true,
+            "asof": 1798300895.948629
+          },
+          "Kraken CHF": {
+            "ok": true,
+            "asof": 1798300896.365623
+          },
+          "Kraken USD": {
+            "ok": true,
+            "asof": 1798300896.0805957
+          },
+          "Coinbase GBP": {
+            "ok": true,
+            "asof": 1798300896.5084548,
+            "pages": 1,
+            "backfill_error": false,
+            "overlap_reached": true
+          },
+          "Coinbase EUR": {
+            "ok": true,
+            "asof": 1798300896.4926255,
+            "pages": 1,
+            "backfill_error": false,
+            "overlap_reached": true
+          },
+          "Binance JPY": {
+            "ok": true,
+            "asof": 1798300896.5719965,
+            "response_count": 1000,
+            "response_cap": 1000,
+            "cap_reached": true
+          },
+          "Binance EUR": {
+            "ok": true,
+            "asof": 1798300896.540292,
+            "response_count": 1000,
+            "response_cap": 1000,
+            "cap_reached": true
+          }
+        },
+        "freshness": {
+          "quote": {
+            "acquired_at": 1798300896.3972492,
+            "stale": false,
+            "max_age_seconds": 15
+          },
+          "ticker": {
+            "acquired_at": 1798300852.3043296,
+            "stale": false,
+            "max_age_seconds": 120,
+            "source": "Coinbase BTC-USD 24h stats",
+            "source_event_at": null
+          },
+          "range_24h": {
+            "acquired_at": 1798300853.2981756,
+            "stale": false,
+            "max_age_seconds": 120,
+            "source_event_at": 1798300800,
+            "source": "Coinbase BTC-USD trailing 24h, 5m boundary approximation"
+          },
+          "candles_1m": {
+            "acquired_at": 1798300897.0295053,
+            "stale": false,
+            "max_age_seconds": 15
+          },
+          "candles_5m": {
+            "acquired_at": 1798300853.2981756,
+            "stale": false,
+            "max_age_seconds": 120,
+            "source_event_at": 1798300800
+          },
+          "candles_1H": {
+            "acquired_at": 1798300854.2256684,
+            "stale": false,
+            "max_age_seconds": 120,
+            "source_event_at": 1798300800
+          },
+          "candles_4H": {
+            "acquired_at": 1798300856.8567762,
+            "stale": false,
+            "max_age_seconds": 120,
+            "source_event_at": 1798300800
+          },
+          "candles_D": {
+            "acquired_at": 1798300857.8219295,
+            "stale": false,
+            "max_age_seconds": 120,
+            "source_event_at": 1798243200
+          },
+          "range_52w": {
+            "acquired_at": 1798300857.8219295,
+            "stale": false,
+            "max_age_seconds": 120,
+            "source_event_at": 1798243200,
+            "available": true
+          },
+          "depth": {
+            "acquired_at": 1798300858.765666,
+            "stale": false,
+            "max_age_seconds": 120
+          },
+          "heat": {
+            "acquired_at": 1798300861.3420045,
+            "stale": false,
+            "max_age_seconds": 120,
+            "source": "mixed layers; inspect layer asof/acquired_at",
+            "inputs": {
+              "depth": {
+                "acquired_at": 1798300858.765666,
+                "stale": false,
+                "max_age_seconds": 120
+              },
+              "candles_5m": {
+                "acquired_at": 1798300853.2981756,
+                "stale": false,
+                "max_age_seconds": 120,
+                "source_event_at": 1798300800
+              }
+            }
+          }
+        }
+      },
+      "desk_currency_btc": {
+        "BRL": 0.00459,
+        "EUR": 0.06040203999999999,
+        "JPY": 0.041916000000000016,
+        "TRY": 0.00369,
+        "USD": 1.8768591999999997,
+        "MXN": 0.00410164,
+        "GBP": 0.011849520000000002,
+        "KRW": 0.015948579999999997
+      },
+      "differences": {
+        "price_pct": -0.08819245864858383,
+        "change_pp": -0.21574258599443952,
+        "minute_btc_pct": 9.747661956521725,
+        "buy_pp": -9.18943308379285
+      },
+      "heat": {
+        "range": "24h",
+        "asof": 1798300877.1681135,
+        "stale": false,
+        "layers": [
+          {
+            "source": "Coinbase",
+            "kind": "volume_profile",
+            "asof": 1798300877.1681135,
+            "acquired_at": 1798300876.2446523,
+            "stale": false,
+            "window_start": 1798214477.1681135,
+            "window_end": 1798300877.1681135,
+            "event_end": 1798300800,
+            "request_page_cap": 22,
+            "request_row_cap": 500,
+            "completeness_basis": "loaded candle coverage and gaps",
+            "note": "OBSERVED Coinbase spot candle volume; allocation within candle high/low is estimated",
+            "quantity_definition": {
+              "quantity": "traded_spot_volume_price_allocation",
+              "currency": "USD",
+              "window_start": 1798214477.1681135,
+              "window_end": 1798300877.1681135,
+              "bucket_count": 320,
+              "price_bucket_width": 5.063156249998428,
+              "exchanges_summed": false,
+              "allocation": "uniform_within_candle_high_low",
+              "liquidations": false
+            },
+            "interval": "5M",
+            "complete": true,
+            "gaps": 0,
+            "coverage_start": 1798214700
+          },
+          {
+            "source": "Coinbase depth",
+            "kind": "resting_depth",
+            "asof": 1798300858.765666,
+            "acquired_at": 1798300858.765666,
+            "stale": false
+          },
+          {
+            "source": "Binance",
+            "kind": "liquidation_estimate",
+            "asof": 1798300800.0,
+            "acquired_at": 1798300878.022566,
+            "window_start": 1798214477.1681135,
+            "window_end": 1798300877.1681135,
+            "event_end": 1798300800.0,
+            "request_page_cap": 9,
+            "request_row_cap": 500,
+            "quantity_definition": {
+              "quantity": "estimated_surviving_position_notional",
+              "currency": "USD_approx_USDT",
+              "price_bucket_width": 33.55558843750002,
+              "bucket_count": 320,
+              "snapshot_semantics": "inventory_at_column_end_not_time_sum",
+              "input_start": 1798214700.0,
+              "input_end": 1798300800.0,
+              "input_points": 288,
+              "input_step_seconds": 300.0,
+              "initial_inventory": "zero_unknown_preexisting_positions",
+              "leverage_weights": {
+                "10": 0.25,
+                "25": 0.25,
+                "50": 0.25,
+                "100": 0.25
+              },
+              "long_fraction": 0.5,
+              "short_fraction": 0.5,
+              "maintenance_margin_rate": 0.005,
+              "oi_decrease": "proportional_inventory_reduction",
+              "price_cross": "remove_crossed_levels",
+              "side_aggregation": "long_plus_short_within_same_venue_bucket",
+              "exchanges_summed": false,
+              "price_interval_seconds": 300,
+              "price_alignment": "latest closed Coinbase candle at each OI timestamp"
+            },
+            "magnet_band_width_pct": 0.3,
+            "magnet_quantity_note": "Latest modeled inventory in a 0.3% full-width band; overlapping alternatives, never sum bands or venues",
+            "stale": false,
+            "coverage_start": 1798214700.0,
+            "period": "5m",
+            "note": "MODEL / Binance OI, Coinbase price proxy; venue may limit history to 30 days even at 1d"
+          },
+          {
+            "source": "Bybit",
+            "kind": "liquidation_estimate",
+            "asof": 1798300800.0,
+            "acquired_at": 1798300860.1987915,
+            "quantity_definition": {
+              "quantity": "estimated_surviving_position_notional",
+              "currency": "USD_approx_USDT",
+              "price_bucket_width": 41.48464125000003,
+              "bucket_count": 240,
+              "snapshot_semantics": "inventory_at_column_end_not_time_sum",
+              "input_start": 1798257900.0,
+              "input_end": 1798300800.0,
+              "input_points": 144,
+              "input_step_seconds": 300.0,
+              "initial_inventory": "zero_unknown_preexisting_positions",
+              "leverage_weights": {
+                "10": 0.25,
+                "25": 0.25,
+                "50": 0.25,
+                "100": 0.25
+              },
+              "long_fraction": 0.5,
+              "short_fraction": 0.5,
+              "maintenance_margin_rate": 0.005,
+              "oi_decrease": "proportional_inventory_reduction",
+              "price_cross": "remove_crossed_levels",
+              "side_aggregation": "long_plus_short_within_same_venue_bucket",
+              "exchanges_summed": false
+            },
+            "oi_input_basis": "single-side BTC, converted at Coinbase close",
+            "price_proxy": "Coinbase BTC-USD 5m",
+            "stale": false,
+            "coverage_start": 1798257600.0,
+            "coverage_end": 1798300800.0,
+            "note": "MODEL / partial venue history; not a full-window reconstruction"
+          },
+          {
+            "source": "OKX",
+            "kind": "liquidation_estimate",
+            "asof": 1798300500.0,
+            "acquired_at": 1798300860.655741,
+            "quantity_definition": {
+              "quantity": "estimated_surviving_position_notional",
+              "currency": "USD_approx_USDT",
+              "price_bucket_width": 41.71375708333335,
+              "bucket_count": 240,
+              "snapshot_semantics": "inventory_at_column_end_not_time_sum",
+              "input_start": 1798257600.0,
+              "input_end": 1798300500.0,
+              "input_points": 144,
+              "input_step_seconds": 300.0,
+              "initial_inventory": "zero_unknown_preexisting_positions",
+              "leverage_weights": {
+                "10": 0.25,
+                "25": 0.25,
+                "50": 0.25,
+                "100": 0.25
+              },
+              "long_fraction": 0.5,
+              "short_fraction": 0.5,
+              "maintenance_margin_rate": 0.005,
+              "oi_decrease": "proportional_inventory_reduction",
+              "price_cross": "remove_crossed_levels",
+              "side_aggregation": "long_plus_short_within_same_venue_bucket",
+              "exchanges_summed": false
+            },
+            "oi_input_basis": "reported USD OI",
+            "price_proxy": "Coinbase BTC-USD 5m",
+            "stale": false,
+            "coverage_start": 1798257300.0,
+            "coverage_end": 1798300500.0,
+            "note": "MODEL / partial venue history; not a full-window reconstruction"
+          }
+        ]
+      },
+      "gates": {
+        "price": true,
+        "buy_share": true,
+        "range_24h": [
+          true,
+          true
+        ],
+        "range_52w": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "capture": {
+        "i": 3,
+        "request_utc": "2026-12-26T16:01:58.219196+00:00",
+        "frame_ok": true,
+        "frame_finished": "2026-12-26T16:02:01.060158+00:00",
+        "state": {
+          "finished": "2026-12-26T16:01:58.672359+00:00",
+          "ok": true
+        },
+        "heat": {
+          "finished": "2026-12-26T16:01:59.033887+00:00",
+          "ok": true
+        }
+      },
+      "stream": {
+        "price": 49365.45,
+        "change_pct": -0.02,
+        "minute_btc": 2.653,
+        "buy_pct": 56,
+        "view": "clean",
+        "currencies": {
+          "USD": 2.43,
+          "JPY": 0.07,
+          "EUR": 0.06,
+          "GBP": 0.04,
+          "KRW": 0.02,
+          "MXN": 0
+        },
+        "day_range": [
+          48688,
+          50299
+        ],
+        "year_range": [
+          40833,
+          97924
+        ]
+      },
+      "desk": {
+        "asof": "2026-12-26T16:01:54+00:00",
+        "price": 49325.195,
+        "change_24h": -0.0021834546993079185,
+        "range_24h": {
+          "low": 48619.65,
+          "high": 50239.86
+        },
+        "range_52w": {
+          "low": 40787.96,
+          "high": 97963.62
+        },
+        "minute_btc": 1.41552327,
+        "buy_share": 0.5467167629112872,
+        "display_flow": {
+          "minute_btc": 2.62797842,
+          "buy_share": 0.5289158462724363,
+          "observed_trades": 591,
+          "venues": [
+            "Binance",
+            "Bitfinex",
+            "Bitstamp",
+            "Coinbase",
+            "Gemini",
+            "Kraken",
+            "Upbit",
+            "bitFlyer"
+          ],
+          "window_start": 1798300856.4047182,
+          "window_end": 1798300916.4047182,
+          "coverage": "sampled REST; incomplete venue coverage; unknown broadcast delay",
+          "complete": null,
+          "weighting": "BTC quantity",
+          "excludes": [
+            "USDT",
+            "Luno",
+            "Indodax",
+            "BTC Markets"
+          ],
+          "scope": "listed-venue-fiat",
+          "label": "9-VENUE FIAT",
+          "configured_venues": [
+            "Binance",
+            "Bitfinex",
+            "Bitso",
+            "Bitstamp",
+            "Coinbase",
+            "Gemini",
+            "Kraken",
+            "Upbit",
+            "bitFlyer"
+          ],
+          "window_seconds": 60,
+          "estimate": true,
+          "stream_comparable": false,
+          "source_fields": [
+            "deduplicated listed-venue fiat trades"
+          ],
+          "buy_btc": 1.38997943,
+          "sell_btc": 1.23799899,
+          "by_venue_currency": [
+            {
+              "venue": "Binance",
+              "currency": "BRL",
+              "observed_trades": 2,
+              "btc": 0.00246,
+              "buy_btc": 0.00246,
+              "sell_btc": 0.0
+            },
+            {
+              "venue": "Binance",
+              "currency": "EUR",
+              "observed_trades": 6,
+              "btc": 0.024900000000000002,
+              "buy_btc": 0.02135,
+              "sell_btc": 0.00355
+            },
+            {
+              "venue": "Binance",
+              "currency": "JPY",
+              "observed_trades": 5,
+              "btc": 0.041239000000000005,
+              "buy_btc": 0.04120700000000001,
+              "sell_btc": 3.2e-05
+            },
+            {
+              "venue": "Binance",
+              "currency": "TRY",
+              "observed_trades": 2,
+              "btc": 2e-05,
+              "buy_btc": 0.0,
+              "sell_btc": 2e-05
+            },
+            {
+              "venue": "Bitfinex",
+              "currency": "USD",
+              "observed_trades": 5,
+              "btc": 0.00203159,
+              "buy_btc": 0.0009421900000000001,
+              "sell_btc": 0.0010894
+            },
+            {
+              "venue": "Bitstamp",
+              "currency": "USD",
+              "observed_trades": 21,
+              "btc": 0.50866502,
+              "buy_btc": 0.13775073999999995,
+              "sell_btc": 0.37091428
+            },
+            {
+              "venue": "Coinbase",
+              "currency": "EUR",
+              "observed_trades": 8,
+              "btc": 0.03137557,
+              "buy_btc": 0.00588498,
+              "sell_btc": 0.025490590000000004
+            },
+            {
+              "venue": "Coinbase",
+              "currency": "GBP",
+              "observed_trades": 10,
+              "btc": 0.03851572000000001,
+              "buy_btc": 0.00282285,
+              "sell_btc": 0.03569287000000001
+            },
+            {
+              "venue": "Coinbase",
+              "currency": "USD",
+              "observed_trades": 416,
+              "btc": 1.4155232699999951,
+              "buy_btc": 0.7738902999999999,
+              "sell_btc": 0.6416329700000002
+            },
+            {
+              "venue": "Gemini",
+              "currency": "USD",
+              "observed_trades": 6,
+              "btc": 0.0006051499999999999,
+              "buy_btc": 0.0006051499999999999,
+              "sell_btc": 0.0
+            },
+            {
+              "venue": "Kraken",
+              "currency": "EUR",
+              "observed_trades": 7,
+              "btc": 0.00360467,
+              "buy_btc": 0.00039202999999999997,
+              "sell_btc": 0.00321264
+            },
+            {
+              "venue": "Kraken",
+              "currency": "USD",
+              "observed_trades": 89,
+              "btc": 0.5064152399999998,
+              "buy_btc": 0.38695055,
+              "sell_btc": 0.11946468999999998
+            },
+            {
+              "venue": "Upbit",
+              "currency": "KRW",
+              "observed_trades": 12,
+              "btc": 0.02247383,
+              "buy_btc": 0.015723639999999997,
+              "sell_btc": 0.00675019
+            },
+            {
+              "venue": "bitFlyer",
+              "currency": "JPY",
+              "observed_trades": 2,
+              "btc": 0.03014936,
+              "buy_btc": 0.0,
+              "sell_btc": 0.03014936
+            }
+          ],
+          "definition": "BTC-weighted aggressor buys / listed-venue fiat BTC; trailing 60s",
+          "diagnostic_export": {
+            "observed_trades": 1043,
+            "exported_trades": 1043,
+            "cap": 2000,
+            "truncated": false,
+            "aggregates_complete": true
+          }
+        },
+        "venues": {
+          "Coinbase USD": {
+            "ok": true,
+            "asof": 1798300912.4562624,
+            "pages": 1,
+            "backfill_error": false,
+            "overlap_reached": true
+          },
+          "Kraken EUR": {
+            "ok": true,
+            "asof": 1798300912.4820476
+          },
+          "Bitstamp EUR": {
+            "ok": true,
+            "asof": 1798300912.6833541
+          },
+          "Kraken JPY": {
+            "ok": true,
+            "asof": 1798300912.6299336
+          },
+          "Bitfinex USD": {
+            "ok": true,
+            "asof": 1798300912.7150636,
+            "response_count": 5,
+            "response_cap": 1000,
+            "cap_reached": false,
+            "window_start": 1798300852.7150636,
+            "accepted_event_end": 1798300914.7150636,
+            "retries": 0
+          },
+          "Binance BRL": {
+            "ok": true,
+            "asof": 1798300912.5377555,
+            "response_count": 1000,
+            "response_cap": 1000,
+            "cap_reached": true
+          },
+          "Luno ZAR": {
+            "ok": true,
+            "asof": 1798300913.5911064
+          },
+          "Kraken GBP": {
+            "ok": true,
+            "asof": 1798300913.3427901
+          },
+          "Kraken CAD": {
+            "ok": true,
+            "asof": 1798300913.5530407
+          },
+          "Binance TRY": {
+            "ok": true,
+            "asof": 1798300912.5669575,
+            "response_count": 1000,
+            "response_cap": 1000,
+            "cap_reached": true
+          },
+          "Upbit KRW": {
+            "ok": true,
+            "asof": 1798300912.5133579
+          },
+          "Bitso MXN": {
+            "ok": true,
+            "asof": 1798300913.6805596
+          },
+          "bitFlyer JPY": {
+            "ok": true,
+            "asof": 1798300913.2717445
+          },
+          "Indodax IDR": {
+            "ok": true,
+            "asof": 1798300913.9519508
+          },
+          "Bitstamp USD": {
+            "ok": true,
+            "asof": 1798300914.4102309
+          },
+          "OKX USDT": {
+            "ok": true,
+            "asof": 1798300913.9519508
+          },
+          "BTC Markets AUD": {
+            "ok": true,
+            "asof": 1798300913.7218306
+          },
+          "Gemini USD": {
+            "ok": true,
+            "asof": 1798300913.255916
+          },
+          "Bybit USDT": {
+            "ok": true,
+            "asof": 1798300914.2359388
+          },
+          "Kraken CHF": {
+            "ok": true,
+            "asof": 1798300914.523996
+          },
+          "Kraken USD": {
+            "ok": true,
+            "asof": 1798300914.2990677
+          },
+          "Coinbase GBP": {
+            "ok": true,
+            "asof": 1798300914.8937576,
+            "pages": 1,
+            "backfill_error": false,
+            "overlap_reached": true
+          },
+          "Coinbase EUR": {
+            "ok": true,
+            "asof": 1798300914.5841773,
+            "pages": 1,
+            "backfill_error": false,
+            "overlap_reached": true
+          },
+          "Binance JPY": {
+            "ok": true,
+            "asof": 1798300915.000142,
+            "response_count": 1000,
+            "response_cap": 1000,
+            "cap_reached": true
+          },
+          "Binance EUR": {
+            "ok": true,
+            "asof": 1798300914.919182,
+            "response_count": 1000,
+            "response_cap": 1000,
+            "cap_reached": true
+          }
+        },
+        "freshness": {
+          "quote": {
+            "acquired_at": 1798300914.5199716,
+            "stale": false,
+            "max_age_seconds": 15
+          },
+          "ticker": {
+            "acquired_at": 1798300852.3043296,
+            "stale": false,
+            "max_age_seconds": 120,
+            "source": "Coinbase BTC-USD 24h stats",
+            "source_event_at": null
+          },
+          "range_24h": {
+            "acquired_at": 1798300853.2981756,
+            "stale": false,
+            "max_age_seconds": 120,
+            "source_event_at": 1798300800,
+            "source": "Coinbase BTC-USD trailing 24h, 5m boundary approximation"
+          },
+          "candles_1m": {
+            "acquired_at": 1798300915.5161521,
+            "stale": false,
+            "max_age_seconds": 15
+          },
+          "candles_5m": {
+            "acquired_at": 1798300853.2981756,
+            "stale": false,
+            "max_age_seconds": 120,
+            "source_event_at": 1798300800
+          },
+          "candles_1H": {
+            "acquired_at": 1798300854.2256684,
+            "stale": false,
+            "max_age_seconds": 120,
+            "source_event_at": 1798300800
+          },
+          "candles_4H": {
+            "acquired_at": 1798300856.8567762,
+            "stale": false,
+            "max_age_seconds": 120,
+            "source_event_at": 1798300800
+          },
+          "candles_D": {
+            "acquired_at": 1798300857.8219295,
+            "stale": false,
+            "max_age_seconds": 120,
+            "source_event_at": 1798243200
+          },
+          "range_52w": {
+            "acquired_at": 1798300857.8219295,
+            "stale": false,
+            "max_age_seconds": 120,
+            "source_event_at": 1798243200,
+            "available": true
+          },
+          "depth": {
+            "acquired_at": 1798300858.765666,
+            "stale": false,
+            "max_age_seconds": 120
+          },
+          "heat": {
+            "acquired_at": 1798300861.3420045,
+            "stale": false,
+            "max_age_seconds": 120,
+            "source": "mixed layers; inspect layer asof/acquired_at",
+            "inputs": {
+              "depth": {
+                "acquired_at": 1798300858.765666,
+                "stale": false,
+                "max_age_seconds": 120
+              },
+              "candles_5m": {
+                "acquired_at": 1798300853.2981756,
+                "stale": false,
+                "max_age_seconds": 120,
+                "source_event_at": 1798300800
+              }
+            }
+          }
+        }
+      },
+      "desk_currency_btc": {
+        "BRL": 0.00246,
+        "EUR": 0.059880239999999994,
+        "JPY": 0.07138836000000001,
+        "TRY": 2e-05,
+        "USD": 2.433240269999995,
+        "GBP": 0.03851572000000001,
+        "KRW": 0.02247383
+      },
+      "differences": {
+        "price_pct": -0.08154488615013111,
+        "change_pp": -0.19834546993079186,
+        "minute_btc_pct": -0.9431428571428646,
+        "buy_pp": -3.108415372756376
+      },
+      "heat": {
+        "range": "24h",
+        "asof": 1798300877.1681135,
+        "stale": false,
+        "layers": [
+          {
+            "source": "Coinbase",
+            "kind": "volume_profile",
+            "asof": 1798300877.1681135,
+            "acquired_at": 1798300876.2446523,
+            "stale": false,
+            "window_start": 1798214477.1681135,
+            "window_end": 1798300877.1681135,
+            "event_end": 1798300800,
+            "request_page_cap": 22,
+            "request_row_cap": 500,
+            "completeness_basis": "loaded candle coverage and gaps",
+            "note": "OBSERVED Coinbase spot candle volume; allocation within candle high/low is estimated",
+            "quantity_definition": {
+              "quantity": "traded_spot_volume_price_allocation",
+              "currency": "USD",
+              "window_start": 1798214477.1681135,
+              "window_end": 1798300877.1681135,
+              "bucket_count": 320,
+              "price_bucket_width": 5.063156249998428,
+              "exchanges_summed": false,
+              "allocation": "uniform_within_candle_high_low",
+              "liquidations": false
+            },
+            "interval": "5M",
+            "complete": true,
+            "gaps": 0,
+            "coverage_start": 1798214700
+          },
+          {
+            "source": "Coinbase depth",
+            "kind": "resting_depth",
+            "asof": 1798300858.765666,
+            "acquired_at": 1798300858.765666,
+            "stale": false
+          },
+          {
+            "source": "Binance",
+            "kind": "liquidation_estimate",
+            "asof": 1798300800.0,
+            "acquired_at": 1798300878.022566,
+            "window_start": 1798214477.1681135,
+            "window_end": 1798300877.1681135,
+            "event_end": 1798300800.0,
+            "request_page_cap": 9,
+            "request_row_cap": 500,
+            "quantity_definition": {
+              "quantity": "estimated_surviving_position_notional",
+              "currency": "USD_approx_USDT",
+              "price_bucket_width": 33.55558843750002,
+              "bucket_count": 320,
+              "snapshot_semantics": "inventory_at_column_end_not_time_sum",
+              "input_start": 1798214700.0,
+              "input_end": 1798300800.0,
+              "input_points": 288,
+              "input_step_seconds": 300.0,
+              "initial_inventory": "zero_unknown_preexisting_positions",
+              "leverage_weights": {
+                "10": 0.25,
+                "25": 0.25,
+                "50": 0.25,
+                "100": 0.25
+              },
+              "long_fraction": 0.5,
+              "short_fraction": 0.5,
+              "maintenance_margin_rate": 0.005,
+              "oi_decrease": "proportional_inventory_reduction",
+              "price_cross": "remove_crossed_levels",
+              "side_aggregation": "long_plus_short_within_same_venue_bucket",
+              "exchanges_summed": false,
+              "price_interval_seconds": 300,
+              "price_alignment": "latest closed Coinbase candle at each OI timestamp"
+            },
+            "magnet_band_width_pct": 0.3,
+            "magnet_quantity_note": "Latest modeled inventory in a 0.3% full-width band; overlapping alternatives, never sum bands or venues",
+            "stale": false,
+            "coverage_start": 1798214700.0,
+            "period": "5m",
+            "note": "MODEL / Binance OI, Coinbase price proxy; venue may limit history to 30 days even at 1d"
+          },
+          {
+            "source": "Bybit",
+            "kind": "liquidation_estimate",
+            "asof": 1798300800.0,
+            "acquired_at": 1798300860.1987915,
+            "quantity_definition": {
+              "quantity": "estimated_surviving_position_notional",
+              "currency": "USD_approx_USDT",
+              "price_bucket_width": 41.48464125000003,
+              "bucket_count": 240,
+              "snapshot_semantics": "inventory_at_column_end_not_time_sum",
+              "input_start": 1798257900.0,
+              "input_end": 1798300800.0,
+              "input_points": 144,
+              "input_step_seconds": 300.0,
+              "initial_inventory": "zero_unknown_preexisting_positions",
+              "leverage_weights": {
+                "10": 0.25,
+                "25": 0.25,
+                "50": 0.25,
+                "100": 0.25
+              },
+              "long_fraction": 0.5,
+              "short_fraction": 0.5,
+              "maintenance_margin_rate": 0.005,
+              "oi_decrease": "proportional_inventory_reduction",
+              "price_cross": "remove_crossed_levels",
+              "side_aggregation": "long_plus_short_within_same_venue_bucket",
+              "exchanges_summed": false
+            },
+            "oi_input_basis": "single-side BTC, converted at Coinbase close",
+            "price_proxy": "Coinbase BTC-USD 5m",
+            "stale": false,
+            "coverage_start": 1798257600.0,
+            "coverage_end": 1798300800.0,
+            "note": "MODEL / partial venue history; not a full-window reconstruction"
+          },
+          {
+            "source": "OKX",
+            "kind": "liquidation_estimate",
+            "asof": 1798300500.0,
+            "acquired_at": 1798300860.655741,
+            "quantity_definition": {
+              "quantity": "estimated_surviving_position_notional",
+              "currency": "USD_approx_USDT",
+              "price_bucket_width": 41.71375708333335,
+              "bucket_count": 240,
+              "snapshot_semantics": "inventory_at_column_end_not_time_sum",
+              "input_start": 1798257600.0,
+              "input_end": 1798300500.0,
+              "input_points": 144,
+              "input_step_seconds": 300.0,
+              "initial_inventory": "zero_unknown_preexisting_positions",
+              "leverage_weights": {
+                "10": 0.25,
+                "25": 0.25,
+                "50": 0.25,
+                "100": 0.25
+              },
+              "long_fraction": 0.5,
+              "short_fraction": 0.5,
+              "maintenance_margin_rate": 0.005,
+              "oi_decrease": "proportional_inventory_reduction",
+              "price_cross": "remove_crossed_levels",
+              "side_aggregation": "long_plus_short_within_same_venue_bucket",
+              "exchanges_summed": false
+            },
+            "oi_input_basis": "reported USD OI",
+            "price_proxy": "Coinbase BTC-USD 5m",
+            "stale": false,
+            "coverage_start": 1798257300.0,
+            "coverage_end": 1798300500.0,
+            "note": "MODEL / partial venue history; not a full-window reconstruction"
+          }
+        ]
+      },
+      "gates": {
+        "price": true,
+        "buy_share": true,
+        "range_24h": [
+          true,
+          true
+        ],
+        "range_52w": [
+          true,
+          true
+        ]
+      }
+    }
+  ],
+  "heat_frame1": {
+    "price": 49669,
+    "usd": 29600000,
+    "chance_pct": 78,
+    "visible_heat_window_approx": [
+      47600,
+      51150
+    ],
+    "highlight_height_px_approx": 26,
+    "pixels_per_500_usd_approx": 92,
+    "span_usd_approx": 141.30434782608697,
+    "fixed_0_3pct_span_usd": 149.007,
+    "rulers": [
+      {
+        "stream_price": 50653,
+        "stream_usd": 21800000.0,
+        "desk_selected_24h": {
+          "Binance": {
+            "usd": 26711728.311772887,
+            "difference_pct": 22.530863815471957,
+            "asof": 1798300800.0
+          },
+          "Bybit": {
+            "usd": 8692114.494421097,
+            "difference_pct": -60.127915163205984,
+            "asof": 1798300800.0
+          },
+          "OKX": {
+            "usd": 5002069.659322066,
+            "difference_pct": -77.05472633338502,
+            "asof": 1798300500.0
+          }
+        },
+        "desk_state_native": {
+          "Binance": {
+            "usd": 16579309.0505489,
+            "difference_pct": -23.948123621335327,
+            "asof": 1798300800.0
+          },
+          "Bybit": {
+            "usd": 8692114.494421097,
+            "difference_pct": -60.127915163205984,
+            "asof": 1798300800.0
+          },
+          "OKX": {
+            "usd": 5002069.659322066,
+            "difference_pct": -77.05472633338502,
+            "asof": 1798300500.0
+          }
+        }
+      },
+      {
+        "stream_price": 49964,
+        "stream_usd": 11500000.0,
+        "desk_selected_24h": {
+          "Binance": {
+            "usd": 7844408.652025729,
+            "difference_pct": -31.78775085195018,
+            "asof": 1798300800.0
+          },
+          "Bybit": {
+            "usd": 2240936.765448002,
+            "difference_pct": -80.51359334393042,
+            "asof": 1798300800.0
+          },
+          "OKX": {
+            "usd": 3919969.9673892623,
+            "difference_pct": -65.91330463139772,
+            "asof": 1798300500.0
+          }
+        },
+        "desk_state_native": {
+          "Binance": {
+            "usd": 7646232.5671394365,
+            "difference_pct": -33.51102115530925,
+            "asof": 1798300800.0
+          },
+          "Bybit": {
+            "usd": 2240936.765448002,
+            "difference_pct": -80.51359334393042,
+            "asof": 1798300800.0
+          },
+          "OKX": {
+            "usd": 3919969.9673892623,
+            "difference_pct": -65.91330463139772,
+            "asof": 1798300500.0
+          }
+        }
+      },
+      {
+        "stream_price": 49669,
+        "stream_usd": 29600000.0,
+        "desk_selected_24h": {
+          "Binance": {
+            "usd": 30173425.462550603,
+            "difference_pct": 1.9372481842925726,
+            "asof": 1798300800.0
+          },
+          "Bybit": {
+            "usd": 10919366.253283406,
+            "difference_pct": -63.110249144312824,
+            "asof": 1798300800.0
+          },
+          "OKX": {
+            "usd": 6384857.244679462,
+            "difference_pct": -78.42953633554237,
+            "asof": 1798300500.0
+          }
+        },
+        "desk_state_native": {
+          "Binance": {
+            "usd": 29161525.739616085,
+            "difference_pct": -1.4813319607564712,
+            "asof": 1798300800.0
+          },
+          "Bybit": {
+            "usd": 10919366.253283406,
+            "difference_pct": -63.110249144312824,
+            "asof": 1798300800.0
+          },
+          "OKX": {
+            "usd": 6384857.244679462,
+            "difference_pct": -78.42953633554237,
+            "asof": 1798300500.0
+          }
+        }
+      },
+      {
+        "stream_price": 48531,
+        "stream_usd": 36700000.0,
+        "desk_selected_24h": {
+          "Binance": {
+            "usd": 14275877.104382968,
+            "difference_pct": -61.1011523041336,
+            "asof": 1798300800.0
+          },
+          "Bybit": {
+            "usd": 7748644.897787321,
+            "difference_pct": -78.88652616406723,
+            "asof": 1798300800.0
+          },
+          "OKX": {
+            "usd": 6042322.915042142,
+            "difference_pct": -83.5359048636454,
+            "asof": 1798300500.0
+          }
+        },
+        "desk_state_native": {
+          "Binance": {
+            "usd": 7353612.796222778,
+            "difference_pct": -79.96290791219951,
+            "asof": 1798300800.0
+          },
+          "Bybit": {
+            "usd": 7748644.897787321,
+            "difference_pct": -78.88652616406723,
+            "asof": 1798300800.0
+          },
+          "OKX": {
+            "usd": 6042322.915042142,
+            "difference_pct": -83.5359048636454,
+            "asof": 1798300500.0
+          }
+        }
+      },
+      {
+        "stream_price": 48206,
+        "stream_usd": 33100000.0,
+        "desk_selected_24h": {
+          "Binance": {
+            "usd": 31131074.217690602,
+            "difference_pct": -5.948416260753464,
+            "asof": 1798300800.0
+          },
+          "Bybit": {
+            "usd": 8405550.024950232,
+            "difference_pct": -74.60558904848872,
+            "asof": 1798300800.0
+          },
+          "OKX": {
+            "usd": 4703513.6916066725,
+            "difference_pct": -85.78998884710975,
+            "asof": 1798300500.0
+          }
+        },
+        "desk_state_native": {
+          "Binance": {
+            "usd": 16688994.31533945,
+            "difference_pct": -49.58007759716179,
+            "asof": 1798300800.0
+          },
+          "Bybit": {
+            "usd": 8405550.024950232,
+            "difference_pct": -74.60558904848872,
+            "asof": 1798300800.0
+          },
+          "OKX": {
+            "usd": 4703513.6916066725,
+            "difference_pct": -85.78998884710975,
+            "asof": 1798300500.0
+          }
+        }
+      },
+      {
+        "stream_price": 47766,
+        "stream_usd": 16500000.0,
+        "desk_selected_24h": {
+          "Binance": {
+            "usd": 11570693.286521979,
+            "difference_pct": -29.874586142291037,
+            "asof": 1798300800.0
+          },
+          "Bybit": {
+            "usd": 197389.88459482542,
+            "difference_pct": -98.80369766912227,
+            "asof": 1798300800.0
+          },
+          "OKX": {
+            "usd": 99532.96374132734,
+            "difference_pct": -99.39676991671924,
+            "asof": 1798300500.0
+          }
+        },
+        "desk_state_native": {
+          "Binance": {
+            "usd": 1987926.053023696,
+            "difference_pct": -87.9519633150079,
+            "asof": 1798300800.0
+          },
+          "Bybit": {
+            "usd": 197389.88459482542,
+            "difference_pct": -98.80369766912227,
+            "asof": 1798300800.0
+          },
+          "OKX": {
+            "usd": 99532.96374132734,
+            "difference_pct": -99.39676991671924,
+            "asof": 1798300500.0
+          }
+        }
+      }
+    ]
+  },
+  "clean_frames": {
+    "labelled_ticks": [
+      49300,
+      49440
+    ],
+    "visible_window_approx": [
+      49288,
+      49448
+    ],
+    "rsi": [
+      49.5,
+      46.6
+    ],
+    "condition": "bullish 309 minutes ago",
+    "magnet_and_usd_rulers": "not visible"
+  },
+  "desk_selected_containing_forecasts": [
+    {
+      "id": "24h-Binance-49569.33",
+      "low": 49569.331675037116,
+      "high": 49718.263067150394,
+      "usd": 34281371.80940835,
+      "p_hit": 0.883,
+      "n": 94,
+      "n_eff": 1,
+      "p_hit_ci": [
+        0.162,
+        0.997
+      ],
+      "horizon_hours": 24
+    },
+    {
+      "id": "24h-Binance-49535.83",
+      "low": 49535.82641998228,
+      "high": 49684.657145330246,
+      "usd": 31858206.637379866,
+      "p_hit": 0.883,
+      "n": 94,
+      "n_eff": 1,
+      "p_hit_ci": [
+        0.162,
+        0.997
+      ],
+      "horizon_hours": 24
+    },
+    {
+      "id": "24h-Binance-49602.84",
+      "low": 49602.836930091966,
+      "high": 49751.86898897056,
+      "usd": 28547071.703002736,
+      "p_hit": 0.862,
+      "n": 94,
+      "n_eff": 1,
+      "p_hit_ci": [
+        0.154,
+        0.995
+      ],
+      "horizon_hours": 24
+    }
+  ]
+}

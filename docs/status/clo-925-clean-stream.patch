@@ -1,0 +1,2508 @@
+From 81ddff2cf2fe07dc307ca350e0439170c461ca1c Mon Sep 17 00:00:00 2001
+From: Paperclip Quant <quant@paperclip.local>
+Date: Sat, 26 Dec 2026 18:09:41 +0200
+Subject: [PATCH] fix(desk): clean heat layers 1 -> 0 vs stream 0 (CLO-925)
+
+Three pairs: quote error -0.0815% to -0.0882%, ranges within 0.5%, buy gaps -3.11 to -9.19pp pass. First minute volume -39.47%; sampled venue/event populations differ. Selected Binance 49,669 band $30.173M vs stream $29.6M (+1.94%), no USD formula change.
+
+B previously retained one heat layer and magnet scale while the stream clean view had none; now B clears both heat canvases and uses candle scale, A restores heat. Replace conflicting CLO-720 assertion. Numerical feeds, probabilities and trading rules unchanged.
+
+809 Python tests and nine Node files pass; inspected before/after clean and heat screenshots.
+---
+ docs/FIRM_REGISTRY.md                     |    2 +
+ docs/PLATFORM_GUIDE.md                    |    3 +
+ docs/improvements.md                      |    2 +
+ docs/status/clo-925-numbers.json          | 2200 +++++++++++++++++++++
+ docs/status/clo-925-quota.json            |   30 +
+ docs/status/stream-compare.md             |   55 +
+ pionex_lab/live_desk/static/heat-layer.js |    2 +-
+ pionex_lab/live_desk/static/index.html    |    6 +-
+ pionex_lab/live_desk/static/stream.css    |    2 +-
+ tests/live_desk_flow_test.js              |    2 +-
+ tests/live_desk_heat_test.js              |   10 +-
+ tests/live_desk_stream_view_test.js       |   37 +
+ 12 files changed, 2341 insertions(+), 10 deletions(-)
+ create mode 100644 docs/status/clo-925-numbers.json
+ create mode 100644 docs/status/clo-925-quota.json
+ create mode 100644 tests/live_desk_stream_view_test.js
+
+diff --git a/docs/FIRM_REGISTRY.md b/docs/FIRM_REGISTRY.md
+index 9a1ac45..3d81014 100644
+--- a/docs/FIRM_REGISTRY.md
++++ b/docs/FIRM_REGISTRY.md
+@@ -47,3 +47,5 @@ Lesson: copying surviving positions at every timestamp created quadratic tempora
+ `scripts/dylan_decisions.py`: offline, on-demand evidence ledger and one-time admissibility audit; no schedule, network, model, database or order path. Owner Quant; Scout supplies source evidence. Success: every promoted decision has a primary timestamp locator, source duplicates remain traceable, missing fields stay unknown, and zero historical coverage cannot emit performance. Six targeted regressions cover those boundaries. Review 2026-12-29; retire-by 2027-01-09 unless used for a separately named evidence revision. Earlier catch: verify decision dates, chart/speech zone agreement and explicit partial quantities before coding a return test. Current result INSUFFICIENT evidence; no strategy run or arena change. See docs/status/clo-924-decision-evidence-2026-12-26.md.
+ 
+ CLO-924-P1 companion `scripts/dylan_proxy_test.py`: one on-demand BTC-only mechanical proxy experiment, existing v1 candidates and research.metrics bootstrap; read-only archive, bounded low-priority command, no schedule or network. Eleven targeted evidence/execution regressions cover source separation, ambiguous bars, partial turnover/funding, funding sign and end-window handling. Same owner/review/retire dates as D1 above. Success means reproducible all-arm reporting and no unregistered reruns, not profitability. P1 FAIL:344 combined simulated trades, -45.00bps mean; no track promotion. Earlier catch: require same-period decision labels and executable runner instructions before treating a proxy as imitation. See research/dylan_bot/PROXY_P1.md.
++
++- 2026-12-26 CLO-925: restored clean broadcast B (0 heat layers vs stream 0, previously 1); A restores heat. Regression tests/live_desk_stream_view_test.js exercises actual switch, poll redraw and clean autoscale; renderer tests verify canvas clearing. Earlier detection: assert rendered state, not just cycle labels. Review by 2027-01-09; no process or routine added.
+diff --git a/docs/PLATFORM_GUIDE.md b/docs/PLATFORM_GUIDE.md
+index 3f34ced..e4c522c 100644
+--- a/docs/PLATFORM_GUIDE.md
++++ b/docs/PLATFORM_GUIDE.md
+@@ -434,3 +434,6 @@ Existing flow workers now choose the trailing-minute request boundary when each
+ 
+ 
+ Update 26 December 2026 (CLO-906): the Binance modeled-dollar display band uses 0.3% full width, replacing 0.4%. The observed highlighted stream zone at 49,669 was approximately $147 wide; the desk definition spans $149.007 rather than $198.676. On paired native ~12h inventory (not the displayed 24h cache), that center changes $37.138M to $32.215M versus $29.8M, while all-six-ruler mean error worsens 34.01% to 44.34%. This is an in-sample price-span correction, not better overall USD accuracy. Native overlap, latest inventory only, separate venues and measured probability rules remain. Stream inventory/window and third-pair buy-share mismatch are unresolved. Next comparison freezes 0.3% and captures the selected range cache alongside state. Revert BAND_FRACTION to .004 to undo. Earlier dated settings remain historical.
++
++### CLO-925 clean broadcast correction (2026-12-26)
++Broadcast B is the clean one-minute candle view: heat and liquidation canvases clear, and nearby magnet bands do not expand its candle price scale. A restores the selected heat layer. Polling preserves the selected view; pause/manual-next controls retain their existing behavior. This replaces the CLO-720 heat-on-in-B behavior to match the measured clean stream view. Prices, volume, probabilities and entry rules are unchanged.
+diff --git a/docs/improvements.md b/docs/improvements.md
+index ba98468..60ac044 100644
+--- a/docs/improvements.md
++++ b/docs/improvements.md
+@@ -164,3 +164,5 @@ Problem: exploratory Coinbase120s buy-share substitution failed a fresh stream c
+ 
+ 
+ - 2026-12-26 CLO-906: corrected Binance display band span from 0.4% ($198.68 at 49,669) to 0.3% ($149.01), versus ~147 visually observed. Frozen diagnostic magnet USD $37.138M -> $32.215M vs $29.8M; six-ruler mean error worsens 34.01% -> 44.34%. Kept for span fidelity; not overall inventory parity. Third buy-share gap +15.74pp remains dependent on matched broadcast executions (CLO-367). Preregistered next comparison freezes 0.3%, pairs selected range cache and state, and retains all rulers.
++
++- 2026-12-26 CLO-925: measured stream clean view had no heat while desk B retained it. Clean switch and refresh now hide heat and remove magnet autoscale expansion; A restores heat. Before/after clean heat layers: 1 -> 0, stream 0. Kept after renderer/integration checks and visual verification; numerical feeds and probability estimates unchanged.
+diff --git a/docs/status/clo-925-numbers.json b/docs/status/clo-925-numbers.json
+new file mode 100644
+index 0000000..031a17a
+--- /dev/null
++++ b/docs/status/clo-925-numbers.json
+@@ -0,0 +1,2200 @@
++{
++  "issue": "CLO-925",
++  "source": "https://www.youtube.com/watch?v=TPaaes94bUY",
++  "alignment": "Concurrent acquisition; unknown broadcast event delay",
++  "pairs": [
++    {
++      "capture": {
++        "i": 1,
++        "request_utc": "2026-12-26T16:01:18.208298+00:00",
++        "frame_ok": true,
++        "frame_finished": "2026-12-26T16:01:21.542632+00:00",
++        "state": {
++          "finished": "2026-12-26T16:01:19.322364+00:00",
++          "ok": true
++        },
++        "heat": {
++          "finished": "2026-12-26T16:01:19.308565+00:00",
++          "ok": true
++        }
++      },
++      "stream": {
++        "price": 49378.54,
++        "change_pct": -0.02,
++        "minute_btc": 1.753,
++        "buy_pct": 66,
++        "view": "heat",
++        "currencies": {
++          "USD": 1.23,
++          "EUR": 0.46,
++          "TRY": 0.02,
++          "KRW": 0.01,
++          "BRL": 0.01,
++          "GBP": 0.01
++        },
++        "day_range": [
++          48688,
++          50299
++        ],
++        "year_range": [
++          40833,
++          97924
++        ]
++      },
++      "desk": {
++        "asof": "2026-12-26T16:01:17+00:00",
++        "price": 49337.155,
++        "change_24h": -0.00194151169468737,
++        "range_24h": {
++          "low": 48619.65,
++          "high": 50239.86
++        },
++        "range_52w": {
++          "low": 40787.96,
++          "high": 97963.62
++        },
++        "minute_btc": 0.68628684,
++        "buy_share": 0.6481667199097101,
++        "display_flow": {
++          "minute_btc": 1.06105322,
++          "buy_share": 0.5910413617141654,
++          "observed_trades": 493,
++          "venues": [
++            "Binance",
++            "Bitfinex",
++            "Bitso",
++            "Bitstamp",
++            "Coinbase",
++            "Gemini",
++            "Kraken",
++            "Upbit"
++          ],
++          "window_start": 1798300818.310406,
++          "window_end": 1798300878.310406,
++          "coverage": "sampled REST; incomplete venue coverage; unknown broadcast delay",
++          "complete": null,
++          "weighting": "BTC quantity",
++          "excludes": [
++            "USDT",
++            "Luno",
++            "Indodax",
++            "BTC Markets"
++          ],
++          "scope": "listed-venue-fiat",
++          "label": "9-VENUE FIAT",
++          "configured_venues": [
++            "Binance",
++            "Bitfinex",
++            "Bitso",
++            "Bitstamp",
++            "Coinbase",
++            "Gemini",
++            "Kraken",
++            "Upbit",
++            "bitFlyer"
++          ],
++          "window_seconds": 60,
++          "estimate": true,
++          "stream_comparable": false,
++          "source_fields": [
++            "deduplicated listed-venue fiat trades"
++          ],
++          "buy_btc": 0.62712634,
++          "sell_btc": 0.43392688,
++          "by_venue_currency": [
++            {
++              "venue": "Binance",
++              "currency": "BRL",
++              "observed_trades": 3,
++              "btc": 0.00404,
++              "buy_btc": 0.00347,
++              "sell_btc": 0.00057
++            },
++            {
++              "venue": "Binance",
++              "currency": "EUR",
++              "observed_trades": 7,
++              "btc": 0.004850000000000001,
++              "buy_btc": 0.0028199999999999996,
++              "sell_btc": 0.00203
++            },
++            {
++              "venue": "Binance",
++              "currency": "JPY",
++              "observed_trades": 11,
++              "btc": 0.00101,
++              "buy_btc": 0.0009140000000000001,
++              "sell_btc": 9.6e-05
++            },
++            {
++              "venue": "Binance",
++              "currency": "TRY",
++              "observed_trades": 7,
++              "btc": 0.02094,
++              "buy_btc": 2e-05,
++              "sell_btc": 0.02092
++            },
++            {
++              "venue": "Bitfinex",
++              "currency": "USD",
++              "observed_trades": 7,
++              "btc": 0.01429888,
++              "buy_btc": 0.01332158,
++              "sell_btc": 0.0009773
++            },
++            {
++              "venue": "Bitso",
++              "currency": "MXN",
++              "observed_trades": 1,
++              "btc": 0.00410164,
++              "buy_btc": 0.0,
++              "sell_btc": 0.00410164
++            },
++            {
++              "venue": "Bitstamp",
++              "currency": "EUR",
++              "observed_trades": 4,
++              "btc": 0.0011831699999999999,
++              "buy_btc": 0.0011831699999999999,
++              "sell_btc": 0.0
++            },
++            {
++              "venue": "Bitstamp",
++              "currency": "USD",
++              "observed_trades": 19,
++              "btc": 0.14308344,
++              "buy_btc": 0.0024663399999999996,
++              "sell_btc": 0.1406171
++            },
++            {
++              "venue": "Coinbase",
++              "currency": "EUR",
++              "observed_trades": 8,
++              "btc": 0.010200370000000002,
++              "buy_btc": 0.010200370000000002,
++              "sell_btc": 0.0
++            },
++            {
++              "venue": "Coinbase",
++              "currency": "GBP",
++              "observed_trades": 5,
++              "btc": 0.00843192,
++              "buy_btc": 0.00843192,
++              "sell_btc": 0.0
++            },
++            {
++              "venue": "Coinbase",
++              "currency": "USD",
++              "observed_trades": 315,
++              "btc": 0.6862868400000003,
++              "buy_btc": 0.4448282900000001,
++              "sell_btc": 0.24145855000000022
++            },
++            {
++              "venue": "Gemini",
++              "currency": "USD",
++              "observed_trades": 4,
++              "btc": 0.00227822,
++              "buy_btc": 0.00030114,
++              "sell_btc": 0.00197708
++            },
++            {
++              "venue": "Kraken",
++              "currency": "CAD",
++              "observed_trades": 1,
++              "btc": 0.00159628,
++              "buy_btc": 0.00159628,
++              "sell_btc": 0.0
++            },
++            {
++              "venue": "Kraken",
++              "currency": "EUR",
++              "observed_trades": 8,
++              "btc": 0.009228009999999998,
++              "buy_btc": 0.0072352,
++              "sell_btc": 0.00199281
++            },
++            {
++              "venue": "Kraken",
++              "currency": "USD",
++              "observed_trades": 86,
++              "btc": 0.13848940000000007,
++              "buy_btc": 0.11930300000000002,
++              "sell_btc": 0.019186400000000006
++            },
++            {
++              "venue": "Upbit",
++              "currency": "KRW",
++              "observed_trades": 7,
++              "btc": 0.01103505,
++              "buy_btc": 0.01103505,
++              "sell_btc": 0.0
++            }
++          ],
++          "definition": "BTC-weighted aggressor buys / listed-venue fiat BTC; trailing 60s",
++          "diagnostic_export": {
++            "observed_trades": 1219,
++            "exported_trades": 1219,
++            "cap": 2000,
++            "truncated": false,
++            "aggregates_complete": true
++          }
++        },
++        "venues": {
++          "Coinbase USD": {
++            "ok": true,
++            "asof": 1798300876.0968335,
++            "pages": 1,
++            "backfill_error": false,
++            "overlap_reached": true
++          },
++          "Kraken EUR": {
++            "ok": true,
++            "asof": 1798300876.0988452
++          },
++          "Bitstamp EUR": {
++            "ok": true,
++            "asof": 1798300876.1024468
++          },
++          "Kraken JPY": {
++            "ok": true,
++            "asof": 1798300876.1024468
++          },
++          "Bitfinex USD": {
++            "ok": true,
++            "asof": 1798300876.1024468,
++            "response_count": 8,
++            "response_cap": 1000,
++            "cap_reached": false,
++            "window_start": 1798300816.1024468,
++            "accepted_event_end": 1798300878.1024468,
++            "retries": 0
++          },
++          "Binance BRL": {
++            "ok": true,
++            "asof": 1798300876.0988452,
++            "response_count": 1000,
++            "response_cap": 1000,
++            "cap_reached": true
++          },
++          "Luno ZAR": {
++            "ok": true,
++            "asof": 1798300876.585936
++          },
++          "Kraken GBP": {
++            "ok": true,
++            "asof": 1798300876.4233413
++          },
++          "Kraken CAD": {
++            "ok": true,
++            "asof": 1798300876.4437082
++          },
++          "Binance TRY": {
++            "ok": true,
++            "asof": 1798300876.0988452,
++            "response_count": 1000,
++            "response_cap": 1000,
++            "cap_reached": true
++          },
++          "Upbit KRW": {
++            "ok": true,
++            "asof": 1798300876.0988452
++          },
++          "Bitso MXN": {
++            "ok": true,
++            "asof": 1798300876.655147
++          },
++          "bitFlyer JPY": {
++            "ok": true,
++            "asof": 1798300876.4132733
++          },
++          "Indodax IDR": {
++            "ok": true,
++            "asof": 1798300876.8294654
++          },
++          "Bitstamp USD": {
++            "ok": true,
++            "asof": 1798300877.10961
++          },
++          "OKX USDT": {
++            "ok": true,
++            "asof": 1798300876.9034395
++          },
++          "BTC Markets AUD": {
++            "ok": true,
++            "asof": 1798300876.7298777
++          },
++          "Gemini USD": {
++            "ok": true,
++            "asof": 1798300876.179546
++          },
++          "Bybit USDT": {
++            "ok": true,
++            "asof": 1798300876.9989502
++          },
++          "Kraken CHF": {
++            "ok": true,
++            "asof": 1798300877.2364063
++          },
++          "Kraken USD": {
++            "ok": true,
++            "asof": 1798300877.0823238
++          },
++          "Coinbase GBP": {
++            "ok": true,
++            "asof": 1798300877.268241,
++            "pages": 1,
++            "backfill_error": false,
++            "overlap_reached": true
++          },
++          "Coinbase EUR": {
++            "ok": true,
++            "asof": 1798300877.2521093,
++            "pages": 1,
++            "backfill_error": false,
++            "overlap_reached": true
++          },
++          "Binance JPY": {
++            "ok": true,
++            "asof": 1798300877.3394685,
++            "response_count": 1000,
++            "response_cap": 1000,
++            "cap_reached": true
++          },
++          "Binance EUR": {
++            "ok": true,
++            "asof": 1798300877.2961292,
++            "response_count": 1000,
++            "response_cap": 1000,
++            "cap_reached": true
++          }
++        },
++        "freshness": {
++          "quote": {
++            "acquired_at": 1798300877.1361887,
++            "stale": false,
++            "max_age_seconds": 15
++          },
++          "ticker": {
++            "acquired_at": 1798300852.3043296,
++            "stale": false,
++            "max_age_seconds": 120,
++            "source": "Coinbase BTC-USD 24h stats",
++            "source_event_at": null
++          },
++          "range_24h": {
++            "acquired_at": 1798300853.2981756,
++            "stale": false,
++            "max_age_seconds": 120,
++            "source_event_at": 1798300800,
++            "source": "Coinbase BTC-USD trailing 24h, 5m boundary approximation"
++          },
++          "candles_1m": {
++            "acquired_at": 1798300877.573891,
++            "stale": false,
++            "max_age_seconds": 15
++          },
++          "candles_5m": {
++            "acquired_at": 1798300853.2981756,
++            "stale": false,
++            "max_age_seconds": 120,
++            "source_event_at": 1798300800
++          },
++          "candles_1H": {
++            "acquired_at": 1798300854.2256684,
++            "stale": false,
++            "max_age_seconds": 120,
++            "source_event_at": 1798300800
++          },
++          "candles_4H": {
++            "acquired_at": 1798300856.8567762,
++            "stale": false,
++            "max_age_seconds": 120,
++            "source_event_at": 1798300800
++          },
++          "candles_D": {
++            "acquired_at": 1798300857.8219295,
++            "stale": false,
++            "max_age_seconds": 120,
++            "source_event_at": 1798243200
++          },
++          "range_52w": {
++            "acquired_at": 1798300857.8219295,
++            "stale": false,
++            "max_age_seconds": 120,
++            "source_event_at": 1798243200,
++            "available": true
++          },
++          "depth": {
++            "acquired_at": 1798300858.765666,
++            "stale": false,
++            "max_age_seconds": 120
++          },
++          "heat": {
++            "acquired_at": 1798300861.3420045,
++            "stale": false,
++            "max_age_seconds": 120,
++            "source": "mixed layers; inspect layer asof/acquired_at",
++            "inputs": {
++              "depth": {
++                "acquired_at": 1798300858.765666,
++                "stale": false,
++                "max_age_seconds": 120
++              },
++              "candles_5m": {
++                "acquired_at": 1798300853.2981756,
++                "stale": false,
++                "max_age_seconds": 120,
++                "source_event_at": 1798300800
++              }
++            }
++          }
++        }
++      },
++      "desk_currency_btc": {
++        "BRL": 0.00404,
++        "EUR": 0.025461550000000003,
++        "JPY": 0.00101,
++        "TRY": 0.02094,
++        "USD": 0.9844367800000005,
++        "MXN": 0.00410164,
++        "GBP": 0.00843192,
++        "CAD": 0.00159628,
++        "KRW": 0.01103505
++      },
++      "differences": {
++        "price_pct": -0.08381171253747377,
++        "change_pp": -0.17415116946873702,
++        "minute_btc_pct": -39.47214945807187,
++        "buy_pp": -6.895863828583458
++      },
++      "heat": {
++        "range": "24h",
++        "asof": 1798300877.1681135,
++        "stale": false,
++        "layers": [
++          {
++            "source": "Coinbase",
++            "kind": "volume_profile",
++            "asof": 1798300877.1681135,
++            "acquired_at": 1798300876.2446523,
++            "stale": false,
++            "window_start": 1798214477.1681135,
++            "window_end": 1798300877.1681135,
++            "event_end": 1798300800,
++            "request_page_cap": 22,
++            "request_row_cap": 500,
++            "completeness_basis": "loaded candle coverage and gaps",
++            "note": "OBSERVED Coinbase spot candle volume; allocation within candle high/low is estimated",
++            "quantity_definition": {
++              "quantity": "traded_spot_volume_price_allocation",
++              "currency": "USD",
++              "window_start": 1798214477.1681135,
++              "window_end": 1798300877.1681135,
++              "bucket_count": 320,
++              "price_bucket_width": 5.063156249998428,
++              "exchanges_summed": false,
++              "allocation": "uniform_within_candle_high_low",
++              "liquidations": false
++            },
++            "interval": "5M",
++            "complete": true,
++            "gaps": 0,
++            "coverage_start": 1798214700
++          },
++          {
++            "source": "Coinbase depth",
++            "kind": "resting_depth",
++            "asof": 1798300858.765666,
++            "acquired_at": 1798300858.765666,
++            "stale": false
++          },
++          {
++            "source": "Binance",
++            "kind": "liquidation_estimate",
++            "asof": 1798300800.0,
++            "acquired_at": 1798300878.022566,
++            "window_start": 1798214477.1681135,
++            "window_end": 1798300877.1681135,
++            "event_end": 1798300800.0,
++            "request_page_cap": 9,
++            "request_row_cap": 500,
++            "quantity_definition": {
++              "quantity": "estimated_surviving_position_notional",
++              "currency": "USD_approx_USDT",
++              "price_bucket_width": 33.55558843750002,
++              "bucket_count": 320,
++              "snapshot_semantics": "inventory_at_column_end_not_time_sum",
++              "input_start": 1798214700.0,
++              "input_end": 1798300800.0,
++              "input_points": 288,
++              "input_step_seconds": 300.0,
++              "initial_inventory": "zero_unknown_preexisting_positions",
++              "leverage_weights": {
++                "10": 0.25,
++                "25": 0.25,
++                "50": 0.25,
++                "100": 0.25
++              },
++              "long_fraction": 0.5,
++              "short_fraction": 0.5,
++              "maintenance_margin_rate": 0.005,
++              "oi_decrease": "proportional_inventory_reduction",
++              "price_cross": "remove_crossed_levels",
++              "side_aggregation": "long_plus_short_within_same_venue_bucket",
++              "exchanges_summed": false,
++              "price_interval_seconds": 300,
++              "price_alignment": "latest closed Coinbase candle at each OI timestamp"
++            },
++            "magnet_band_width_pct": 0.3,
++            "magnet_quantity_note": "Latest modeled inventory in a 0.3% full-width band; overlapping alternatives, never sum bands or venues",
++            "stale": false,
++            "coverage_start": 1798214700.0,
++            "period": "5m",
++            "note": "MODEL / Binance OI, Coinbase price proxy; venue may limit history to 30 days even at 1d"
++          },
++          {
++            "source": "Bybit",
++            "kind": "liquidation_estimate",
++            "asof": 1798300800.0,
++            "acquired_at": 1798300860.1987915,
++            "quantity_definition": {
++              "quantity": "estimated_surviving_position_notional",
++              "currency": "USD_approx_USDT",
++              "price_bucket_width": 41.48464125000003,
++              "bucket_count": 240,
++              "snapshot_semantics": "inventory_at_column_end_not_time_sum",
++              "input_start": 1798257900.0,
++              "input_end": 1798300800.0,
++              "input_points": 144,
++              "input_step_seconds": 300.0,
++              "initial_inventory": "zero_unknown_preexisting_positions",
++              "leverage_weights": {
++                "10": 0.25,
++                "25": 0.25,
++                "50": 0.25,
++                "100": 0.25
++              },
++              "long_fraction": 0.5,
++              "short_fraction": 0.5,
++              "maintenance_margin_rate": 0.005,
++              "oi_decrease": "proportional_inventory_reduction",
++              "price_cross": "remove_crossed_levels",
++              "side_aggregation": "long_plus_short_within_same_venue_bucket",
++              "exchanges_summed": false
++            },
++            "oi_input_basis": "single-side BTC, converted at Coinbase close",
++            "price_proxy": "Coinbase BTC-USD 5m",
++            "stale": false,
++            "coverage_start": 1798257600.0,
++            "coverage_end": 1798300800.0,
++            "note": "MODEL / partial venue history; not a full-window reconstruction"
++          },
++          {
++            "source": "OKX",
++            "kind": "liquidation_estimate",
++            "asof": 1798300500.0,
++            "acquired_at": 1798300860.655741,
++            "quantity_definition": {
++              "quantity": "estimated_surviving_position_notional",
++              "currency": "USD_approx_USDT",
++              "price_bucket_width": 41.71375708333335,
++              "bucket_count": 240,
++              "snapshot_semantics": "inventory_at_column_end_not_time_sum",
++              "input_start": 1798257600.0,
++              "input_end": 1798300500.0,
++              "input_points": 144,
++              "input_step_seconds": 300.0,
++              "initial_inventory": "zero_unknown_preexisting_positions",
++              "leverage_weights": {
++                "10": 0.25,
++                "25": 0.25,
++                "50": 0.25,
++                "100": 0.25
++              },
++              "long_fraction": 0.5,
++              "short_fraction": 0.5,
++              "maintenance_margin_rate": 0.005,
++              "oi_decrease": "proportional_inventory_reduction",
++              "price_cross": "remove_crossed_levels",
++              "side_aggregation": "long_plus_short_within_same_venue_bucket",
++              "exchanges_summed": false
++            },
++            "oi_input_basis": "reported USD OI",
++            "price_proxy": "Coinbase BTC-USD 5m",
++            "stale": false,
++            "coverage_start": 1798257300.0,
++            "coverage_end": 1798300500.0,
++            "note": "MODEL / partial venue history; not a full-window reconstruction"
++          }
++        ]
++      },
++      "gates": {
++        "price": true,
++        "buy_share": true,
++        "range_24h": [
++          true,
++          true
++        ],
++        "range_52w": [
++          true,
++          true
++        ]
++      }
++    },
++    {
++      "capture": {
++        "i": 2,
++        "request_utc": "2026-12-26T16:01:38.217915+00:00",
++        "frame_ok": true,
++        "frame_finished": "2026-12-26T16:01:39.994407+00:00",
++        "state": {
++          "finished": "2026-12-26T16:01:38.821246+00:00",
++          "ok": true
++        },
++        "heat": {
++          "finished": "2026-12-26T16:01:38.672375+00:00",
++          "ok": true
++        }
++      },
++      "stream": {
++        "price": 49374.97,
++        "change_pct": 0.01,
++        "minute_btc": 1.84,
++        "buy_pct": 58,
++        "view": "clean",
++        "currencies": {
++          "USD": 1.69,
++          "EUR": 0.06,
++          "JPY": 0.04,
++          "GBP": 0.02,
++          "KRW": 0.02,
++          "MXN": 0
++        },
++        "day_range": [
++          48688,
++          50299
++        ],
++        "year_range": [
++          40833,
++          97924
++        ]
++      },
++      "desk": {
++        "asof": "2026-12-26T16:01:36+00:00",
++        "price": 49331.425,
++        "change_24h": -0.002057425859944395,
++        "range_24h": {
++          "low": 48619.65,
++          "high": 50239.86
++        },
++        "range_52w": {
++          "low": 40787.96,
++          "high": 97963.62
++        },
++        "minute_btc": 0.87586497,
++        "buy_share": 0.3861121537946654,
++        "display_flow": {
++          "minute_btc": 2.01935698,
++          "buy_share": 0.48810566916207154,
++          "observed_trades": 530,
++          "venues": [
++            "Binance",
++            "Bitfinex",
++            "Bitso",
++            "Bitstamp",
++            "Coinbase",
++            "Gemini",
++            "Kraken",
++            "Upbit"
++          ],
++          "window_start": 1798300837.96404,
++          "window_end": 1798300897.96404,
++          "coverage": "sampled REST; incomplete venue coverage; unknown broadcast delay",
++          "complete": null,
++          "weighting": "BTC quantity",
++          "excludes": [
++            "USDT",
++            "Luno",
++            "Indodax",
++            "BTC Markets"
++          ],
++          "scope": "listed-venue-fiat",
++          "label": "9-VENUE FIAT",
++          "configured_venues": [
++            "Binance",
++            "Bitfinex",
++            "Bitso",
++            "Bitstamp",
++            "Coinbase",
++            "Gemini",
++            "Kraken",
++            "Upbit",
++            "bitFlyer"
++          ],
++          "window_seconds": 60,
++          "estimate": true,
++          "stream_comparable": false,
++          "source_fields": [
++            "deduplicated listed-venue fiat trades"
++          ],
++          "buy_btc": 0.9856595899999999,
++          "sell_btc": 1.03369739,
++          "by_venue_currency": [
++            {
++              "venue": "Binance",
++              "currency": "BRL",
++              "observed_trades": 3,
++              "btc": 0.00459,
++              "buy_btc": 0.00459,
++              "sell_btc": 0.0
++            },
++            {
++              "venue": "Binance",
++              "currency": "EUR",
++              "observed_trades": 9,
++              "btc": 0.026949999999999998,
++              "buy_btc": 0.02341,
++              "sell_btc": 0.00354
++            },
++            {
++              "venue": "Binance",
++              "currency": "JPY",
++              "observed_trades": 9,
++              "btc": 0.041916000000000016,
++              "buy_btc": 0.04186400000000001,
++              "sell_btc": 5.2000000000000004e-05
++            },
++            {
++              "venue": "Binance",
++              "currency": "TRY",
++              "observed_trades": 5,
++              "btc": 0.00369,
++              "buy_btc": 2e-05,
++              "sell_btc": 0.00367
++            },
++            {
++              "venue": "Bitfinex",
++              "currency": "USD",
++              "observed_trades": 4,
++              "btc": 0.00126365,
++              "buy_btc": 0.0009421900000000001,
++              "sell_btc": 0.00032146
++            },
++            {
++              "venue": "Bitso",
++              "currency": "MXN",
++              "observed_trades": 1,
++              "btc": 0.00410164,
++              "buy_btc": 0.0,
++              "sell_btc": 0.00410164
++            },
++            {
++              "venue": "Bitstamp",
++              "currency": "EUR",
++              "observed_trades": 4,
++              "btc": 0.0011831699999999999,
++              "buy_btc": 0.0011831699999999999,
++              "sell_btc": 0.0
++            },
++            {
++              "venue": "Bitstamp",
++              "currency": "USD",
++              "observed_trades": 17,
++              "btc": 0.46867145000000004,
++              "buy_btc": 0.13654989999999995,
++              "sell_btc": 0.33212155
++            },
++            {
++              "venue": "Coinbase",
++              "currency": "EUR",
++              "observed_trades": 10,
++              "btc": 0.029884029999999995,
++              "buy_btc": 0.00803288,
++              "sell_btc": 0.021851150000000003
++            },
++            {
++              "venue": "Coinbase",
++              "currency": "GBP",
++              "observed_trades": 6,
++              "btc": 0.011849520000000002,
++              "buy_btc": 0.00220168,
++              "sell_btc": 0.00964784
++            },
++            {
++              "venue": "Coinbase",
++              "currency": "USD",
++              "observed_trades": 339,
++              "btc": 0.8758649700000001,
++              "buy_btc": 0.33818211000000015,
++              "sell_btc": 0.5376828599999997
++            },
++            {
++              "venue": "Gemini",
++              "currency": "USD",
++              "observed_trades": 3,
++              "btc": 0.0003011,
++              "buy_btc": 0.0003011,
++              "sell_btc": 0.0
++            },
++            {
++              "venue": "Kraken",
++              "currency": "EUR",
++              "observed_trades": 4,
++              "btc": 0.0023848399999999996,
++              "buy_btc": 0.00039202999999999997,
++              "sell_btc": 0.00199281
++            },
++            {
++              "venue": "Kraken",
++              "currency": "USD",
++              "observed_trades": 108,
++              "btc": 0.5307580299999998,
++              "buy_btc": 0.41204195,
++              "sell_btc": 0.11871608000000002
++            },
++            {
++              "venue": "Upbit",
++              "currency": "KRW",
++              "observed_trades": 8,
++              "btc": 0.015948579999999997,
++              "buy_btc": 0.015948579999999997,
++              "sell_btc": 0.0
++            }
++          ],
++          "definition": "BTC-weighted aggressor buys / listed-venue fiat BTC; trailing 60s",
++          "diagnostic_export": {
++            "observed_trades": 1109,
++            "exported_trades": 1109,
++            "cap": 2000,
++            "truncated": false,
++            "aggregates_complete": true
++          }
++        },
++        "venues": {
++          "Coinbase USD": {
++            "ok": true,
++            "asof": 1798300893.994437,
++            "pages": 1,
++            "backfill_error": false,
++            "overlap_reached": true
++          },
++          "Kraken EUR": {
++            "ok": true,
++            "asof": 1798300894.026212
++          },
++          "Bitstamp EUR": {
++            "ok": true,
++            "asof": 1798300894.2953446
++          },
++          "Kraken JPY": {
++            "ok": true,
++            "asof": 1798300894.2636964
++          },
++          "Bitfinex USD": {
++            "ok": true,
++            "asof": 1798300894.311417,
++            "response_count": 7,
++            "response_cap": 1000,
++            "cap_reached": false,
++            "window_start": 1798300834.311417,
++            "accepted_event_end": 1798300896.311417,
++            "retries": 0
++          },
++          "Binance BRL": {
++            "ok": true,
++            "asof": 1798300894.121269,
++            "response_count": 1000,
++            "response_cap": 1000,
++            "cap_reached": true
++          },
++          "Luno ZAR": {
++            "ok": true,
++            "asof": 1798300895.0901453
++          },
++          "Kraken GBP": {
++            "ok": true,
++            "asof": 1798300895.0595155
++          },
++          "Kraken CAD": {
++            "ok": true,
++            "asof": 1798300895.0646744
++          },
++          "Binance TRY": {
++            "ok": true,
++            "asof": 1798300894.152974,
++            "response_count": 1000,
++            "response_cap": 1000,
++            "cap_reached": true
++          },
++          "Upbit KRW": {
++            "ok": true,
++            "asof": 1798300894.0358424
++          },
++          "Bitso MXN": {
++            "ok": true,
++            "asof": 1798300895.1178317
++          },
++          "bitFlyer JPY": {
++            "ok": true,
++            "asof": 1798300894.8321197
++          },
++          "Indodax IDR": {
++            "ok": true,
++            "asof": 1798300895.8273637
++          },
++          "Bitstamp USD": {
++            "ok": true,
++            "asof": 1798300896.2396612
++          },
++          "OKX USDT": {
++            "ok": true,
++            "asof": 1798300895.896879
++          },
++          "BTC Markets AUD": {
++            "ok": true,
++            "asof": 1798300895.764641
++          },
++          "Gemini USD": {
++            "ok": true,
++            "asof": 1798300894.8005006
++          },
++          "Bybit USDT": {
++            "ok": true,
++            "asof": 1798300895.948629
++          },
++          "Kraken CHF": {
++            "ok": true,
++            "asof": 1798300896.365623
++          },
++          "Kraken USD": {
++            "ok": true,
++            "asof": 1798300896.0805957
++          },
++          "Coinbase GBP": {
++            "ok": true,
++            "asof": 1798300896.5084548,
++            "pages": 1,
++            "backfill_error": false,
++            "overlap_reached": true
++          },
++          "Coinbase EUR": {
++            "ok": true,
++            "asof": 1798300896.4926255,
++            "pages": 1,
++            "backfill_error": false,
++            "overlap_reached": true
++          },
++          "Binance JPY": {
++            "ok": true,
++            "asof": 1798300896.5719965,
++            "response_count": 1000,
++            "response_cap": 1000,
++            "cap_reached": true
++          },
++          "Binance EUR": {
++            "ok": true,
++            "asof": 1798300896.540292,
++            "response_count": 1000,
++            "response_cap": 1000,
++            "cap_reached": true
++          }
++        },
++        "freshness": {
++          "quote": {
++            "acquired_at": 1798300896.3972492,
++            "stale": false,
++            "max_age_seconds": 15
++          },
++          "ticker": {
++            "acquired_at": 1798300852.3043296,
++            "stale": false,
++            "max_age_seconds": 120,
++            "source": "Coinbase BTC-USD 24h stats",
++            "source_event_at": null
++          },
++          "range_24h": {
++            "acquired_at": 1798300853.2981756,
++            "stale": false,
++            "max_age_seconds": 120,
++            "source_event_at": 1798300800,
++            "source": "Coinbase BTC-USD trailing 24h, 5m boundary approximation"
++          },
++          "candles_1m": {
++            "acquired_at": 1798300897.0295053,
++            "stale": false,
++            "max_age_seconds": 15
++          },
++          "candles_5m": {
++            "acquired_at": 1798300853.2981756,
++            "stale": false,
++            "max_age_seconds": 120,
++            "source_event_at": 1798300800
++          },
++          "candles_1H": {
++            "acquired_at": 1798300854.2256684,
++            "stale": false,
++            "max_age_seconds": 120,
++            "source_event_at": 1798300800
++          },
++          "candles_4H": {
++            "acquired_at": 1798300856.8567762,
++            "stale": false,
++            "max_age_seconds": 120,
++            "source_event_at": 1798300800
++          },
++          "candles_D": {
++            "acquired_at": 1798300857.8219295,
++            "stale": false,
++            "max_age_seconds": 120,
++            "source_event_at": 1798243200
++          },
++          "range_52w": {
++            "acquired_at": 1798300857.8219295,
++            "stale": false,
++            "max_age_seconds": 120,
++            "source_event_at": 1798243200,
++            "available": true
++          },
++          "depth": {
++            "acquired_at": 1798300858.765666,
++            "stale": false,
++            "max_age_seconds": 120
++          },
++          "heat": {
++            "acquired_at": 1798300861.3420045,
++            "stale": false,
++            "max_age_seconds": 120,
++            "source": "mixed layers; inspect layer asof/acquired_at",
++            "inputs": {
++              "depth": {
++                "acquired_at": 1798300858.765666,
++                "stale": false,
++                "max_age_seconds": 120
++              },
++              "candles_5m": {
++                "acquired_at": 1798300853.2981756,
++                "stale": false,
++                "max_age_seconds": 120,
++                "source_event_at": 1798300800
++              }
++            }
++          }
++        }
++      },
++      "desk_currency_btc": {
++        "BRL": 0.00459,
++        "EUR": 0.06040203999999999,
++        "JPY": 0.041916000000000016,
++        "TRY": 0.00369,
++        "USD": 1.8768591999999997,
++        "MXN": 0.00410164,
++        "GBP": 0.011849520000000002,
++        "KRW": 0.015948579999999997
++      },
++      "differences": {
++        "price_pct": -0.08819245864858383,
++        "change_pp": -0.21574258599443952,
++        "minute_btc_pct": 9.747661956521725,
++        "buy_pp": -9.18943308379285
++      },
++      "heat": {
++        "range": "24h",
++        "asof": 1798300877.1681135,
++        "stale": false,
++        "layers": [
++          {
++            "source": "Coinbase",
++            "kind": "volume_profile",
++            "asof": 1798300877.1681135,
++            "acquired_at": 1798300876.2446523,
++            "stale": false,
++            "window_start": 1798214477.1681135,
++            "window_end": 1798300877.1681135,
++            "event_end": 1798300800,
++            "request_page_cap": 22,
++            "request_row_cap": 500,
++            "completeness_basis": "loaded candle coverage and gaps",
++            "note": "OBSERVED Coinbase spot candle volume; allocation within candle high/low is estimated",
++            "quantity_definition": {
++              "quantity": "traded_spot_volume_price_allocation",
++              "currency": "USD",
++              "window_start": 1798214477.1681135,
++              "window_end": 1798300877.1681135,
++              "bucket_count": 320,
++              "price_bucket_width": 5.063156249998428,
++              "exchanges_summed": false,
++              "allocation": "uniform_within_candle_high_low",
++              "liquidations": false
++            },
++            "interval": "5M",
++            "complete": true,
++            "gaps": 0,
++            "coverage_start": 1798214700
++          },
++          {
++            "source": "Coinbase depth",
++            "kind": "resting_depth",
++            "asof": 1798300858.765666,
++            "acquired_at": 1798300858.765666,
++            "stale": false
++          },
++          {
++            "source": "Binance",
++            "kind": "liquidation_estimate",
++            "asof": 1798300800.0,
++            "acquired_at": 1798300878.022566,
++            "window_start": 1798214477.1681135,
++            "window_end": 1798300877.1681135,
++            "event_end": 1798300800.0,
++            "request_page_cap": 9,
++            "request_row_cap": 500,
++            "quantity_definition": {
++              "quantity": "estimated_surviving_position_notional",
++              "currency": "USD_approx_USDT",
++              "price_bucket_width": 33.55558843750002,
++              "bucket_count": 320,
++              "snapshot_semantics": "inventory_at_column_end_not_time_sum",
++              "input_start": 1798214700.0,
++              "input_end": 1798300800.0,
++              "input_points": 288,
++              "input_step_seconds": 300.0,
++              "initial_inventory": "zero_unknown_preexisting_positions",
++              "leverage_weights": {
++                "10": 0.25,
++                "25": 0.25,
++                "50": 0.25,
++                "100": 0.25
++              },
++              "long_fraction": 0.5,
++              "short_fraction": 0.5,
++              "maintenance_margin_rate": 0.005,
++              "oi_decrease": "proportional_inventory_reduction",
++              "price_cross": "remove_crossed_levels",
++              "side_aggregation": "long_plus_short_within_same_venue_bucket",
++              "exchanges_summed": false,
++              "price_interval_seconds": 300,
++              "price_alignment": "latest closed Coinbase candle at each OI timestamp"
++            },
++            "magnet_band_width_pct": 0.3,
++            "magnet_quantity_note": "Latest modeled inventory in a 0.3% full-width band; overlapping alternatives, never sum bands or venues",
++            "stale": false,
++            "coverage_start": 1798214700.0,
++            "period": "5m",
++            "note": "MODEL / Binance OI, Coinbase price proxy; venue may limit history to 30 days even at 1d"
++          },
++          {
++            "source": "Bybit",
++            "kind": "liquidation_estimate",
++            "asof": 1798300800.0,
++            "acquired_at": 1798300860.1987915,
++            "quantity_definition": {
++              "quantity": "estimated_surviving_position_notional",
++              "currency": "USD_approx_USDT",
++              "price_bucket_width": 41.48464125000003,
++              "bucket_count": 240,
++              "snapshot_semantics": "inventory_at_column_end_not_time_sum",
++              "input_start": 1798257900.0,
++              "input_end": 1798300800.0,
++              "input_points": 144,
++              "input_step_seconds": 300.0,
++              "initial_inventory": "zero_unknown_preexisting_positions",
++              "leverage_weights": {
++                "10": 0.25,
++                "25": 0.25,
++                "50": 0.25,
++                "100": 0.25
++              },
++              "long_fraction": 0.5,
++              "short_fraction": 0.5,
++              "maintenance_margin_rate": 0.005,
++              "oi_decrease": "proportional_inventory_reduction",
++              "price_cross": "remove_crossed_levels",
++              "side_aggregation": "long_plus_short_within_same_venue_bucket",
++              "exchanges_summed": false
++            },
++            "oi_input_basis": "single-side BTC, converted at Coinbase close",
++            "price_proxy": "Coinbase BTC-USD 5m",
++            "stale": false,
++            "coverage_start": 1798257600.0,
++            "coverage_end": 1798300800.0,
++            "note": "MODEL / partial venue history; not a full-window reconstruction"
++          },
++          {
++            "source": "OKX",
++            "kind": "liquidation_estimate",
++            "asof": 1798300500.0,
++            "acquired_at": 1798300860.655741,
++            "quantity_definition": {
++              "quantity": "estimated_surviving_position_notional",
++              "currency": "USD_approx_USDT",
++              "price_bucket_width": 41.71375708333335,
++              "bucket_count": 240,
++              "snapshot_semantics": "inventory_at_column_end_not_time_sum",
++              "input_start": 1798257600.0,
++              "input_end": 1798300500.0,
++              "input_points": 144,
++              "input_step_seconds": 300.0,
++              "initial_inventory": "zero_unknown_preexisting_positions",
++              "leverage_weights": {
++                "10": 0.25,
++                "25": 0.25,
++                "50": 0.25,
++                "100": 0.25
++              },
++              "long_fraction": 0.5,
++              "short_fraction": 0.5,
++              "maintenance_margin_rate": 0.005,
++              "oi_decrease": "proportional_inventory_reduction",
++              "price_cross": "remove_crossed_levels",
++              "side_aggregation": "long_plus_short_within_same_venue_bucket",
++              "exchanges_summed": false
++            },
++            "oi_input_basis": "reported USD OI",
++            "price_proxy": "Coinbase BTC-USD 5m",
++            "stale": false,
++            "coverage_start": 1798257300.0,
++            "coverage_end": 1798300500.0,
++            "note": "MODEL / partial venue history; not a full-window reconstruction"
++          }
++        ]
++      },
++      "gates": {
++        "price": true,
++        "buy_share": true,
++        "range_24h": [
++          true,
++          true
++        ],
++        "range_52w": [
++          true,
++          true
++        ]
++      }
++    },
++    {
++      "capture": {
++        "i": 3,
++        "request_utc": "2026-12-26T16:01:58.219196+00:00",
++        "frame_ok": true,
++        "frame_finished": "2026-12-26T16:02:01.060158+00:00",
++        "state": {
++          "finished": "2026-12-26T16:01:58.672359+00:00",
++          "ok": true
++        },
++        "heat": {
++          "finished": "2026-12-26T16:01:59.033887+00:00",
++          "ok": true
++        }
++      },
++      "stream": {
++        "price": 49365.45,
++        "change_pct": -0.02,
++        "minute_btc": 2.653,
++        "buy_pct": 56,
++        "view": "clean",
++        "currencies": {
++          "USD": 2.43,
++          "JPY": 0.07,
++          "EUR": 0.06,
++          "GBP": 0.04,
++          "KRW": 0.02,
++          "MXN": 0
++        },
++        "day_range": [
++          48688,
++          50299
++        ],
++        "year_range": [
++          40833,
++          97924
++        ]
++      },
++      "desk": {
++        "asof": "2026-12-26T16:01:54+00:00",
++        "price": 49325.195,
++        "change_24h": -0.0021834546993079185,
++        "range_24h": {
++          "low": 48619.65,
++          "high": 50239.86
++        },
++        "range_52w": {
++          "low": 40787.96,
++          "high": 97963.62
++        },
++        "minute_btc": 1.41552327,
++        "buy_share": 0.5467167629112872,
++        "display_flow": {
++          "minute_btc": 2.62797842,
++          "buy_share": 0.5289158462724363,
++          "observed_trades": 591,
++          "venues": [
++            "Binance",
++            "Bitfinex",
++            "Bitstamp",
++            "Coinbase",
++            "Gemini",
++            "Kraken",
++            "Upbit",
++            "bitFlyer"
++          ],
++          "window_start": 1798300856.4047182,
++          "window_end": 1798300916.4047182,
++          "coverage": "sampled REST; incomplete venue coverage; unknown broadcast delay",
++          "complete": null,
++          "weighting": "BTC quantity",
++          "excludes": [
++            "USDT",
++            "Luno",
++            "Indodax",
++            "BTC Markets"
++          ],
++          "scope": "listed-venue-fiat",
++          "label": "9-VENUE FIAT",
++          "configured_venues": [
++            "Binance",
++            "Bitfinex",
++            "Bitso",
++            "Bitstamp",
++            "Coinbase",
++            "Gemini",
++            "Kraken",
++            "Upbit",
++            "bitFlyer"
++          ],
++          "window_seconds": 60,
++          "estimate": true,
++          "stream_comparable": false,
++          "source_fields": [
++            "deduplicated listed-venue fiat trades"
++          ],
++          "buy_btc": 1.38997943,
++          "sell_btc": 1.23799899,
++          "by_venue_currency": [
++            {
++              "venue": "Binance",
++              "currency": "BRL",
++              "observed_trades": 2,
++              "btc": 0.00246,
++              "buy_btc": 0.00246,
++              "sell_btc": 0.0
++            },
++            {
++              "venue": "Binance",
++              "currency": "EUR",
++              "observed_trades": 6,
++              "btc": 0.024900000000000002,
++              "buy_btc": 0.02135,
++              "sell_btc": 0.00355
++            },
++            {
++              "venue": "Binance",
++              "currency": "JPY",
++              "observed_trades": 5,
++              "btc": 0.041239000000000005,
++              "buy_btc": 0.04120700000000001,
++              "sell_btc": 3.2e-05
++            },
++            {
++              "venue": "Binance",
++              "currency": "TRY",
++              "observed_trades": 2,
++              "btc": 2e-05,
++              "buy_btc": 0.0,
++              "sell_btc": 2e-05
++            },
++            {
++              "venue": "Bitfinex",
++              "currency": "USD",
++              "observed_trades": 5,
++              "btc": 0.00203159,
++              "buy_btc": 0.0009421900000000001,
++              "sell_btc": 0.0010894
++            },
++            {
++              "venue": "Bitstamp",
++              "currency": "USD",
++              "observed_trades": 21,
++              "btc": 0.50866502,
++              "buy_btc": 0.13775073999999995,
++              "sell_btc": 0.37091428
++            },
++            {
++              "venue": "Coinbase",
++              "currency": "EUR",
++              "observed_trades": 8,
++              "btc": 0.03137557,
++              "buy_btc": 0.00588498,
++              "sell_btc": 0.025490590000000004
++            },
++            {
++              "venue": "Coinbase",
++              "currency": "GBP",
++              "observed_trades": 10,
++              "btc": 0.03851572000000001,
++              "buy_btc": 0.00282285,
++              "sell_btc": 0.03569287000000001
++            },
++            {
++              "venue": "Coinbase",
++              "currency": "USD",
++              "observed_trades": 416,
++              "btc": 1.4155232699999951,
++              "buy_btc": 0.7738902999999999,
++              "sell_btc": 0.6416329700000002
++            },
++            {
++              "venue": "Gemini",
++              "currency": "USD",
++              "observed_trades": 6,
++              "btc": 0.0006051499999999999,
++              "buy_btc": 0.0006051499999999999,
++              "sell_btc": 0.0
++            },
++            {
++              "venue": "Kraken",
++              "currency": "EUR",
++              "observed_trades": 7,
++              "btc": 0.00360467,
++              "buy_btc": 0.00039202999999999997,
++              "sell_btc": 0.00321264
++            },
++            {
++              "venue": "Kraken",
++              "currency": "USD",
++              "observed_trades": 89,
++              "btc": 0.5064152399999998,
++              "buy_btc": 0.38695055,
++              "sell_btc": 0.11946468999999998
++            },
++            {
++              "venue": "Upbit",
++              "currency": "KRW",
++              "observed_trades": 12,
++              "btc": 0.02247383,
++              "buy_btc": 0.015723639999999997,
++              "sell_btc": 0.00675019
++            },
++            {
++              "venue": "bitFlyer",
++              "currency": "JPY",
++              "observed_trades": 2,
++              "btc": 0.03014936,
++              "buy_btc": 0.0,
++              "sell_btc": 0.03014936
++            }
++          ],
++          "definition": "BTC-weighted aggressor buys / listed-venue fiat BTC; trailing 60s",
++          "diagnostic_export": {
++            "observed_trades": 1043,
++            "exported_trades": 1043,
++            "cap": 2000,
++            "truncated": false,
++            "aggregates_complete": true
++          }
++        },
++        "venues": {
++          "Coinbase USD": {
++            "ok": true,
++            "asof": 1798300912.4562624,
++            "pages": 1,
++            "backfill_error": false,
++            "overlap_reached": true
++          },
++          "Kraken EUR": {
++            "ok": true,
++            "asof": 1798300912.4820476
++          },
++          "Bitstamp EUR": {
++            "ok": true,
++            "asof": 1798300912.6833541
++          },
++          "Kraken JPY": {
++            "ok": true,
++            "asof": 1798300912.6299336
++          },
++          "Bitfinex USD": {
++            "ok": true,
++            "asof": 1798300912.7150636,
++            "response_count": 5,
++            "response_cap": 1000,
++            "cap_reached": false,
++            "window_start": 1798300852.7150636,
++            "accepted_event_end": 1798300914.7150636,
++            "retries": 0
++          },
++          "Binance BRL": {
++            "ok": true,
++            "asof": 1798300912.5377555,
++            "response_count": 1000,
++            "response_cap": 1000,
++            "cap_reached": true
++          },
++          "Luno ZAR": {
++            "ok": true,
++            "asof": 1798300913.5911064
++          },
++          "Kraken GBP": {
++            "ok": true,
++            "asof": 1798300913.3427901
++          },
++          "Kraken CAD": {
++            "ok": true,
++            "asof": 1798300913.5530407
++          },
++          "Binance TRY": {
++            "ok": true,
++            "asof": 1798300912.5669575,
++            "response_count": 1000,
++            "response_cap": 1000,
++            "cap_reached": true
++          },
++          "Upbit KRW": {
++            "ok": true,
++            "asof": 1798300912.5133579
++          },
++          "Bitso MXN": {
++            "ok": true,
++            "asof": 1798300913.6805596
++          },
++          "bitFlyer JPY": {
++            "ok": true,
++            "asof": 1798300913.2717445
++          },
++          "Indodax IDR": {
++            "ok": true,
++            "asof": 1798300913.9519508
++          },
++          "Bitstamp USD": {
++            "ok": true,
++            "asof": 1798300914.4102309
++          },
++          "OKX USDT": {
++            "ok": true,
++            "asof": 1798300913.9519508
++          },
++          "BTC Markets AUD": {
++            "ok": true,
++            "asof": 1798300913.7218306
++          },
++          "Gemini USD": {
++            "ok": true,
++            "asof": 1798300913.255916
++          },
++          "Bybit USDT": {
++            "ok": true,
++            "asof": 1798300914.2359388
++          },
++          "Kraken CHF": {
++            "ok": true,
++            "asof": 1798300914.523996
++          },
++          "Kraken USD": {
++            "ok": true,
++            "asof": 1798300914.2990677
++          },
++          "Coinbase GBP": {
++            "ok": true,
++            "asof": 1798300914.8937576,
++            "pages": 1,
++            "backfill_error": false,
++            "overlap_reached": true
++          },
++          "Coinbase EUR": {
++            "ok": true,
++            "asof": 1798300914.5841773,
++            "pages": 1,
++            "backfill_error": false,
++            "overlap_reached": true
++          },
++          "Binance JPY": {
++            "ok": true,
++            "asof": 1798300915.000142,
++            "response_count": 1000,
++            "response_cap": 1000,
++            "cap_reached": true
++          },
++          "Binance EUR": {
++            "ok": true,
++            "asof": 1798300914.919182,
++            "response_count": 1000,
++            "response_cap": 1000,
++            "cap_reached": true
++          }
++        },
++        "freshness": {
++          "quote": {
++            "acquired_at": 1798300914.5199716,
++            "stale": false,
++            "max_age_seconds": 15
++          },
++          "ticker": {
++            "acquired_at": 1798300852.3043296,
++            "stale": false,
++            "max_age_seconds": 120,
++            "source": "Coinbase BTC-USD 24h stats",
++            "source_event_at": null
++          },
++          "range_24h": {
++            "acquired_at": 1798300853.2981756,
++            "stale": false,
++            "max_age_seconds": 120,
++            "source_event_at": 1798300800,
++            "source": "Coinbase BTC-USD trailing 24h, 5m boundary approximation"
++          },
++          "candles_1m": {
++            "acquired_at": 1798300915.5161521,
++            "stale": false,
++            "max_age_seconds": 15
++          },
++          "candles_5m": {
++            "acquired_at": 1798300853.2981756,
++            "stale": false,
++            "max_age_seconds": 120,
++            "source_event_at": 1798300800
++          },
++          "candles_1H": {
++            "acquired_at": 1798300854.2256684,
++            "stale": false,
++            "max_age_seconds": 120,
++            "source_event_at": 1798300800
++          },
++          "candles_4H": {
++            "acquired_at": 1798300856.8567762,
++            "stale": false,
++            "max_age_seconds": 120,
++            "source_event_at": 1798300800
++          },
++          "candles_D": {
++            "acquired_at": 1798300857.8219295,
++            "stale": false,
++            "max_age_seconds": 120,
++            "source_event_at": 1798243200
++          },
++          "range_52w": {
++            "acquired_at": 1798300857.8219295,
++            "stale": false,
++            "max_age_seconds": 120,
++            "source_event_at": 1798243200,
++            "available": true
++          },
++          "depth": {
++            "acquired_at": 1798300858.765666,
++            "stale": false,
++            "max_age_seconds": 120
++          },
++          "heat": {
++            "acquired_at": 1798300861.3420045,
++            "stale": false,
++            "max_age_seconds": 120,
++            "source": "mixed layers; inspect layer asof/acquired_at",
++            "inputs": {
++              "depth": {
++                "acquired_at": 1798300858.765666,
++                "stale": false,
++                "max_age_seconds": 120
++              },
++              "candles_5m": {
++                "acquired_at": 1798300853.2981756,
++                "stale": false,
++                "max_age_seconds": 120,
++                "source_event_at": 1798300800
++              }
++            }
++          }
++        }
++      },
++      "desk_currency_btc": {
++        "BRL": 0.00246,
++        "EUR": 0.059880239999999994,
++        "JPY": 0.07138836000000001,
++        "TRY": 2e-05,
++        "USD": 2.433240269999995,
++        "GBP": 0.03851572000000001,
++        "KRW": 0.02247383
++      },
++      "differences": {
++        "price_pct": -0.08154488615013111,
++        "change_pp": -0.19834546993079186,
++        "minute_btc_pct": -0.9431428571428646,
++        "buy_pp": -3.108415372756376
++      },
++      "heat": {
++        "range": "24h",
++        "asof": 1798300877.1681135,
++        "stale": false,
++        "layers": [
++          {
++            "source": "Coinbase",
++            "kind": "volume_profile",
++            "asof": 1798300877.1681135,
++            "acquired_at": 1798300876.2446523,
++            "stale": false,
++            "window_start": 1798214477.1681135,
++            "window_end": 1798300877.1681135,
++            "event_end": 1798300800,
++            "request_page_cap": 22,
++            "request_row_cap": 500,
++            "completeness_basis": "loaded candle coverage and gaps",
++            "note": "OBSERVED Coinbase spot candle volume; allocation within candle high/low is estimated",
++            "quantity_definition": {
++              "quantity": "traded_spot_volume_price_allocation",
++              "currency": "USD",
++              "window_start": 1798214477.1681135,
++              "window_end": 1798300877.1681135,
++              "bucket_count": 320,
++              "price_bucket_width": 5.063156249998428,
++              "exchanges_summed": false,
++              "allocation": "uniform_within_candle_high_low",
++              "liquidations": false
++            },
++            "interval": "5M",
++            "complete": true,
++            "gaps": 0,
++            "coverage_start": 1798214700
++          },
++          {
++            "source": "Coinbase depth",
++            "kind": "resting_depth",
++            "asof": 1798300858.765666,
++            "acquired_at": 1798300858.765666,
++            "stale": false
++          },
++          {
++            "source": "Binance",
++            "kind": "liquidation_estimate",
++            "asof": 1798300800.0,
++            "acquired_at": 1798300878.022566,
++            "window_start": 1798214477.1681135,
++            "window_end": 1798300877.1681135,
++            "event_end": 1798300800.0,
++            "request_page_cap": 9,
++            "request_row_cap": 500,
++            "quantity_definition": {
++              "quantity": "estimated_surviving_position_notional",
++              "currency": "USD_approx_USDT",
++              "price_bucket_width": 33.55558843750002,
++              "bucket_count": 320,
++              "snapshot_semantics": "inventory_at_column_end_not_time_sum",
++              "input_start": 1798214700.0,
++              "input_end": 1798300800.0,
++              "input_points": 288,
++              "input_step_seconds": 300.0,
++              "initial_inventory": "zero_unknown_preexisting_positions",
++              "leverage_weights": {
++                "10": 0.25,
++                "25": 0.25,
++                "50": 0.25,
++                "100": 0.25
++              },
++              "long_fraction": 0.5,
++              "short_fraction": 0.5,
++              "maintenance_margin_rate": 0.005,
++              "oi_decrease": "proportional_inventory_reduction",
++              "price_cross": "remove_crossed_levels",
++              "side_aggregation": "long_plus_short_within_same_venue_bucket",
++              "exchanges_summed": false,
++              "price_interval_seconds": 300,
++              "price_alignment": "latest closed Coinbase candle at each OI timestamp"
++            },
++            "magnet_band_width_pct": 0.3,
++            "magnet_quantity_note": "Latest modeled inventory in a 0.3% full-width band; overlapping alternatives, never sum bands or venues",
++            "stale": false,
++            "coverage_start": 1798214700.0,
++            "period": "5m",
++            "note": "MODEL / Binance OI, Coinbase price proxy; venue may limit history to 30 days even at 1d"
++          },
++          {
++            "source": "Bybit",
++            "kind": "liquidation_estimate",
++            "asof": 1798300800.0,
++            "acquired_at": 1798300860.1987915,
++            "quantity_definition": {
++              "quantity": "estimated_surviving_position_notional",
++              "currency": "USD_approx_USDT",
++              "price_bucket_width": 41.48464125000003,
++              "bucket_count": 240,
++              "snapshot_semantics": "inventory_at_column_end_not_time_sum",
++              "input_start": 1798257900.0,
++              "input_end": 1798300800.0,
++              "input_points": 144,
++              "input_step_seconds": 300.0,
++              "initial_inventory": "zero_unknown_preexisting_positions",
++              "leverage_weights": {
++                "10": 0.25,
++                "25": 0.25,
++                "50": 0.25,
++                "100": 0.25
++              },
++              "long_fraction": 0.5,
++              "short_fraction": 0.5,
++              "maintenance_margin_rate": 0.005,
++              "oi_decrease": "proportional_inventory_reduction",
++              "price_cross": "remove_crossed_levels",
++              "side_aggregation": "long_plus_short_within_same_venue_bucket",
++              "exchanges_summed": false
++            },
++            "oi_input_basis": "single-side BTC, converted at Coinbase close",
++            "price_proxy": "Coinbase BTC-USD 5m",
++            "stale": false,
++            "coverage_start": 1798257600.0,
++            "coverage_end": 1798300800.0,
++            "note": "MODEL / partial venue history; not a full-window reconstruction"
++          },
++          {
++            "source": "OKX",
++            "kind": "liquidation_estimate",
++            "asof": 1798300500.0,
++            "acquired_at": 1798300860.655741,
++            "quantity_definition": {
++              "quantity": "estimated_surviving_position_notional",
++              "currency": "USD_approx_USDT",
++              "price_bucket_width": 41.71375708333335,
++              "bucket_count": 240,
++              "snapshot_semantics": "inventory_at_column_end_not_time_sum",
++              "input_start": 1798257600.0,
++              "input_end": 1798300500.0,
++              "input_points": 144,
++              "input_step_seconds": 300.0,
++              "initial_inventory": "zero_unknown_preexisting_positions",
++              "leverage_weights": {
++                "10": 0.25,
++                "25": 0.25,
++                "50": 0.25,
++                "100": 0.25
++              },
++              "long_fraction": 0.5,
++              "short_fraction": 0.5,
++              "maintenance_margin_rate": 0.005,
++              "oi_decrease": "proportional_inventory_reduction",
++              "price_cross": "remove_crossed_levels",
++              "side_aggregation": "long_plus_short_within_same_venue_bucket",
++              "exchanges_summed": false
++            },
++            "oi_input_basis": "reported USD OI",
++            "price_proxy": "Coinbase BTC-USD 5m",
++            "stale": false,
++            "coverage_start": 1798257300.0,
++            "coverage_end": 1798300500.0,
++            "note": "MODEL / partial venue history; not a full-window reconstruction"
++          }
++        ]
++      },
++      "gates": {
++        "price": true,
++        "buy_share": true,
++        "range_24h": [
++          true,
++          true
++        ],
++        "range_52w": [
++          true,
++          true
++        ]
++      }
++    }
++  ],
++  "heat_frame1": {
++    "price": 49669,
++    "usd": 29600000,
++    "chance_pct": 78,
++    "visible_heat_window_approx": [
++      47600,
++      51150
++    ],
++    "highlight_height_px_approx": 26,
++    "pixels_per_500_usd_approx": 92,
++    "span_usd_approx": 141.30434782608697,
++    "fixed_0_3pct_span_usd": 149.007,
++    "rulers": [
++      {
++        "stream_price": 50653,
++        "stream_usd": 21800000.0,
++        "desk_selected_24h": {
++          "Binance": {
++            "usd": 26711728.311772887,
++            "difference_pct": 22.530863815471957,
++            "asof": 1798300800.0
++          },
++          "Bybit": {
++            "usd": 8692114.494421097,
++            "difference_pct": -60.127915163205984,
++            "asof": 1798300800.0
++          },
++          "OKX": {
++            "usd": 5002069.659322066,
++            "difference_pct": -77.05472633338502,
++            "asof": 1798300500.0
++          }
++        },
++        "desk_state_native": {
++          "Binance": {
++            "usd": 16579309.0505489,
++            "difference_pct": -23.948123621335327,
++            "asof": 1798300800.0
++          },
++          "Bybit": {
++            "usd": 8692114.494421097,
++            "difference_pct": -60.127915163205984,
++            "asof": 1798300800.0
++          },
++          "OKX": {
++            "usd": 5002069.659322066,
++            "difference_pct": -77.05472633338502,
++            "asof": 1798300500.0
++          }
++        }
++      },
++      {
++        "stream_price": 49964,
++        "stream_usd": 11500000.0,
++        "desk_selected_24h": {
++          "Binance": {
++            "usd": 7844408.652025729,
++            "difference_pct": -31.78775085195018,
++            "asof": 1798300800.0
++          },
++          "Bybit": {
++            "usd": 2240936.765448002,
++            "difference_pct": -80.51359334393042,
++            "asof": 1798300800.0
++          },
++          "OKX": {
++            "usd": 3919969.9673892623,
++            "difference_pct": -65.91330463139772,
++            "asof": 1798300500.0
++          }
++        },
++        "desk_state_native": {
++          "Binance": {
++            "usd": 7646232.5671394365,
++            "difference_pct": -33.51102115530925,
++            "asof": 1798300800.0
++          },
++          "Bybit": {
++            "usd": 2240936.765448002,
++            "difference_pct": -80.51359334393042,
++            "asof": 1798300800.0
++          },
++          "OKX": {
++            "usd": 3919969.9673892623,
++            "difference_pct": -65.91330463139772,
++            "asof": 1798300500.0
++          }
++        }
++      },
++      {
++        "stream_price": 49669,
++        "stream_usd": 29600000.0,
++        "desk_selected_24h": {
++          "Binance": {
++            "usd": 30173425.462550603,
++            "difference_pct": 1.9372481842925726,
++            "asof": 1798300800.0
++          },
++          "Bybit": {
++            "usd": 10919366.253283406,
++            "difference_pct": -63.110249144312824,
++            "asof": 1798300800.0
++          },
++          "OKX": {
++            "usd": 6384857.244679462,
++            "difference_pct": -78.42953633554237,
++            "asof": 1798300500.0
++          }
++        },
++        "desk_state_native": {
++          "Binance": {
++            "usd": 29161525.739616085,
++            "difference_pct": -1.4813319607564712,
++            "asof": 1798300800.0
++          },
++          "Bybit": {
++            "usd": 10919366.253283406,
++            "difference_pct": -63.110249144312824,
++            "asof": 1798300800.0
++          },
++          "OKX": {
++            "usd": 6384857.244679462,
++            "difference_pct": -78.42953633554237,
++            "asof": 1798300500.0
++          }
++        }
++      },
++      {
++        "stream_price": 48531,
++        "stream_usd": 36700000.0,
++        "desk_selected_24h": {
++          "Binance": {
++            "usd": 14275877.104382968,
++            "difference_pct": -61.1011523041336,
++            "asof": 1798300800.0
++          },
++          "Bybit": {
++            "usd": 7748644.897787321,
++            "difference_pct": -78.88652616406723,
++            "asof": 1798300800.0
++          },
++          "OKX": {
++            "usd": 6042322.915042142,
++            "difference_pct": -83.5359048636454,
++            "asof": 1798300500.0
++          }
++        },
++        "desk_state_native": {
++          "Binance": {
++            "usd": 7353612.796222778,
++            "difference_pct": -79.96290791219951,
++            "asof": 1798300800.0
++          },
++          "Bybit": {
++            "usd": 7748644.897787321,
++            "difference_pct": -78.88652616406723,
++            "asof": 1798300800.0
++          },
++          "OKX": {
++            "usd": 6042322.915042142,
++            "difference_pct": -83.5359048636454,
++            "asof": 1798300500.0
++          }
++        }
++      },
++      {
++        "stream_price": 48206,
++        "stream_usd": 33100000.0,
++        "desk_selected_24h": {
++          "Binance": {
++            "usd": 31131074.217690602,
++            "difference_pct": -5.948416260753464,
++            "asof": 1798300800.0
++          },
++          "Bybit": {
++            "usd": 8405550.024950232,
++            "difference_pct": -74.60558904848872,
++            "asof": 1798300800.0
++          },
++          "OKX": {
++            "usd": 4703513.6916066725,
++            "difference_pct": -85.78998884710975,
++            "asof": 1798300500.0
++          }
++        },
++        "desk_state_native": {
++          "Binance": {
++            "usd": 16688994.31533945,
++            "difference_pct": -49.58007759716179,
++            "asof": 1798300800.0
++          },
++          "Bybit": {
++            "usd": 8405550.024950232,
++            "difference_pct": -74.60558904848872,
++            "asof": 1798300800.0
++          },
++          "OKX": {
++            "usd": 4703513.6916066725,
++            "difference_pct": -85.78998884710975,
++            "asof": 1798300500.0
++          }
++        }
++      },
++      {
++        "stream_price": 47766,
++        "stream_usd": 16500000.0,
++        "desk_selected_24h": {
++          "Binance": {
++            "usd": 11570693.286521979,
++            "difference_pct": -29.874586142291037,
++            "asof": 1798300800.0
++          },
++          "Bybit": {
++            "usd": 197389.88459482542,
++            "difference_pct": -98.80369766912227,
++            "asof": 1798300800.0
++          },
++          "OKX": {
++            "usd": 99532.96374132734,
++            "difference_pct": -99.39676991671924,
++            "asof": 1798300500.0
++          }
++        },
++        "desk_state_native": {
++          "Binance": {
++            "usd": 1987926.053023696,
++            "difference_pct": -87.9519633150079,
++            "asof": 1798300800.0
++          },
++          "Bybit": {
++            "usd": 197389.88459482542,
++            "difference_pct": -98.80369766912227,
++            "asof": 1798300800.0
++          },
++          "OKX": {
++            "usd": 99532.96374132734,
++            "difference_pct": -99.39676991671924,
++            "asof": 1798300500.0
++          }
++        }
++      }
++    ]
++  },
++  "clean_frames": {
++    "labelled_ticks": [
++      49300,
++      49440
++    ],
++    "visible_window_approx": [
++      49288,
++      49448
++    ],
++    "rsi": [
++      49.5,
++      46.6
++    ],
++    "condition": "bullish 309 minutes ago",
++    "magnet_and_usd_rulers": "not visible"
++  },
++  "desk_selected_containing_forecasts": [
++    {
++      "id": "24h-Binance-49569.33",
++      "low": 49569.331675037116,
++      "high": 49718.263067150394,
++      "usd": 34281371.80940835,
++      "p_hit": 0.883,
++      "n": 94,
++      "n_eff": 1,
++      "p_hit_ci": [
++        0.162,
++        0.997
++      ],
++      "horizon_hours": 24
++    },
++    {
++      "id": "24h-Binance-49535.83",
++      "low": 49535.82641998228,
++      "high": 49684.657145330246,
++      "usd": 31858206.637379866,
++      "p_hit": 0.883,
++      "n": 94,
++      "n_eff": 1,
++      "p_hit_ci": [
++        0.162,
++        0.997
++      ],
++      "horizon_hours": 24
++    },
++    {
++      "id": "24h-Binance-49602.84",
++      "low": 49602.836930091966,
++      "high": 49751.86898897056,
++      "usd": 28547071.703002736,
++      "p_hit": 0.862,
++      "n": 94,
++      "n_eff": 1,
++      "p_hit_ci": [
++        0.154,
++        0.995
++      ],
++      "horizon_hours": 24
++    }
++  ]
++}
+\ No newline at end of file
+diff --git a/docs/status/clo-925-quota.json b/docs/status/clo-925-quota.json
+new file mode 100644
+index 0000000..ac42a4a
+--- /dev/null
++++ b/docs/status/clo-925-quota.json
+@@ -0,0 +1,30 @@
++[
++  {
++    "provider": "openai",
++    "source": "codex-wham",
++    "ok": true,
++    "windows": [
++      {
++        "label": "5h limit",
++        "usedPercent": 77,
++        "resetsAt": "2026-12-26T19:51:14.000Z",
++        "valueLabel": null,
++        "detail": null
++      },
++      {
++        "label": "Weekly limit",
++        "usedPercent": 26,
++        "resetsAt": "2027-01-01T22:54:24.000Z",
++        "valueLabel": null,
++        "detail": null
++      },
++      {
++        "label": "Credits",
++        "usedPercent": null,
++        "resetsAt": null,
++        "valueLabel": "N/A",
++        "detail": null
++      }
++    ]
++  }
++]
+\ No newline at end of file
+diff --git a/docs/status/stream-compare.md b/docs/status/stream-compare.md
+index ea38113..bb8c203 100644
+--- a/docs/status/stream-compare.md
++++ b/docs/status/stream-compare.md
+@@ -5441,3 +5441,58 @@ Additional selected-range check (later acquisition, not paired to the stream): v
+ 24h-change definition check: update_quote_change uses the nearest fresh five-minute candle open to 24h ago. The implied reference moved from 49,413.87 in pair 1 to 49,556.87 in pairs 2/3 as the nearest bucket advanced at the half-bucket boundary. This discretization plus differing composite history explains a definition discontinuity; the stream reference formula is unknown. The change values above are not exact-timestamp 24h execution returns. No change tolerance was specified.
+ 
+ Validation: final full Python suite PASS, 795 tests in 236.230s (var/clo906/python-tests-final.log); all eight live-desk Node test files PASS. Initial 793-test run failed the old 0.4% integration expectation; updated 0.3%/150 allocation expectations, focused 14 range + four band checks PASS, then reran the full suite. Expected injected feed failures and socket ResourceWarnings were logged. Existing Live Desk task restarted. Startup screenshot var/shots/clo906-after.png was not ready; final var/shots/clo906-after-ready.png was inspected with full candles, heat and both cards. At 15:07:47 UTC the selected 24h Binance API layer was non-stale with 0.3% metadata; its caption was visible in the final screenshot. Evidence: docs/status/clo-906-deployment.json. This verifies deployment, not post-change stream parity. No Telegram status notice sent. Issue disposition: backlog, dependency CLO-367 (matched broadcast event/window definition and a new paired selected-range observation); buy-share and overall USD accuracy remain unresolved.
++
++## 2026-12-26 CLO-925 - new paired readings and restored clean broadcast view
++
++Source: https://www.youtube.com/watch?v=TPaaes94bUY. Three silent video-only yt-dlp -g / ffmpeg -frames:v 1 captures; requests 20 seconds apart. Concurrent /api/state and selected /api/heat?range=24h. All frames visually read and deleted. Numerical transcription, exact acquisition times, field ages, venue/currency aggregates, model metadata and both native/selected band comparisons: docs/status/clo-925-numbers.json. These are historical capture-time readings; broadcast event delay is unknown.
++
++Differences = 100*(desk/stream-1); change and buy-share differences are percentage points. Displayed flow uses display_flow (nine configured fiat venues), distinct from the Coinbase-only top-level minute_btc/buy_share.
++
++|UTC request|Price stream / desk; difference|24h change stream / desk; gap|Minute BTC stream / displayed desk; difference|Buy/sell stream / displayed desk; buy gap|View|
++|---|---|---|---|---|---|
++|16:01:18.208|49378.54 / 49337.155; -0.08381% PASS|-0.02% / -0.1942%; -0.1742pp|1.753 / 1.06105322; -39.47%|66/34 / 59.10/40.90; -6.90pp PASS|heat|
++|16:01:38.217|49374.97 / 49331.425; -0.08819% PASS|+0.01% / -0.2057%; -0.2157pp|1.840 / 2.01935698; +9.75%|58/42 / 48.81/51.19; -9.19pp PASS|clean|
++|16:01:58.219|49365.45 / 49325.195; -0.08154% PASS|-0.02% / -0.2183%; -0.1983pp|2.653 / 2.62797842; -0.94%|56/44 / 52.89/47.11; -3.11pp PASS|clean|
++
++All three day ranges: stream 48,688-50,299 / desk 48,619.65-50,239.86 (-0.14038% / -0.11758%). All three 52-week ranges: stream 40,833-97,924 / desk 40,787.96-97,963.62 (-0.11030% / +0.04046%). All quotes PASS 0.3%; all 12 range endpoints PASS 0.5%; all three buy shares PASS 10pp. Small Coinbase spot/composite basis was -0.082% to -0.088%; venue and timing can contribute. Neither 24h change nor minute volume has an assigned numerical tolerance. No feed formula was changed.
++
++|Currency BTC|Pair 1 stream / desk|Pair 2 stream / desk|Pair 3 stream / desk|
++|---|---|---|---|
++|USD|1.23 / 0.98444|1.69 / 1.87686|2.43 / 2.43324|
++|EUR|0.46 / 0.02546|0.06 / 0.06040|0.06 / 0.05988|
++|JPY|not shown / 0.00101|0.04 / 0.04192|0.07 / 0.07139|
++|KRW|0.01 / 0.01104|0.02 / 0.01595|0.02 / 0.02247|
++|GBP|0.01 / 0.00843|0.02 / 0.01185|0.04 / 0.03852|
++|TRY|0.02 / 0.02094|not shown / 0.00369|not shown / 0.00002|
++|BRL|0.01 / 0.00404|not shown / 0.00459|not shown / 0.00246|
++|MXN|not shown / 0.00410|0 / 0.00410|0 / 0.00000|
++|CAD|not shown / 0.00160|not shown / 0.00000|not shown / 0.00000|
++
++First minute-volume gap: stream 1.753 vs sampled desk 1.06105 BTC (-39.47%); visible USD gap .24556 BTC and EUR gap .43454 BTC account for most of it. Second pair +9.75%, third -0.94%. Different acquisition/event windows, incomplete sampled REST tails and eight contributing venues per sample vs nine configured prevent equating the populations. bitFlyer had no acquired minute executions in pairs 1/2; Bitso had none in pair 3. The banner venue set is matched, so venue count alone does not explain the large first EUR gap. No evidence here identifies whether a specific missing execution or broadcast delay caused it. API venue fetches reported success; success does not prove full execution coverage. No volume multiplier or side flip was fitted. Coinbase-only controls and all currency rows are retained in the numbers JSON.
++
++Heat frame 1: stream magnet 49,669 / $29.6M / 78%; chart quote box 49,359.1 vs composite headline 49,378.54. Clean frames 2/3 do not expose a magnet card or USD ruler amounts. The following uses the independently captured selected 24h layer, latest modeled inventory only, fixed 0.3% full-width bands and uniform native-cell overlap; never add venues or historical columns.
++
++|Stream ruler / USD|Desk Binance USD (difference)|Desk Bybit USD (difference)|Desk OKX USD (difference)|
++|---|---|---|---|
++|50653 / $21.8M|$26.712M (+22.53%)|$8.692M (-60.13%)|$5.002M (-77.05%)|
++|49964 / $11.5M|$7.844M (-31.79%)|$2.241M (-80.51%)|$3.920M (-65.91%)|
++|49669 / $29.6M|$30.173M (+1.94%)|$10.919M (-63.11%)|$6.385M (-78.43%)|
++|48531 / $36.7M|$14.276M (-61.10%)|$7.749M (-78.89%)|$6.042M (-83.54%)|
++|48206 / $33.1M|$31.131M (-5.95%)|$8.406M (-74.61%)|$4.704M (-85.79%)|
++|47766 / $16.5M|$11.571M (-29.87%)|$0.197M (-98.80%)|$0.100M (-99.40%)|
++
++New observation of the CLO-906 fixed width: highlighted span about 26 px at 92 px per $500 = $141.3; fixed 0.3% at 49,669 = $149.01 (+5.45%, within the prior 10% visual-width gate). At this center selected Binance $30.173M vs stream $29.6M (+1.94%); this single center does not establish all-ruler dollar parity. The native /api/state model is a separate shorter-history grid, recorded separately in JSON. Selected Binance has 288 five-minute inputs (~24h), Bybit/OKX fallback 144 (~12h); Binance/Bybit inputs end 16:00 UTC, OKX 15:55 UTC. Model assumptions remain zero unknown initial inventory, equal 10/25/50/100x tiers and price-cross depletion. The stream inventory/history/venue definition is unknown. No USD tolerance was assigned.
++
++Chance parity is unknown: stream 78% has no observed event/horizon definition. Our selected overlapping bands containing 49,669 report 86.2%-88.3% / 24h, n=94 but effective n=1, intervals 15.4%-99.5% or 16.2%-99.7%. These overlapping alternatives are exploratory; no matched creation-time forecast, Brier score or verified profit is inferred.
++
++View comparison: stream heat / clean / clean; heat approximate visible price window 47,600-51,150; clean labelled ticks 49,300-49,440 and approximate full window 49,288-49,448. The desk cycle is independent and not phase synchronized. Pre-fix screenshots var/shots/clo925-stream.png (A) and var/shots/clo925-clean.png (B) were visually inspected: B still painted heat and let nearby magnets widen its price scale. Its header even described a heat map.
++
++FIX: the B switch now disables heat, carries clean mode through every polling redraw and excludes magnet expansion from the clean candle scale. The renderer also clears heat and liquidation canvases when cleanStream is set, independently of the checkbox. A restores heat. The B caption says CANDLES. Before: stream clean had 0 heat layers, desk clean 1; after: both 0. A remains 1 heat layer. World-flow animation, slot cards and probability calculations retained. The stream has an MA curve; ours currently has none, and RSI/condition definitions and ages differ. This fix claims clean background/scale parity only.
++
++Conflict check: tests/live_desk_flow_test.js explicitly required heat to stay on in B under CLO-720. That conflicted with this assigned clean-view comparison and the current firm auto-cycling target; the old assertion was replaced with B hides / A restores. Earlier detection: test the actual switch plus polling redraw and canvas clearing, rather than only the clock class or a B label. New integration regression exercises the real page functions, manual return and clean autoscale; renderer regression checks both canvas clears.
++
++WHY residual overall USD/flow parity remains unknown: stream event membership and model history are unobserved; sampled executions and modeled inventory are different quantities. WHAT changes it: observed matching execution windows and an identified inventory definition. NEXT pre-registered observation (new test, unchanged parameters): three new concurrent pairs at 20s intervals, same nine-venue BTC-weighted trailing 60s, 0.3% full bands, selected 24h cache plus state, 0.3% price / 0.5% range / 10pp buy gates, all visible ruler centers and quantities; no after-result tuning. This preserves unresolved CLO-367 research without labelling this run a full numerical-parity PASS.
++
++Read research/dylan/hits.md updated 15:59:31 UTC before reporting; no new touch/outcome assertion and no morning/nightly cursor consumed. OpenAI quota windows at start: 5h 77%, weekly 26%. No Telegram status notice. Validation and delivery appended below.
++
++Validation: full Python suite PASS (809 tests, 201.963s; expected injected feed errors and socket ResourceWarnings); all nine live-desk Node files PASS. Initial Node run exposed the historical CLO-720 heat-on assertion, updated as described above; all rerun checks pass. After screenshots var/shots/clo925-after-clean.png and var/shots/clo925-after-heat.png were visually inspected: B has a clear candle background and candle scale, A retains heat. Static files were served by the existing process with a fresh browser load; no new route or restart required. No orders or trading rules changed.
+diff --git a/pionex_lab/live_desk/static/heat-layer.js b/pionex_lab/live_desk/static/heat-layer.js
+index 8944c3a..db066bd 100644
+--- a/pionex_lab/live_desk/static/heat-layer.js
++++ b/pionex_lab/live_desk/static/heat-layer.js
+@@ -99,7 +99,7 @@ window.LiveHeat = class {
+     const labels=[],py=this.candles.priceToCoordinate(s.price);
+     const addLabel=(price,title,color,id)=>{const y=this.candles.priceToCoordinate(price);if(y!=null&&y>=0&&y<=ph)labels.push({price,y,title,color,id,height:28});};
+     addLabel(s.price,'BTC / CURRENT','#49e7a4','current');
+-    const heatOn=document.getElementById('show-heat')?.checked!==false;
++    const heatOn=!this.cleanStream&&document.getElementById('show-heat')?.checked!==false;
+     if(!heatOn){c.clearRect(0,0,w,h);f.clearRect(0,0,w,h);}
+     const quantityPrefix=layer?.kind==='volume_profile'?'VOL ':layer?.kind==='resting_depth'?'DEP ':'EST ';
+     // CLO-720: chart shows only candles, LONG/SHORT entry+zone+TP+SL and the current price; magnet detail stays in the card.
+diff --git a/pionex_lab/live_desk/static/index.html b/pionex_lab/live_desk/static/index.html
+index de3f8b0..4c21c46 100644
+--- a/pionex_lab/live_desk/static/index.html
++++ b/pionex_lab/live_desk/static/index.html
+@@ -57,12 +57,12 @@ function selected(){return state?.levels?.find(l=>l.id===selectedId)}
+ function focusScale(original){const l=selected();return l?{priceRange:EntryFocus.range(l)}:original()}
+ let state=null,tf=streamMode?'1m':'1H',lines=[],first=true,displayLevels=[];
+ ma.applyOptions({autoscaleInfoProvider:focusScale});
+-candles.applyOptions({autoscaleInfoProvider:original=>{const info=focusScale(original);if(selected())return info;if(!info||!state?.price)return info;const nearby=(state.magnets||[]).filter(l=>Math.abs((l.low+l.high)/2/state.price-1)<=.012);for(const l of nearby){info.priceRange.minValue=Math.min(info.priceRange.minValue,l.low);info.priceRange.maxValue=Math.max(info.priceRange.maxValue,l.high);}return info;}});
++candles.applyOptions({autoscaleInfoProvider:original=>{const info=focusScale(original);if(selected())return info;if(streamMode&&streamView==='clean')return info;if(!info||!state?.price)return info;const nearby=(state.magnets||[]).filter(l=>Math.abs((l.low+l.high)/2/state.price-1)<=.012);for(const l of nearby){info.priceRange.minValue=Math.min(info.priceRange.minValue,l.low);info.priceRange.maxValue=Math.max(info.priceRange.maxValue,l.high);}return info;}});
+ function chance(l){const gate=AccuracyGate.assess(l,state);return `${gate.label} | `+`hit ${pct(l.p_hit??l.p_hit_24h)} / ${(l.horizon_hours||24)>=24?(l.horizon_hours||24)/24+"d":l.horizon_hours+"h"} | reverses ${pct(l.p_reverse)} (n=${l.n??0}, effective=${l.n_eff??'unavailable'}) | ${gate.high?'cal hit '+pct(gate.p_hit)+' / reverse '+pct(gate.p_reverse)+' n='+gate.n:gate.reason}`}
+ function expired(l){return l.valid_until&&Date.parse(l.valid_until)<Date.now()}
+ function detail(l){return `${chance(l)} · SL ${fmt(l.sl)} · TP ${EntryFocus.targets(l).map(v=>fmt(v)).join(", ")||"unavailable"}${expired(l)?' · EXPIRED':''}`}
+ function item(id,title,info,cls=''){let d=document.createElement('div'),b=document.createElement('div'),s=document.createElement('small');d.className='item';b.className=cls;b.textContent=title;s.textContent=info;d.append(b,s);$(id).append(d)}
+-function drawZones(){if(!state)return;const y=candles.priceToCoordinate(state.price);$('live-tag').style.display=y==null?'none':'block';if(y!=null)$('live-tag').style.top=Math.max(0,Math.min($('chart').clientHeight-40,y-20))+'px';liveHeat.selectedEntryId=selectedId;liveHeat.cleanStream=false;liveHeat.streamMode=streamMode;liveHeat.update(streamMode?TradeBrief.chartState(state):state,tf);$('zones').replaceChildren();for(const l of displayLevels.filter(l=>l.low!==l.high&&l.kind==='entry'&&(l.id===selectedId||l.slot||!$('clean').checked)&&(!expired(l)||l.id===selectedId||l.slot))){const a=candles.priceToCoordinate(l.low),b=candles.priceToCoordinate(l.high);if(a==null||b==null)continue;const d=document.createElement('div');d.className='zone'+(l.slot?' zone-slot':'');if(l.slot)d.dataset.label=l.side==='long'?'LONG':'SHORT';d.style.top=Math.min(a,b)+'px';d.style.height=Math.max(2,Math.abs(a-b))+'px';const zoneColor=l.side==='long'?'#49e7a4':l.side==='short'?'#ff5367':colors[l.source]||'#69baff';d.style.background=zoneColor+'18';d.style.borderColor=zoneColor;d.style.color=zoneColor;if(l.id===selectedId||!$('clean').checked||displayLevels.filter(v=>v.kind==='entry'&&!expired(v)).sort((a,b)=>Math.abs((a.low+a.high)/2-state.price)-Math.abs((b.low+b.high)/2-state.price)).slice(0,3).some(v=>v.id===l.id))d.title=`${String(l.side||'entry').toUpperCase()} | ${chance(l)}`;$('zones').append(d)}markOffscreen()}
++function drawZones(){if(!state)return;const y=candles.priceToCoordinate(state.price);$('live-tag').style.display=y==null?'none':'block';if(y!=null)$('live-tag').style.top=Math.max(0,Math.min($('chart').clientHeight-40,y-20))+'px';liveHeat.selectedEntryId=selectedId;liveHeat.cleanStream=streamMode&&streamView==='clean';liveHeat.streamMode=streamMode;liveHeat.update(streamMode?TradeBrief.chartState(state):state,tf);$('zones').replaceChildren();for(const l of displayLevels.filter(l=>l.low!==l.high&&l.kind==='entry'&&(l.id===selectedId||l.slot||!$('clean').checked)&&(!expired(l)||l.id===selectedId||l.slot))){const a=candles.priceToCoordinate(l.low),b=candles.priceToCoordinate(l.high);if(a==null||b==null)continue;const d=document.createElement('div');d.className='zone'+(l.slot?' zone-slot':'');if(l.slot)d.dataset.label=l.side==='long'?'LONG':'SHORT';d.style.top=Math.min(a,b)+'px';d.style.height=Math.max(2,Math.abs(a-b))+'px';const zoneColor=l.side==='long'?'#49e7a4':l.side==='short'?'#ff5367':colors[l.source]||'#69baff';d.style.background=zoneColor+'18';d.style.borderColor=zoneColor;d.style.color=zoneColor;if(l.id===selectedId||!$('clean').checked||displayLevels.filter(v=>v.kind==='entry'&&!expired(v)).sort((a,b)=>Math.abs((a.low+a.high)/2-state.price)-Math.abs((b.low+b.high)/2-state.price)).slice(0,3).some(v=>v.id===l.id))d.title=`${String(l.side||'entry').toUpperCase()} | ${chance(l)}`;$('zones').append(d)}markOffscreen()}
+ function markOffscreen(){const h=$('chart').clientHeight;for(const l of displayLevels.filter(l=>l.slot&&l.kind==='entry')){const y=candles.priceToCoordinate((l.low+l.high)/2);if(y!=null&&y>=0&&y<=h-30)continue;const below=y==null?l.side==='long':y>h-30,m=document.createElement('div');m.className='slot-offscreen '+l.side;m.style.top=below?(h-52)+'px':'6px';m.textContent=(below?'▼ ':'▲ ')+l.side.toUpperCase()+' '+Math.round(l.low).toLocaleString('en-US')+(l.high!==l.low?'-'+Math.round(l.high).toLocaleString('en-US'):'')+' off screen';$('zones').append(m)}}
+ function renderChart(fit=false){if(!state)return;const bars=state.bars?.[tf]||[];candles.setData(bars);ma.setData([]);for(const l of lines)candles.removePriceLine(l);lines=[];const view=streamMode?TradeBrief.chartState(state):state;displayLevels=[...(view.levels||[]).filter(l=>l.slot&&l.kind==='entry'),...(view.magnets||[])];const active=[...displayLevels].filter(l=>!expired(l)).sort((a,b)=>Math.abs((a.low+a.high)/2-state.price)-Math.abs((b.low+b.high)/2-state.price));const nearest=new Set([...active.filter(l=>l.source!=='magnets').slice(0,2),...active.filter(l=>l.source==='magnets').slice(0,1),...active].map(l=>l.id).filter((id,i,all)=>all.indexOf(id)===i).slice(0,3));for(const l of displayLevels){if(l.source==='magnets')continue;if($('clean').checked&&l.id!==selectedId&&!l.slot)continue;const show=l.id===selectedId||!$('clean').checked||l.slot,color=l.side==='long'?'#49e7a4':l.side==='short'?'#ff5367':colors[l.source]||'#aaa';for(const p of l.slot?[]:l.low===l.high?[l.low]:[l.low,l.high])lines.push(candles.createPriceLine({price:p,color:expired(l)?color+'44':show?color:color+'44',lineWidth:l.slot?2:1,lineStyle:2,axisLabelVisible:false,title:l.slot&&p===l.low?(l.side==='long'?'LONG ENTRY':'SHORT ENTRY'):''}));if(l.kind==='entry'&&show&&(!expired(l)||l.id===selectedId)){for(const [kind,raw] of [['TP',EntryFocus.targets(l)],['SL',l.sl]])for(const value of Array.isArray(raw)?raw:[raw]){if(value!=null&&Number.isFinite(Number(value)))lines.push(candles.createPriceLine({price:Number(value),color:kind==='TP'?'#49e7a4':'#ff5367',lineWidth:l.slot?2:1,lineStyle:1,axisLabelVisible:false,title:''}))}}}if(fit||first){chart.timeScale().setVisibleLogicalRange({from:Math.max(0,bars.length-(tf==='1m'?90:120)),to:bars.length+4});first=false}drawZones()}
+ chart.timeScale().subscribeVisibleLogicalRangeChange(drawZones);new ResizeObserver(drawZones).observe($('chart')); // Price-scale drags also move zone coordinates.
+@@ -96,7 +96,7 @@ function updateStream(){
+   if(!streamCycle)return;
+   const next=streamCycle.tick(),changed=next!==streamView;streamView=next;
+   document.body.classList.toggle('stream-clean',next==='clean');
+-  $('show-heat').checked=true;
++  $('show-heat').checked=next==='heat';
+   $('stream-view-name').textContent=(next==='heat'?'A / HEATMAP':'B / BTCUSD 1 MIN')+' / '+(streamCycle.paused?'PAUSED':Math.ceil((35000-streamCycle.elapsed)/1000)+'s');
+   $('stream-pause').textContent=streamCycle.paused?'Resume cycle':'Pause cycle';$('stream-pause').setAttribute('aria-pressed',String(streamCycle.paused));
+   if(changed){tf='1m';if(state)renderChart(true);}else if(state)drawZones();
+diff --git a/pionex_lab/live_desk/static/stream.css b/pionex_lab/live_desk/static/stream.css
+index a0ddeac..96690b0 100644
+--- a/pionex_lab/live_desk/static/stream.css
++++ b/pionex_lab/live_desk/static/stream.css
+@@ -33,7 +33,7 @@
+ /* CLO-374 owner 24 Nov: two original broadcast views, 35 seconds each. */
+ #stream-controls{display:none}body.stream #stream-controls:not([hidden]){display:flex;gap:8px;align-items:center;font-size:11px}
+ .stream #stream-controls button{font-size:11px;padding:4px 8px}.stream .toolbar:after{content:'VIEW A / 1m CANDLES / HEAT SOURCE LABELLED'}
+-.stream.stream-clean .toolbar:after{content:'BTCUSD 1 MIN / COINBASE / HEAT MAP'}
++.stream.stream-clean .toolbar:after{content:'BTCUSD 1 MIN / COINBASE / CANDLES'}
+ .stream.stream-clean #magnet-overlay,.stream.stream-clean #heat-status,.stream.stream-clean .quick-legend{display:none!important}
+ .stream.stream-clean .chart-wrap{background:#080e13}.stream #condition:after{content:' | EDUCATIONAL PURPOSES ONLY - NOT FINANCIAL ADVICE';display:block;color:#9aabb6;font-size:10px;margin-top:5px}
+ #magnet-pulse{position:absolute;z-index:5;pointer-events:none;height:14px;text-align:center;line-height:14px;color:#181009;background:#ffe39c;font:700 10px ui-monospace,monospace;animation:magnet-near 1.8s ease-in-out infinite;outline:1px solid #ffe39c}
+diff --git a/tests/live_desk_flow_test.js b/tests/live_desk_flow_test.js
+index 433fa2b..5cb9ced 100644
+--- a/tests/live_desk_flow_test.js
++++ b/tests/live_desk_flow_test.js
+@@ -123,7 +123,7 @@ console.log('Flow scope, fraction-to-percent, cap/window and independent freshne
+ // Stream controls are wired into actual chart rendering, not only the clock class.
+ vm.runInContext('streamCycle.next();updateStream()',broadcast);
+ assert.equal(vm.runInContext('tf',broadcast),'1m');assert(classes.has('stream-clean'));
+-assert.equal(get('show-heat').checked,true,'CLO-720: heat map stays on in the clean stream view');
++assert.equal(get('show-heat').checked,false,'CLO-925: clean stream view hides heat; A restores it');
+ get('stream-pause').onclick();assert.equal(vm.runInContext('streamCycle.paused',broadcast),true);
+ get('stream-next').onclick();assert.equal(vm.runInContext('streamView',broadcast),'heat');
+ assert.equal(vm.runInContext('tf',broadcast),'1m');assert.equal(get('show-heat').checked,true);
+diff --git a/tests/live_desk_heat_test.js b/tests/live_desk_heat_test.js
+index 63a1118..c960317 100644
+--- a/tests/live_desk_heat_test.js
++++ b/tests/live_desk_heat_test.js
+@@ -1,7 +1,7 @@
+ // Canvas unit test with plain mocks: no browser, network or screenshot claims.
+ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+-const rects=[];
+-const context=new Proxy({fillRect:(...v)=>rects.push(v)},{get:(o,k)=>k in o?o[k]:()=>{}});
++const rects=[],clears=[];
++const context=new Proxy({fillRect:(...v)=>rects.push(v),clearRect:(...v)=>clears.push(v)},{get:(o,k)=>k in o?o[k]:()=>{}});
+ const element=()=>({children:[],style:{},append(e){this.children.push(e)},replaceChildren(){this.children=[]},getContext:()=>context,parentElement:{getBoundingClientRect:()=>({width:700,height:450})}});
+ const elements=Object.fromEntries(['heat-background','heat-labels','magnet-card','heat-source','heat-status'].map(k=>[k,element()]));
+ elements['heat-source'].value='auto';
+@@ -80,10 +80,12 @@ sandbox.window.StreamMagnet={assess:()=>({eligible:true,calibrated:true,p_hit:.7
+ state.magnets[1].id='observed';heat.update(state,'1m');
+ assert.equal(elements['magnet-pulse'].hidden,true,'CLO-720: no magnet ruler label, so no pulse');
+ assert(flat(elements['magnet-card']).some(e=>e.textContent==='CHANCE TO HIT MAGNET ZONE / 70%'));
+-heat.cleanStream=true;heat.update(state,'1m');
++clears.length=0;heat.cleanStream=true;heat.update(state,'1m');
++assert.equal(clears.length,2,'clean stream clears both heat and liquidation canvases even without a checkbox');
+ assert.equal(elements['magnet-pulse'].hidden,true);
+ assert.equal(heat.rulerBoxes.length,1,'ruler holds the current price only when no long/short entry exists');
+-heat.cleanStream=false;sandbox.window.StreamMagnet={assess:()=>({eligible:false,reason:'Calibration unavailable'})};heat.update(state,'1m');
++clears.length=0;heat.cleanStream=false;sandbox.window.StreamMagnet={assess:()=>({eligible:false,reason:'Calibration unavailable'})};heat.update(state,'1m');
++assert.equal(clears.length,0,'heat view returns after clean mode');
+ assert.equal(elements['magnet-pulse'].hidden,true);
+ assert(flat(elements['magnet-card']).some(e=>e.textContent==='CALIBRATED CHANCE UNAVAILABLE'));
+ console.log('Actual heat renderer measured tag/card, clean current-price-only ruler and evidence-loss removal PASS');
+diff --git a/tests/live_desk_stream_view_test.js b/tests/live_desk_stream_view_test.js
+new file mode 100644
+index 0000000..e5dea29
+--- /dev/null
++++ b/tests/live_desk_stream_view_test.js
+@@ -0,0 +1,37 @@
++'use strict';
++// CLO-925: exercise the page's real cycle wiring through refresh and back.
++const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
++require('../pionex_lab/live_desk/static/accuracy-gate.js');
++const html=fs.readFileSync('pionex_lab/live_desk/static/index.html','utf8');
++const elements=Object.fromEntries(['show-heat','live-tag','chart','zones','stream-view-name','stream-pause'].map(id=>[id,{style:{},checked:true,clientHeight:400,replaceChildren(){},setAttribute(){}}]));
++const frames=[],classes=new Set();
++const sandbox={StreamCycle,document:{getElementById:id=>elements[id],body:{classList:{toggle(name,on){on?classes.add(name):classes.delete(name);}}}},TradeBrief:{chartState:s=>s},frames};
++vm.createContext(sandbox);
++vm.runInContext(`
++const $=id=>document.getElementById(id),streamMode=true,streamCycle=new StreamCycle();
++let streamView='heat',state={price:100},tf='1m',selectedId=null,displayLevels=[];
++const candles={priceToCoordinate:()=>200};
++const liveHeat={update(){frames.push({clean:this.cleanStream,heat:$('show-heat').checked});}};
++function markOffscreen(){} function renderChart(){drawZones();}
++${html.match(/^function drawZones\(\).*$/m)[0]}
++${html.match(/function updateStream\(\)\{[\s\S]*?\n\}/)[0]}
++streamCycle.pause(); updateStream();
++`,sandbox);
++assert.deepEqual(JSON.parse(JSON.stringify(frames.at(-1))),{clean:false,heat:true});
++vm.runInContext('streamCycle.next();updateStream();drawZones();',sandbox);
++assert(classes.has('stream-clean'));
++assert.deepEqual(JSON.parse(JSON.stringify(frames.at(-1))),{clean:true,heat:false},'poll redraw keeps clean presentation');
++vm.runInContext('streamCycle.next();updateStream();',sandbox);
++assert(!classes.has('stream-clean'));
++assert.deepEqual(JSON.parse(JSON.stringify(frames.at(-1))),{clean:false,heat:true},'returning to A restores heat');
++// Exercise the actual price-scale callback: a distant magnet may widen A only.
++vm.runInContext(`
++let stateScale={price:100,magnets:[{low:101,high:101.1}]};
++state=stateScale; function selected(){return null;} function focusScale(original){return original();}
++const scale=${html.match(/candles\.applyOptions\(\{autoscaleInfoProvider:(original=>\{.*?\})\}\);/)[1]};
++this.scaleResult=()=>scale(()=>({priceRange:{minValue:99.9,maxValue:100.1}}));
++`,sandbox);
++assert.equal(sandbox.scaleResult().priceRange.maxValue,101.1);
++vm.runInContext("streamView='clean';",sandbox);
++assert.equal(sandbox.scaleResult().priceRange.maxValue,100.1);
++console.log('Stream page cycle wiring, refresh persistence, return to heat and clean candle scale PASS');
+-- 
+2.52.0.windows.1
+

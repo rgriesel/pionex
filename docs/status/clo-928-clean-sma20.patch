@@ -1,0 +1,58 @@
+diff --git a/pionex_lab/live_desk/static/index.html b/pionex_lab/live_desk/static/index.html
+index 4c21c46..a94d588 100644
+--- a/pionex_lab/live_desk/static/index.html
++++ b/pionex_lab/live_desk/static/index.html
+@@ -64,7 +64,7 @@ function detail(l){return `${chance(l)} · SL ${fmt(l.sl)} · TP ${EntryFocus.ta
+ function item(id,title,info,cls=''){let d=document.createElement('div'),b=document.createElement('div'),s=document.createElement('small');d.className='item';b.className=cls;b.textContent=title;s.textContent=info;d.append(b,s);$(id).append(d)}
+ function drawZones(){if(!state)return;const y=candles.priceToCoordinate(state.price);$('live-tag').style.display=y==null?'none':'block';if(y!=null)$('live-tag').style.top=Math.max(0,Math.min($('chart').clientHeight-40,y-20))+'px';liveHeat.selectedEntryId=selectedId;liveHeat.cleanStream=streamMode&&streamView==='clean';liveHeat.streamMode=streamMode;liveHeat.update(streamMode?TradeBrief.chartState(state):state,tf);$('zones').replaceChildren();for(const l of displayLevels.filter(l=>l.low!==l.high&&l.kind==='entry'&&(l.id===selectedId||l.slot||!$('clean').checked)&&(!expired(l)||l.id===selectedId||l.slot))){const a=candles.priceToCoordinate(l.low),b=candles.priceToCoordinate(l.high);if(a==null||b==null)continue;const d=document.createElement('div');d.className='zone'+(l.slot?' zone-slot':'');if(l.slot)d.dataset.label=l.side==='long'?'LONG':'SHORT';d.style.top=Math.min(a,b)+'px';d.style.height=Math.max(2,Math.abs(a-b))+'px';const zoneColor=l.side==='long'?'#49e7a4':l.side==='short'?'#ff5367':colors[l.source]||'#69baff';d.style.background=zoneColor+'18';d.style.borderColor=zoneColor;d.style.color=zoneColor;if(l.id===selectedId||!$('clean').checked||displayLevels.filter(v=>v.kind==='entry'&&!expired(v)).sort((a,b)=>Math.abs((a.low+a.high)/2-state.price)-Math.abs((b.low+b.high)/2-state.price)).slice(0,3).some(v=>v.id===l.id))d.title=`${String(l.side||'entry').toUpperCase()} | ${chance(l)}`;$('zones').append(d)}markOffscreen()}
+ function markOffscreen(){const h=$('chart').clientHeight;for(const l of displayLevels.filter(l=>l.slot&&l.kind==='entry')){const y=candles.priceToCoordinate((l.low+l.high)/2);if(y!=null&&y>=0&&y<=h-30)continue;const below=y==null?l.side==='long':y>h-30,m=document.createElement('div');m.className='slot-offscreen '+l.side;m.style.top=below?(h-52)+'px':'6px';m.textContent=(below?'▼ ':'▲ ')+l.side.toUpperCase()+' '+Math.round(l.low).toLocaleString('en-US')+(l.high!==l.low?'-'+Math.round(l.high).toLocaleString('en-US'):'')+' off screen';$('zones').append(m)}}
+-function renderChart(fit=false){if(!state)return;const bars=state.bars?.[tf]||[];candles.setData(bars);ma.setData([]);for(const l of lines)candles.removePriceLine(l);lines=[];const view=streamMode?TradeBrief.chartState(state):state;displayLevels=[...(view.levels||[]).filter(l=>l.slot&&l.kind==='entry'),...(view.magnets||[])];const active=[...displayLevels].filter(l=>!expired(l)).sort((a,b)=>Math.abs((a.low+a.high)/2-state.price)-Math.abs((b.low+b.high)/2-state.price));const nearest=new Set([...active.filter(l=>l.source!=='magnets').slice(0,2),...active.filter(l=>l.source==='magnets').slice(0,1),...active].map(l=>l.id).filter((id,i,all)=>all.indexOf(id)===i).slice(0,3));for(const l of displayLevels){if(l.source==='magnets')continue;if($('clean').checked&&l.id!==selectedId&&!l.slot)continue;const show=l.id===selectedId||!$('clean').checked||l.slot,color=l.side==='long'?'#49e7a4':l.side==='short'?'#ff5367':colors[l.source]||'#aaa';for(const p of l.slot?[]:l.low===l.high?[l.low]:[l.low,l.high])lines.push(candles.createPriceLine({price:p,color:expired(l)?color+'44':show?color:color+'44',lineWidth:l.slot?2:1,lineStyle:2,axisLabelVisible:false,title:l.slot&&p===l.low?(l.side==='long'?'LONG ENTRY':'SHORT ENTRY'):''}));if(l.kind==='entry'&&show&&(!expired(l)||l.id===selectedId)){for(const [kind,raw] of [['TP',EntryFocus.targets(l)],['SL',l.sl]])for(const value of Array.isArray(raw)?raw:[raw]){if(value!=null&&Number.isFinite(Number(value)))lines.push(candles.createPriceLine({price:Number(value),color:kind==='TP'?'#49e7a4':'#ff5367',lineWidth:l.slot?2:1,lineStyle:1,axisLabelVisible:false,title:''}))}}}if(fit||first){chart.timeScale().setVisibleLogicalRange({from:Math.max(0,bars.length-(tf==='1m'?90:120)),to:bars.length+4});first=false}drawZones()}
++function renderChart(fit=false){if(!state)return;const bars=state.bars?.[tf]||[];candles.setData(bars);ma.setData(streamMode&&streamView==='clean'&&tf==='1m'?(state.indicators?.ma||[]):[]);for(const l of lines)candles.removePriceLine(l);lines=[];const view=streamMode?TradeBrief.chartState(state):state;displayLevels=[...(view.levels||[]).filter(l=>l.slot&&l.kind==='entry'),...(view.magnets||[])];const active=[...displayLevels].filter(l=>!expired(l)).sort((a,b)=>Math.abs((a.low+a.high)/2-state.price)-Math.abs((b.low+b.high)/2-state.price));const nearest=new Set([...active.filter(l=>l.source!=='magnets').slice(0,2),...active.filter(l=>l.source==='magnets').slice(0,1),...active].map(l=>l.id).filter((id,i,all)=>all.indexOf(id)===i).slice(0,3));for(const l of displayLevels){if(l.source==='magnets')continue;if($('clean').checked&&l.id!==selectedId&&!l.slot)continue;const show=l.id===selectedId||!$('clean').checked||l.slot,color=l.side==='long'?'#49e7a4':l.side==='short'?'#ff5367':colors[l.source]||'#aaa';for(const p of l.slot?[]:l.low===l.high?[l.low]:[l.low,l.high])lines.push(candles.createPriceLine({price:p,color:expired(l)?color+'44':show?color:color+'44',lineWidth:l.slot?2:1,lineStyle:2,axisLabelVisible:false,title:l.slot&&p===l.low?(l.side==='long'?'LONG ENTRY':'SHORT ENTRY'):''}));if(l.kind==='entry'&&show&&(!expired(l)||l.id===selectedId)){for(const [kind,raw] of [['TP',EntryFocus.targets(l)],['SL',l.sl]])for(const value of Array.isArray(raw)?raw:[raw]){if(value!=null&&Number.isFinite(Number(value)))lines.push(candles.createPriceLine({price:Number(value),color:kind==='TP'?'#49e7a4':'#ff5367',lineWidth:l.slot?2:1,lineStyle:1,axisLabelVisible:false,title:''}))}}}if(fit||first){chart.timeScale().setVisibleLogicalRange({from:Math.max(0,bars.length-(tf==='1m'?90:120)),to:bars.length+4});first=false}drawZones()}
+ chart.timeScale().subscribeVisibleLogicalRangeChange(drawZones);new ResizeObserver(drawZones).observe($('chart')); // Price-scale drags also move zone coordinates.
+ let zoneRAF=0;function zoneMotion(){drawZones();zoneRAF=requestAnimationFrame(zoneMotion)}$('chart').addEventListener('pointerdown',()=>{if(!zoneRAF)zoneMotion()});window.addEventListener('pointerup',()=>{cancelAnimationFrame(zoneRAF);zoneRAF=0;drawZones()});
+ chart.subscribeCrosshairMove(p=>{if(!p.point)return;const hits=displayLevels.filter(l=>{let a=candles.priceToCoordinate(l.low),b=candles.priceToCoordinate(l.high);return a!=null&&b!=null&&p.point.y>=Math.min(a,b)-7&&p.point.y<=Math.max(a,b)+7});text('hover',hits.length?hits.map(l=>`${String(l.side||l.kind).toUpperCase()} ${fmt(l.low)}–${fmt(l.high)} · ${detail(l)}`).join(' | '):'Select an entry card for side, stop, target and estimated chances.')});
+diff --git a/pionex_lab/live_desk/static/stream.css b/pionex_lab/live_desk/static/stream.css
+index 96690b0..0ab1162 100644
+--- a/pionex_lab/live_desk/static/stream.css
++++ b/pionex_lab/live_desk/static/stream.css
+@@ -33,7 +33,7 @@
+ /* CLO-374 owner 24 Nov: two original broadcast views, 35 seconds each. */
+ #stream-controls{display:none}body.stream #stream-controls:not([hidden]){display:flex;gap:8px;align-items:center;font-size:11px}
+ .stream #stream-controls button{font-size:11px;padding:4px 8px}.stream .toolbar:after{content:'VIEW A / 1m CANDLES / HEAT SOURCE LABELLED'}
+-.stream.stream-clean .toolbar:after{content:'BTCUSD 1 MIN / COINBASE / CANDLES'}
++.stream.stream-clean .toolbar:after{content:'BTCUSD 1 MIN / COINBASE / CANDLES / SMA20'}
+ .stream.stream-clean #magnet-overlay,.stream.stream-clean #heat-status,.stream.stream-clean .quick-legend{display:none!important}
+ .stream.stream-clean .chart-wrap{background:#080e13}.stream #condition:after{content:' | EDUCATIONAL PURPOSES ONLY - NOT FINANCIAL ADVICE';display:block;color:#9aabb6;font-size:10px;margin-top:5px}
+ #magnet-pulse{position:absolute;z-index:5;pointer-events:none;height:14px;text-align:center;line-height:14px;color:#181009;background:#ffe39c;font:700 10px ui-monospace,monospace;animation:magnet-near 1.8s ease-in-out infinite;outline:1px solid #ffe39c}
+diff --git a/tests/live_desk_stream_view_test.js b/tests/live_desk_stream_view_test.js
+index e5dea29..bb06cfb 100644
+--- a/tests/live_desk_stream_view_test.js
++++ b/tests/live_desk_stream_view_test.js
+@@ -35,3 +35,27 @@ assert.equal(sandbox.scaleResult().priceRange.maxValue,101.1);
+ vm.runInContext("streamView='clean';",sandbox);
+ assert.equal(sandbox.scaleResult().priceRange.maxValue,100.1);
+ console.log('Stream page cycle wiring, refresh persistence, return to heat and clean candle scale PASS');
++
++// CLO-928: the actual redraw consumes the existing 1m SMA20 only in B.
++vm.runInContext(`
++let maPoints=null,lines=[],first=false;
++const ma={setData(points){maPoints=points;}};
++candles.setData=()=>{}; candles.removePriceLine=()=>{};
++state={price:100,bars:{'1m':[]},levels:[],magnets:[],indicators:{ma:[{time:60,value:99}]}};
++const chart={timeScale:()=>({setVisibleLogicalRange(){}})};
++const EntryFocus={targets:()=>[]}; function expired(){return false;}
++${html.match(/^function renderChart\(.*$/m)[0]}
++streamView='clean';renderChart();
++this.serializedPoints=()=>JSON.stringify(maPoints);
++`,sandbox);
++const points=()=>JSON.parse(sandbox.serializedPoints());
++assert.deepEqual(points(),[{time:60,value:99}]);
++vm.runInContext('renderChart();',sandbox);
++assert.deepEqual(points(),[{time:60,value:99}],'poll retains SMA20');
++vm.runInContext("streamView='heat';renderChart();",sandbox);
++assert.deepEqual(points(),[],'A keeps its existing uncluttered presentation');
++vm.runInContext("streamView='clean';tf='1H';renderChart();",sandbox);
++assert.deepEqual(points(),[],'never draw the 1m SMA over a different candle interval');
++vm.runInContext("tf='1m';state.indicators=null;renderChart();",sandbox);
++assert.deepEqual(points(),[],'missing data clears rather than retaining an old line');
++console.log('Clean stream SMA20, polling, view/timeframe isolation and missing data PASS');
